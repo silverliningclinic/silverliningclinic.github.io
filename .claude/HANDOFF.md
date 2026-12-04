@@ -14,7 +14,8 @@ Branch: `english-site-rebuild`. Kept in `.claude/` so GitHub Pages never publish
 ## Decided
 - Final URL: `https://en.silverlining.clinic/`. `silverlining.clinic/eng` will redirect there.
 - WhatsApp: +82-10-8617-8111 (`821086178111` in the JS).
-- Email: silverliningclinic.staff@gmail.com. Phone: +82-32-858-8111. KakaoTalk: pf.kakao.com/_WVcxdn.
+- Emails: appointments and medical questions go to silverliningclinic.staff@gmail.com; partnerships and collaboration go to silverlining.songdo@gmail.com. Phone: +82-32-858-8111. KakaoTalk: pf.kakao.com/_WVcxdn.
+- Dr. Kyeongeun Shin is left off the page for now (owner, 4 Dec 2026). The legal footer line still names her as business representative.
 
 ## What exists
 - `index.html`: the single long page, with inline CSS and JS.
@@ -27,6 +28,25 @@ Branch: `english-site-rebuild`. Kept in `.claude/` so GitHub Pages never publish
 - `robots.txt`, `sitemap.xml`.
 - `.claude/serve.ps1` and `.claude/launch.json`: local preview at http://localhost:8080. Neither Python nor Node is needed.
   - The `-Lan` option lets phones on the same Wi-Fi connect. It needs `netsh http add urlacl url=http://+:8080/` plus a firewall rule, both as admin, once per PC.
+
+## Redesign (4 Dec 2026, layout modelled on obliv.kr/beauty/skin-renewal)
+- Brand blue `#0033c3` with navy, silver and pearl. Fonts: Manrope plus Cormorant Garamond.
+- Sticky header plus a category bar listing every section, with the current section highlighted.
+- Concerns grouped as types A–D, each with an "If you notice…" box, device cards and navy combination callouts.
+- Floating quick menu at the bottom right: KakaoTalk, WhatsApp, Instagram, Email, Call, Book. It collapses on phones.
+- Appointment form at the bottom (name, email, Korean phone, concern, consent), sent with FormSubmit AJAX to silverlining.songdo@gmail.com.
+  - The patient gets an automatic reply from FormSubmit.
+  - The first real submission sends an activation email that the clinic must click once.
+  - First real test (4 Dec) triggered the activation email; waiting for the owner to click it.
+
+## Feedback round 2 (4 Dec 2026)
+- Logo from the owner's .ai file: `assets/logo-mark*.png` and `assets/logo-wordmark*.png` (blue and white versions). Header shows the mark on the left and the wordmark on the right.
+- New "Why Combine" navy section (`#why-combine`): skin layers table and three combination examples.
+- Photos from the Korean site: device and product line-ups in each treatment section, mood photos in the section headers, and a "Behind every plan" photo grid beside Dr. Rick. No before/after or result photos are used.
+- Shorts: all 12 English Shorts from the channel, in random order with auto-advance. The 13 Korean Shorts are left out (Korean language, and several are patient weight-loss reviews).
+- Booking form: first and last name, calendar (from tomorrow to 6 months ahead, Wednesdays and Sundays closed), and Morning / Early afternoon / Late afternoon choices (no late afternoon on Saturdays). Sent to silverlining.songdo@gmail.com with a copy (`_cc`) to silverliningclinic.staff@gmail.com.
+- Location: owner's illustrated map (`assets/map-illustrated.jpg`) plus an embedded Google Map.
+- Korean public holidays are not blocked in the calendar; the note under it says the clinic is closed on them.
 
 ## Tested
 - Every anchor lands with its heading below the sticky header (desktop and mobile).

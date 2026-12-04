@@ -25,10 +25,10 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e5bd0'/%3E%3Cpath d='M18 42h28a9 9 0 0 0 0-18 13 13 0 0 0-25-2 10 10 0 0 0-3 20z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/clinic-signage-800.jpg" imagesrcset="assets/clinic-signage-800.jpg 800w, assets/clinic-signage-1600.jpg 1600w" imagesizes="(min-width: 960px) 50vw, 100vw">
+<link rel="preload" as="image" href="assets/clinic-signage-800.jpg" imagesrcset="assets/clinic-signage-800.jpg 800w, assets/clinic-signage-1600.jpg 1600w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
 
 <script type="application/ld+json">
 {
@@ -79,8 +79,7 @@
     {"@type": "MedicalProcedure", "name": "Vaccinations"}
   ],
   "employee": [
-    {"@type": "Physician", "name": "Dr. Rick (Jun-seok) Kim", "jobTitle": "Representative Director", "knowsLanguage": ["English", "Korean"]},
-    {"@type": "Physician", "name": "Dr. Kyeongeun Shin", "jobTitle": "Representative Director"}
+    {"@type": "Physician", "name": "Dr. Rick (Jun-seok) Kim", "jobTitle": "Representative Director", "knowsLanguage": ["English", "Korean"]}
   ]
 }
 </script>
@@ -100,244 +99,488 @@
 
 <style>
 :root{
-  --ink:#0f2347; --ink-2:#2a3c5e; --muted:#5b6a83; --blue:#1e5bd0; --blue-dark:#16469f;
-  --sky:#5fb8e0; --wash:#eef6fb; --mist:#f6f8fb; --line:#e2e8f0; --gold:#b48a5c; --white:#fff;
-  --serif:"Gilda Display", Georgia, "Times New Roman", serif;
-  --sans:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --header-h:72px; --radius:18px; --max:1180px;
+  --navy:#0a1a3f; --navy-2:#122a5c; --blue:#0033c3; --blue-2:#1f4fe0; --aqua:#3fb8d8;
+  --silver:#c5cad3; --silver-2:#e7e9ee; --pearl:#f6f7f9; --ink:#121a2e; --text:#3a4357; --muted:#6a7386; --line:#e3e6ec; --white:#fff;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --top-h:68px; --cat-h:50px; --header-h:calc(var(--top-h) + var(--cat-h)); --max:1200px; --r:6px;
+  --silver-grad:linear-gradient(135deg,#ffffff 0%,#d9dde4 35%,#aab1bd 55%,#eef0f3 75%,#c5cad3 100%);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink-2);background:var(--white)}
+body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:1.7;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
-a:hover{color:var(--blue-dark)}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
-h1,h2,h3{color:var(--ink);font-weight:400;line-height:1.2;margin:0 0 .5em}
-h1,h2{font-family:var(--serif);letter-spacing:-.005em}
-h1{font-size:clamp(2.1rem,4.6vw,3.5rem)}
-h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
-h3{font-size:1.12rem;font-weight:650;letter-spacing:.005em}
+a:hover{color:var(--blue-2)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);line-height:1.25;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.4vw,3.6rem);font-weight:700;line-height:1.15}
+h2{font-size:clamp(1.75rem,3.1vw,2.55rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 1em}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;z-index:200}
 .skip:focus{left:8px}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
-.lead{font-size:1.12rem;color:var(--muted);max-width:62ch}
-.rule{width:44px;height:2px;background:var(--gold);border:0;margin:0 0 22px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.kicker{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.35rem;color:var(--muted);letter-spacing:0;margin-bottom:6px}
+.lead{font-size:1.06rem;color:var(--muted);max-width:64ch}
+.center{text-align:center}
+.center .eyebrow{justify-content:center}
+.center .eyebrow::after{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+.center .lead{margin-left:auto;margin-right:auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:.95rem;letter-spacing:.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-2);color:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:var(--silver-2);color:var(--navy)}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--silver)}
+.btn-outline:hover{border-color:var(--navy);color:var(--navy)}
+.btn-ghost-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost-w:hover{background:rgba(255,255,255,.1);color:#fff;border-color:#fff}
+.btn-sm{min-height:42px;padding:0 18px;font-size:.88rem}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.header-inner{height:var(--header-h);display:flex;align-items:center;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
-.brand svg{width:34px;height:34px}
-.brand-text{display:flex;flex-direction:column;line-height:1.05}
-.brand-name{font-family:var(--serif);font-size:1.22rem;letter-spacing:.06em;text-transform:uppercase}
-.brand-sub{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px}
-.main-nav{margin-left:auto}
-.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.main-nav a{display:block;padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-size:.92rem;font-weight:550;white-space:nowrap}
-.main-nav a:hover{background:var(--wash);color:var(--ink)}
-.main-nav a[aria-current="true"]{color:var(--blue);background:var(--wash)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:650;font-size:.97rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:var(--blue-dark);color:#fff}
-.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
-.header-book{flex-shrink:0}
-.menu-toggle,.mobile-book{display:none}
-.menu-toggle{width:48px;height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;align-items:center;justify-content:center;padding:0}
-.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s,background .2s}
-.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0}
-.menu-toggle span::before{top:-6px}.menu-toggle span::after{top:6px}
-.menu-toggle[aria-expanded="true"] span{background:transparent}
-.menu-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
-.menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{display:none}
-
-@media (max-width:1099px){
-  :root{--header-h:64px}
-  .main-nav,.header-book{display:none}
-  .mobile-book{display:inline-flex;margin-left:auto;min-height:44px;padding:0 16px;font-size:.92rem}
-  .menu-toggle{display:inline-flex}
-  .mobile-menu{position:fixed;inset:var(--header-h) 0 0 0;background:#fff;overflow-y:auto;z-index:49;padding:12px 0 40px;border-top:1px solid var(--line)}
-  .mobile-menu.open{display:block}
-  .mobile-menu ul{list-style:none;margin:0;padding:0 16px}
-  .mobile-menu li a{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 12px;font-size:1.18rem;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-  .mobile-menu li a::after{content:"→";color:var(--blue);font-weight:400}
-  .mobile-menu li a:hover,.mobile-menu li a:focus-visible{background:var(--wash)}
-  .mobile-menu .menu-group{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:22px 12px 6px;font-weight:650}
-  .mobile-menu .menu-cta{padding:24px 28px 0;display:grid;gap:12px}
-  body.menu-open{overflow:hidden}
+.site-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .2s}
+.site-header.scrolled{box-shadow:0 10px 30px -18px rgba(10,26,63,.35)}
+.top-row{height:var(--top-h);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);flex-shrink:0}
+.brand-mark{height:44px;width:auto}
+.brand-word{height:30px;width:auto}
+.top-util{margin-left:auto;display:flex;align-items:center;gap:6px}
+.top-util a.util{font-size:.84rem;font-weight:600;color:var(--text);text-decoration:none;padding:8px 12px;border-radius:999px}
+.top-util a.util:hover{background:var(--pearl);color:var(--navy)}
+.top-util .lang{display:flex;align-items:center;gap:2px;font-size:.78rem;font-weight:700;letter-spacing:.08em;margin-right:6px}
+.top-util .lang span{color:var(--navy);padding:6px 8px}
+.top-util .lang a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:999px}
+.top-util .lang a:hover{color:var(--navy);background:var(--pearl)}
+.header-book{min-height:44px;padding:0 22px;font-size:.88rem;white-space:nowrap}
+@media (max-width:600px){.header-book .long{display:none}}
+.cat-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.cat-bar ul{list-style:none;margin:0;padding:0;height:var(--cat-h);display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+.cat-bar ul::-webkit-scrollbar{display:none}
+.cat-bar li{flex:0 0 auto;display:flex;scroll-snap-align:start}
+.cat-bar a{position:relative;display:flex;align-items:center;padding:0 15px;font-size:.9rem;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap}
+.cat-bar a::after{content:"";position:absolute;left:15px;right:15px;bottom:-1px;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .25s}
+.cat-bar a:hover{color:var(--navy)}
+.cat-bar a[aria-current="true"]{color:var(--blue)}
+.cat-bar a[aria-current="true"]::after{transform:scaleX(1)}
+.cat-bar .sep{width:1px;background:var(--line);margin:14px 8px;flex:0 0 1px}
+.cat-bar .cat-book a{color:var(--blue);font-weight:800}
+@media (max-width:1023px){
+  :root{--top-h:60px;--cat-h:48px}
+  .top-util a.util{display:none}
+  .brand{gap:10px}
+  .brand-mark{height:36px}
+  .brand-word{height:25px}
+  .cat-bar .wrap{padding:0}
+  .cat-bar ul{padding:0 14px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent 100%)}
+  .cat-bar a{padding:0 13px;font-size:.88rem}
+  .cat-bar a::after{left:13px;right:13px}
 }
-@media (max-width:380px){.brand-sub{display:none}.brand-name{font-size:1.05rem}}
+@media (max-width:480px){.top-util .lang{display:none}.header-book{padding:0 16px}.brand{gap:8px}.brand-mark{height:30px}.brand-word{height:21px}}
+@media (max-width:360px){.brand-mark{height:26px}.brand-word{height:18px}}
+
+/* Anchors */
+[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
+section[id]{scroll-margin-top:calc(var(--header-h) - 56px)}
+@media (max-width:720px){section[id]{scroll-margin-top:calc(var(--header-h) - 36px)}}
+.anchor{opacity:0;margin-left:.3em;font-size:.55em;text-decoration:none;color:var(--silver);vertical-align:middle;transition:opacity .15s}
+h2:hover .anchor,.anchor:focus{opacity:1}
 
 /* Sections */
-[id]{scroll-margin-top:calc(var(--header-h) + 20px)}
-section[id]{scroll-margin-top:calc(var(--header-h) - 44px)}
-@media (max-width:720px){section[id]{scroll-margin-top:calc(var(--header-h) - 28px)}}
-.section{padding:96px 0}
-.section.tint{background:var(--mist)}
-.section-head{max-width:760px;margin-bottom:44px}
-.anchor{opacity:0;margin-left:.3em;font-size:.6em;text-decoration:none;color:var(--sky);vertical-align:middle;transition:opacity .15s}
-h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
-@media (max-width:720px){.section{padding:64px 0}.section-head{margin-bottom:30px}body{font-size:16.5px}}
+.section{padding:120px 0}
+.section.pearl{background:var(--pearl)}
+.section.navy{background:var(--navy);color:#c3cbe0}
+.navy h2,.navy h3{color:#fff}
+.navy .eyebrow{color:#9fb6ff}
+.navy .lead{color:#aeb8d2}
+.section-head{max-width:780px;margin-bottom:56px}
+.section-head.center{margin-left:auto;margin-right:auto}
+@media (max-width:720px){.section{padding:76px 0}.section-head{margin-bottom:36px}.wrap{padding:0 20px}body{font-size:16px}}
 
 /* Hero */
-.hero{padding:64px 0 72px;background:linear-gradient(180deg,var(--wash) 0%,#fff 78%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.hero h1{margin-bottom:18px}
-.hero h1 em{font-style:normal;color:var(--blue)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}
-.hero-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:.95rem}
-.hero-facts li{display:flex;gap:10px;align-items:flex-start}
-.hero-facts li::before{content:"";flex:0 0 8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--sky)}
-.hero-photo{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,35,71,.35);aspect-ratio:4/3}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
-@media (max-width:959px){.hero{padding:36px 0 56px}.hero-grid{grid-template-columns:1fr;gap:32px}.hero-photo{aspect-ratio:16/9;border-radius:20px}}
-@media (max-width:520px){.hero-facts{grid-template-columns:1fr}.hero-ctas .btn{flex:1 1 100%}}
+.hero{position:relative;min-height:min(720px,calc(100svh - var(--header-h)));display:flex;align-items:center;color:#fff;background:var(--navy);overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,26,63,.96) 0%,rgba(10,26,63,.88) 34%,rgba(10,26,63,.45) 62%,rgba(10,26,63,.08) 100%)}
+.hero-inner{width:100%;padding-top:72px;padding-bottom:150px}
+.hero-copy{max-width:620px}
+.hero .kicker{color:#c7d3f5;font-size:1.5rem}
+.hero-brand{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#fff;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.35)}
+.hero h1{color:#fff;margin-bottom:22px}
+.hero h1 .hl{background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#d2daee;font-size:1.1rem;max-width:54ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-strip{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(10,26,63,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-strip ul{list-style:none;margin:0 auto;padding:0 28px;max-width:var(--max);display:grid;grid-template-columns:repeat(4,1fr)}
+.hero-strip li{padding:24px 22px;border-left:1px solid rgba(255,255,255,.14);font-size:.9rem;color:#d2daee;line-height:1.45}
+.hero-strip li:first-child{border-left:0;padding-left:0}
+.hero-strip strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;color:#fff;letter-spacing:.01em;margin-bottom:2px}
+@media (max-width:959px){
+  .hero{min-height:0;display:block}
+  .hero-bg{position:relative;height:300px}
+  .hero::before{background:linear-gradient(180deg,rgba(10,26,63,0) 0,rgba(10,26,63,.15) 160px,rgba(10,26,63,1) 300px)}
+  .hero-inner{padding-top:8px;padding-bottom:40px;margin-top:-40px;position:relative}
+  .hero-strip{position:static;background:transparent;backdrop-filter:none}
+  .hero-strip ul{grid-template-columns:1fr 1fr;padding:0 20px 18px}
+  .hero-strip li{padding:16px 14px 16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.14)}
+}
+@media (max-width:480px){.hero-ctas .btn{flex:1 1 100%}.hero .kicker{font-size:1.25rem}}
 
-/* Concern cards */
-.concern-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.concern{display:flex;flex-direction:column;padding:28px 24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;text-decoration:none;color:var(--ink-2);transition:border-color .15s,transform .15s,box-shadow .15s}
-.concern:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,35,71,.35);color:var(--ink-2)}
-.concern .num{font-family:var(--serif);color:var(--gold);font-size:1.1rem;margin-bottom:12px}
-.concern h3{font-size:1.08rem;margin-bottom:8px}
-.concern p{font-size:.94rem;color:var(--muted);flex:1}
-.concern .go{font-size:.9rem;font-weight:650;color:var(--blue)}
-@media (max-width:959px){.concern-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.concern-grid{grid-template-columns:1fr}}
+/* Philosophy */
+.philosophy{padding:110px 0 100px;text-align:center}
+.philosophy blockquote{margin:0 auto 22px;max-width:860px;font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.25;color:var(--navy)}
+.philosophy blockquote em{font-style:italic;color:var(--blue)}
+.philosophy .lead{margin:0 auto}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line);text-align:left}
+.pillars div{padding:34px 34px 6px;border-left:1px solid var(--line)}
+.pillars div:first-child{border-left:0;padding-left:0}
+.pillars .no{font-family:var(--serif);font-size:1.05rem;color:var(--blue);letter-spacing:.12em;display:block;margin-bottom:10px}
+.pillars p{font-size:.95rem;color:var(--muted)}
+@media (max-width:820px){.pillars{grid-template-columns:1fr}.pillars div{border-left:0;padding:26px 0 4px;border-top:1px solid var(--line)}.pillars div:first-child{border-top:0}}
+
+/* Concern tiles */
+.concern-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.concern{position:relative;display:flex;flex-direction:column;min-height:330px;padding:34px 28px 28px;border-radius:var(--r);background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy) 70%);color:#bcc6de;text-decoration:none;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.concern::before{content:"";position:absolute;inset:0;border:1px solid rgba(197,202,211,.22);border-radius:var(--r);pointer-events:none}
+.concern:hover{transform:translateY(-4px);box-shadow:0 28px 50px -28px rgba(10,26,63,.7);color:#bcc6de}
+.concern .type{font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9fb6ff}
+.concern .letter{font-family:var(--serif);font-size:4.4rem;line-height:1;margin:10px 0 18px;background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.concern h3{color:#fff;font-size:1.15rem;margin-bottom:10px}
+.concern p{font-size:.9rem;line-height:1.6;flex:1}
+.concern .go{font-size:.85rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;margin-top:8px}
+@media (max-width:1023px){.concern-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.concern-grid{grid-template-columns:1fr}.concern{min-height:0}.concern .letter{font-size:3.4rem;margin:6px 0 12px}}
+
+/* Why combine (navy band) */
+.combine{background:radial-gradient(120% 80% at 50% 0%,var(--navy-2) 0%,var(--navy) 60%)}
+.layers{border-top:1px solid rgba(197,202,211,.3)}
+.layer{position:relative;display:grid;grid-template-columns:1.05fr 1.1fr 1.25fr 1.25fr;gap:28px;align-items:center;padding:22px 0 22px 34px;border-bottom:1px solid rgba(197,202,211,.14)}
+.layer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#fff)}
+.layer:nth-child(2){--c:#eef3ff}.layer:nth-child(3){--c:#bcd0ff}.layer:nth-child(4){--c:#7fa3ff}.layer:nth-child(5){--c:#f1d9a6}.layer:nth-child(6){--c:#d9897e}.layer:nth-child(7){--c:linear-gradient(180deg,#3fb8d8,#0033c3)}
+.layer.layer-head{padding-top:14px;padding-bottom:14px}
+.layer.layer-head::before{display:none}
+.layer-head span{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#9fb6ff}
+.layer p{margin:0;font-size:.93rem;color:#c3cbe0;line-height:1.55}
+.layer .tools{color:#fff;font-weight:700}
+.depth{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.depth .no{grid-row:span 2;font-family:var(--serif);font-size:1.9rem;line-height:1;background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.depth strong{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:#fff;letter-spacing:.01em;line-height:1.1}
+.depth em{font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8f9cbc}
+@media (max-width:959px){
+  .layer-head{display:none!important}
+  .layer{grid-template-columns:1fr 1fr;gap:10px 22px;padding:22px 0 22px 26px}
+  .layer .depth{grid-column:1/-1;margin-bottom:4px}
+}
+@media (max-width:959px){.layer p::before{display:block;font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8f9cbc;margin-bottom:2px}.layer p:nth-of-type(1)::before{content:"What changes"}.layer p:nth-of-type(2)::before{content:"Treatments"}.layer p:nth-of-type(3)::before{content:"Often suits"}}
+@media (max-width:560px){.layer{grid-template-columns:1fr}}
+.recipes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.recipe{padding:30px 28px 22px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid rgba(197,202,211,.2)}
+.recipe .lbl{display:block;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#9fb6ff;margin-bottom:14px}
+.recipe .formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.recipe .formula span{font-family:var(--serif);font-weight:600;font-size:1.55rem;color:#fff;line-height:1.1}
+.recipe .formula i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(197,202,211,.45);color:var(--silver);font-size:1rem}
+.recipe p{font-size:.92rem;color:#aeb8d2;margin:0 0 6px}
+.combine-note{margin:26px 0 0;text-align:center;font-size:.85rem;color:#8f9cbc}
+@media (max-width:900px){.recipes{grid-template-columns:1fr}}
+
+/* Product & device line-ups */
+.lineup{display:flex;gap:16px;align-items:stretch;margin-top:28px;padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.section:not(.pearl) .lineup{background:var(--pearl);border-color:transparent}
+.lineup-head{flex:1.25 1 0;display:flex;flex-direction:column;justify-content:center;padding:0 10px 0 6px}
+.lineup-head .lbl{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lineup-head h3{font-family:var(--serif);font-weight:600;font-size:1.6rem;letter-spacing:0;color:var(--navy);margin:0 0 8px}
+.lineup-head p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.55}
+.lineup figure{flex:1 1 0;min-width:0;margin:0}
+.lineup .ph{aspect-ratio:1;border-radius:4px;overflow:hidden;background:#eceef1}
+.lineup .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lineup figure:hover .ph img{transform:scale(1.05)}
+.lineup figcaption{padding-top:10px;line-height:1.3}
+.lineup figcaption strong{display:block;color:var(--ink);font-size:.95rem}
+.lineup figcaption span{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+@media (max-width:820px){.lineup{flex-wrap:wrap;padding:22px}.lineup-head{flex:1 1 100%;padding:0 0 6px}.lineup figure{flex:1 1 calc(50% - 8px)}}
+.card-media{margin:-30px -28px 22px;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r) var(--r) 0 0;background:var(--pearl)}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.card .sig{z-index:1}
 
 /* Doctors */
-.doctors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.doctor{display:grid;grid-template-columns:180px 1fr;gap:26px;padding:28px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
-.doctor img{border-radius:14px;aspect-ratio:1;object-fit:cover;background:var(--mist)}
-.doctor h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:2px}
-.doctor .role{color:var(--blue);font-weight:600;font-size:.95rem;margin-bottom:12px}
-.doctor ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--muted)}
-.doctor li{margin-bottom:4px}
-.badge{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--wash);color:var(--blue);margin-bottom:12px}
-@media (max-width:1023px){.doctors{grid-template-columns:1fr}}
-@media (max-width:560px){.doctor{grid-template-columns:1fr;padding:22px}.doctor img{max-width:180px}}
+.doctors{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch}
+.care{display:flex;flex-direction:column}
+.care-title{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
+.care-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.care-grid figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;min-height:210px;background:var(--navy)}
+.care-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.care-grid figure:hover img{transform:scale(1.05)}
+.care-grid figure::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,26,63,0) 35%,rgba(10,26,63,.88) 100%)}
+.care-grid figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px;font-size:.8rem;line-height:1.45;color:#d2daee}
+.care-grid figcaption strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.22rem;color:#fff;letter-spacing:.01em}
+@media (max-width:520px){.care-grid{grid-template-columns:1fr}.care-grid figure{min-height:200px}}
+.doctor{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:42% 1fr}
+.doctor .portrait{position:relative;background:linear-gradient(180deg,var(--silver-2),var(--pearl))}
+.doctor .portrait img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.doctor .body{padding:32px 30px 26px}
+.doctor .role-top{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.doctor h3{font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:0;margin-bottom:4px}
+.doctor .role{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:16px}
+.doctor ul{list-style:none;margin:0;padding:0;font-size:.86rem;color:var(--muted);line-height:1.5}
+.doctor li{padding:7px 0;border-top:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#eef2ff;color:var(--blue);margin-bottom:14px}
+@media (max-width:1100px){.doctors{grid-template-columns:1fr}}
+@media (max-width:620px){.doctor{grid-template-columns:1fr}.doctor .portrait img{aspect-ratio:1}.doctor .body{padding:26px 22px 20px}}
 
-/* Treatments */
-.treat-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
-.treat-intro .section-head{margin-bottom:0}
-.treat-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10}
+/* Treatment sections */
+.treat-head{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:end;margin-bottom:48px}
+.treat-head .section-head{margin-bottom:0}
+.treat-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;position:relative}
 .treat-photo img{width:100%;height:100%;object-fit:cover}
-@media (max-width:959px){.treat-intro{grid-template-columns:1fr;gap:24px}}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-.card{padding:26px 24px 22px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
-.tint .card{border-color:#e6ecf3}
-.card h3{margin-bottom:8px}
-.card p{font-size:.95rem;color:var(--muted);margin-bottom:14px}
-.card .for{font-size:.88rem;color:var(--ink-2);margin-bottom:14px}
-.card .for strong{color:var(--ink);font-weight:650}
-.chips{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.chips li{font-size:.8rem;font-weight:600;color:var(--ink);background:var(--wash);border-radius:999px;padding:5px 11px}
-.callouts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-.callout{padding:26px 26px 20px;border-radius:var(--radius);background:var(--ink);color:#d9e3f2}
-.callout h3{color:#fff}
-.callout p,.callout li{font-size:.95rem}
-.callout ul{padding-left:18px;margin:0 0 1em}
-.callout.light{background:var(--wash);color:var(--ink-2)}
+.treat-photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.55);border-radius:3px;pointer-events:none}
+@media (max-width:959px){.treat-head{grid-template-columns:1fr;gap:28px}}
+.type-tag{display:inline-flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.type-tag .t{font-family:var(--serif);font-size:3rem;line-height:.8;color:var(--blue)}
+.type-tag .n{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.signs{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:30px 34px;margin-bottom:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.pearl .signs{background:#fff}
+.section:not(.pearl) .signs{background:var(--pearl);border-color:transparent}
+.signs h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:0;margin:0;color:var(--navy);white-space:nowrap}
+.signs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.signs li{position:relative;padding-left:28px;font-size:.95rem;color:var(--text)}
+.signs li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (max-width:820px){.signs{grid-template-columns:1fr;gap:16px;padding:24px 22px}.signs ul{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+@media (max-width:400px){.cards{grid-template-columns:1fr}}
+.card{position:relative;padding:30px 28px 26px;border-radius:var(--r);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s,border-color .25s}
+.card::before{content:"";position:absolute;left:28px;right:28px;top:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--aqua));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.card:hover{box-shadow:0 24px 44px -30px rgba(10,26,63,.45);border-color:#d5dae3}
+.card:hover::before{transform:scaleX(1)}
+.card .cat{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.card h3{font-size:1.18rem;margin-bottom:10px}
+.card p{font-size:.93rem;color:var(--muted);margin-bottom:16px}
+.card .for{font-size:.88rem;color:var(--text)}
+.card .for strong{color:var(--ink)}
+.card .sig{position:absolute;top:22px;right:22px;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--navy);padding:5px 10px;border-radius:999px}
+.chips{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:.78rem;font-weight:700;color:var(--navy);background:var(--pearl);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.callouts{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:28px}
+.callout{position:relative;padding:38px 36px 26px;border-radius:var(--r);background:linear-gradient(150deg,var(--navy-2),var(--navy));color:#c3cbe0;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(197,202,211,.18)}
+.callout .lbl{display:block;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#9fb6ff;margin-bottom:10px}
+.callout h3{color:#fff;font-size:1.3rem}
+.callout p{font-size:.95rem}
+.callout.light{background:#fff;border:1px solid var(--line);color:var(--text)}
+.callout.light::after{border-color:var(--line)}
+.callout.light .lbl{color:var(--blue)}
 .callout.light h3{color:var(--ink)}
-@media (max-width:820px){.callouts{grid-template-columns:1fr}}
-.section-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px;padding:22px 26px;border:1px dashed #c9d6e6;border-radius:var(--radius)}
-.section-cta p{margin:0;font-weight:600;color:var(--ink)}
+.section:not(.pearl) .callout.light{background:var(--pearl);border-color:transparent}
+@media (max-width:860px){.callouts{grid-template-columns:1fr}.callout{padding:30px 24px 20px}}
+.section-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:28px;padding:26px 30px;border-radius:var(--r);border:1px solid var(--silver)}
+.section-cta p{margin:0;font-weight:700;color:var(--navy);font-size:1.02rem}
 .section-cta .btn{margin-left:auto}
-@media (max-width:620px){.section-cta .btn{margin-left:0;width:100%}}
+@media (max-width:640px){.section-cta{padding:22px}.section-cta .btn{margin-left:0;width:100%}}
 
-/* Steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
-.steps li{counter-increment:step;padding:26px 24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
-.steps li::before{content:counter(step,decimal-leading-zero);font-family:var(--serif);font-size:1.6rem;color:var(--gold);display:block;margin-bottom:6px}
-.steps h3{margin-bottom:6px}
-.steps p{font-size:.94rem;color:var(--muted);margin:0}
-@media (max-width:959px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-@media (max-width:859px){.two-col{grid-template-columns:1fr;gap:28px}}
-.checklist{list-style:none;margin:0;padding:0}
-.checklist li{position:relative;padding:0 0 14px 32px}
-.checklist li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%231e5bd0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+/* Steps (navy band) */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.steps li{position:relative;counter-increment:step;padding:32px 30px 28px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid rgba(197,202,211,.18)}
+.steps li::before{content:"STEP " counter(step,decimal-leading-zero);display:block;font-size:.7rem;font-weight:800;letter-spacing:.22em;color:#9fb6ff;margin-bottom:14px}
+.steps li::after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:10px;border-top:1.5px solid var(--silver);border-right:1.5px solid var(--silver);transform:translateY(-50%) rotate(45deg);z-index:1}
+.steps li:nth-child(3n)::after,.steps li:last-child::after{display:none}
+.steps h3{font-size:1.15rem;margin-bottom:8px}
+.steps p{font-size:.92rem;color:#aeb8d2;margin:0}
+@media (max-width:959px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3n)::after{display:block}.steps li:nth-child(2n)::after{display:none}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}.steps li::after{display:none!important}}
+
+/* Two-col / checklist */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:859px){.two-col{grid-template-columns:1fr}}
+.panel{padding:34px 32px 18px;border-radius:var(--r);background:#fff;border:1px solid var(--line);margin-bottom:16px}
+.panel h3{margin-bottom:12px}
+.panel h3:not(:first-child){margin-top:22px}
+.checklist{list-style:none;margin:0 0 1em;padding:0}
+.checklist li{position:relative;padding:0 0 12px 30px;font-size:.96rem}
+.checklist li::before{content:"";position:absolute;left:0;top:.4em;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 
 /* Location */
-.loc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.loc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
 @media (max-width:959px){.loc-grid{grid-template-columns:1fr}}
-.panel{padding:28px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);margin-bottom:18px}
-.panel h3{margin-bottom:10px}
-.addr-en{font-size:1.05rem;color:var(--ink);font-weight:600;margin-bottom:6px}
-.addr-ko{font-size:.98rem;color:var(--ink-2);background:var(--mist);border-radius:12px;padding:12px 14px;margin:12px 0}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px}
-.btn-sm{min-height:42px;padding:0 16px;font-size:.9rem}
+.addr-en{font-size:1.06rem;color:var(--ink);font-weight:700;margin-bottom:8px}
+.addr-ko{font-size:.98rem;color:var(--text);background:var(--pearl);border-left:2px solid var(--blue);padding:12px 16px;margin:12px 0 16px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
 .route{margin:0 0 14px;padding-left:18px}
 .route li{margin-bottom:8px;font-size:.95rem}
 .hours{width:100%;border-collapse:collapse;font-size:.97rem}
-.hours th,.hours td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
 .hours th{font-weight:600;color:var(--ink)}
-.hours td{text-align:right}
-.small{font-size:.88rem;color:var(--muted)}
-.loc-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.loc-photos img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hours td{text-align:right;font-weight:600;color:var(--navy)}
+.hours tr.closed td{color:var(--muted);font-weight:500}
+.small{font-size:.87rem;color:var(--muted)}
+.loc-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loc-photos img{border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;width:100%}
 .loc-photos img:first-child{grid-column:1/-1}
-
-/* Booking */
-.book{background:linear-gradient(180deg,#fff 0%,var(--wash) 100%)}
-.book-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
-@media (max-width:959px){.book-grid{grid-template-columns:1fr}}
-.form{padding:30px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(15,35,71,.3)}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:600;color:var(--ink);font-size:.93rem;margin-bottom:6px}
-.field .opt{font-weight:400;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:12px 14px;border:1.5px solid #cfd9e6;border-radius:12px;background:#fff;min-height:48px}
-.field textarea{min-height:110px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(95,184,224,.35)}
-.field input:user-invalid{border-color:#c0392b}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:560px){.field-row{grid-template-columns:1fr}.form{padding:22px}}
-.form-note{font-size:.86rem;color:var(--muted);margin:12px 0 0}
-.form-status{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--wash);font-size:.92rem;display:none}
-.form-status.show{display:block}
-.channels{display:grid;gap:12px}
-.channel{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink-2);min-height:72px}
-.channel:hover{border-color:var(--sky);color:var(--ink-2)}
-.channel .ico{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700}
-.channel strong{display:block;color:var(--ink);font-size:1rem}
-.channel span.sub{font-size:.87rem;color:var(--muted)}
-.ico.mail{background:var(--blue)}.ico.wa{background:#1f9d55}.ico.kakao{background:#fae100;color:#3a1d1d}.ico.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}.ico.tel{background:var(--ink)}.ico.naver{background:#03c75a}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.map-card{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.map-card img,.map-card iframe{display:block;width:100%;aspect-ratio:1;border:0;object-fit:cover}
+.map-card figcaption{padding:16px 20px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line)}
+.map-card figcaption strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--navy)}
+@media (max-width:820px){.maps{grid-template-columns:1fr}.map-card iframe{aspect-ratio:4/3}}
 
 /* Videos */
-.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media (max-width:959px){.videos{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:620px){.videos{grid-template-columns:repeat(2,1fr);gap:12px}}
+.vtrack{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+.vtrack::-webkit-scrollbar{display:none}
+.vtrack li{scroll-snap-align:start}
+@media (max-width:959px){.vtrack{grid-auto-columns:calc((100% - 32px)/3)}}
+@media (max-width:620px){.vtrack{grid-auto-columns:calc((100% - 12px)/2.2);gap:12px}}
+.vctrl{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.vbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--silver);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.vbtn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.vbtn svg{width:20px;height:20px}
 .video{display:block;text-decoration:none;color:var(--ink)}
-.video .thumb{position:relative;aspect-ratio:9/14;border-radius:16px;overflow:hidden;background:var(--ink)}
-.video img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
-.video .thumb::after{content:"";position:absolute;inset:auto 12px 12px auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 5l8 5-8 5z' fill='%230f2347'/%3E%3C/svg%3E") center/18px no-repeat}
-.video span{display:block;font-size:.9rem;font-weight:600;line-height:1.35;margin-top:10px}
+.video .thumb{position:relative;aspect-ratio:9/14;border-radius:var(--r);overflow:hidden;background:var(--navy)}
+.video img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .4s}
+.video:hover img{transform:scale(1.07)}
+.video .thumb::after{content:"";position:absolute;inset:auto 12px 12px auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 5l8 5-8 5z' fill='%230a1a3f'/%3E%3C/svg%3E") center/18px no-repeat}
+.video span{display:block;font-size:.9rem;font-weight:700;line-height:1.4;margin-top:12px}
 .video:hover span{color:var(--blue)}
 
 /* FAQ */
-.faq{max-width:860px}
+.faq{max-width:900px;margin:0 auto;border-top:2px solid var(--navy)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-weight:650;color:var(--ink);font-size:1.04rem}
+.faq summary{cursor:pointer;list-style:none;display:flex;gap:18px;align-items:flex-start;padding:24px 48px 24px 0;position:relative;font-weight:700;color:var(--ink);font-size:1.04rem}
+.faq summary::before{content:"Q";font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--blue);flex:0 0 auto}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:1.6rem;font-weight:300;color:var(--blue)}
-.faq details[open] summary::after{content:"–"}
-.faq details > div{padding:0 0 18px;color:var(--muted)}
+.faq summary::after{content:"";position:absolute;right:8px;top:30px;width:9px;height:9px;border-right:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:34px}
+.faq details > div{padding:0 0 22px 38px;color:var(--muted)}
+
+/* Booking (bottom) */
+.book{position:relative;background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy) 60%);color:#c3cbe0;overflow:hidden}
+.book::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(197,202,211,.14)}
+.book::after{content:"";position:absolute;right:-90px;top:-90px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(197,202,211,.1)}
+.book h2{color:#fff}
+.book .eyebrow{color:#9fb6ff}
+.book .lead{color:#aeb8d2}
+.book-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+@media (max-width:1023px){.book-grid{grid-template-columns:1fr}}
+.form{padding:40px 38px 32px;border-radius:var(--r);background:#fff;color:var(--text);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.form h3{font-family:var(--serif);font-weight:600;font-size:1.8rem;letter-spacing:0;margin-bottom:4px}
+.form .form-intro{font-size:.92rem;color:var(--muted);margin-bottom:24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;color:var(--ink);font-size:.88rem;margin-bottom:7px}
+.field .req{color:var(--blue)}
+.field .opt{font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:13px 15px;border:1px solid #cfd5df;border-radius:4px;background:#fff;min-height:50px;transition:border-color .2s,box-shadow .2s}
+.field select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%230a1a3f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px no-repeat;padding-right:42px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(0,51,195,.15)}
+.field [aria-invalid="true"]{border-color:#c0392b}
+.field .err{font-size:.83rem;color:#c0392b;margin:6px 0 0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:600px){.field-row{grid-template-columns:1fr}.form{padding:28px 20px 24px}}
+fieldset.field{border:0;padding:0;margin:0 0 18px;min-width:0}
+fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88rem;margin-bottom:7px}
+.pick{display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px}
+@media (max-width:720px){.pick{grid-template-columns:1fr}}
+.cal{border:1px solid #cfd5df;border-radius:6px;padding:14px 14px 10px;background:#fff}
+.cal-field.invalid .cal{border-color:#c0392b}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-month{margin:0;font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--navy)}
+.cal-nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.cal-nav:hover:not([disabled]){border-color:var(--navy)}
+.cal-nav[disabled]{opacity:.3;cursor:default}
+.cal-nav svg{width:16px;height:16px}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-dow span{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 0}
+.cal-grid button{aspect-ratio:1;min-height:36px;border:0;border-radius:50%;background:transparent;font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.cal-grid button:hover:not([disabled]){background:#eef2ff;color:var(--blue)}
+.cal-grid button[disabled]{color:#c3c8d2;font-weight:500;cursor:default;text-decoration:line-through;text-decoration-color:#dde1e8}
+.cal-grid button.today{box-shadow:inset 0 0 0 1px var(--silver)}
+.cal-grid button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.cal-grid .blank{visibility:hidden}
+.cal-note{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.picked{font-size:.88rem;color:var(--muted);margin:0 0 10px;min-height:1.4em}
+.picked strong{color:var(--navy)}
+.slots{display:grid;gap:8px}
+.slot{position:relative;display:block;cursor:pointer}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.slot span{display:block;padding:14px 16px 13px 48px;border:1px solid #cfd5df;border-radius:6px;font-size:.84rem;color:var(--muted);line-height:1.35;transition:border-color .15s,background .15s;position:relative}
+.slot span::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid var(--silver);background:#fff;transition:border .15s}
+.slot strong{display:block;font-size:.98rem;color:var(--ink)}
+.slot:hover span{border-color:var(--navy)}
+.slot input:checked + span{border-color:var(--blue);background:#f2f5ff;box-shadow:0 0 0 1px var(--blue)}
+.slot input:checked + span::before{border:6px solid var(--blue)}
+.slot input:focus-visible + span{outline:3px solid var(--aqua);outline-offset:2px}
+.slot input:disabled + span{opacity:.45;cursor:not-allowed}
+.slot .sat-note{display:none;font-style:normal;font-size:.75rem;color:#b5651d}
+.slot.off .sat-note{display:block}
+.time-field.invalid .slot span{border-color:#c0392b}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--pearl);border-radius:4px;font-size:.85rem;line-height:1.55;margin:4px 0 6px}
+.consent input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
+.consent label{color:var(--text)}
+.consent-more{font-size:.8rem;color:var(--muted);margin:6px 0 18px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%;min-height:56px;font-size:1rem}
+.form .btn[disabled]{opacity:.65;cursor:progress}
+.form-status{margin-top:16px;padding:16px 18px;border-radius:4px;font-size:.92rem;display:none}
+.form-status.show{display:block}
+.form-status.ok{background:#eaf6ef;color:#14532d}
+.form-status.bad{background:#fdeeee;color:#7f1d1d}
+.form-done{text-align:center;padding:30px 6px 10px}
+.form-done .tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/34px no-repeat}
+.form-done h3{margin-bottom:10px}
+.channels{display:grid;gap:10px}
+.channels .ch-title{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#9fb6ff;margin:4px 0 6px}
+.channel{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(197,202,211,.18);text-decoration:none;color:#c3cbe0;min-height:70px;transition:background .2s,border-color .2s}
+.channel:hover{background:rgba(255,255,255,.1);border-color:rgba(197,202,211,.4);color:#c3cbe0}
+.channel .ico{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.channel .ico svg{width:22px;height:22px}
+.channel strong{display:block;color:#fff;font-size:.98rem}
+.channel span.sub{font-size:.84rem;color:#aeb8d2}
+.ico.mail{background:#fff;color:var(--navy)}.ico.wa{background:#25d366;color:#fff}.ico.kakao{background:#fee500;color:#3a1d1d}.ico.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff}.ico.tel{background:var(--blue);color:#fff}.ico.naver{background:#03c75a;color:#fff}
 
 /* Footer */
-.site-footer{background:var(--ink);color:#b9c6da;padding:56px 0 40px;font-size:.92rem}
-.site-footer a{color:#fff}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.site-footer{background:#06112b;color:#9aa6c2;padding:64px 0 44px;font-size:.9rem}
+.site-footer a{color:#dfe5f3;text-decoration:none}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
 @media (max-width:820px){.foot-grid{grid-template-columns:1fr}}
-.site-footer .foot-name{font-family:var(--serif);font-size:1.4rem;color:#fff;margin-bottom:.4em}
-.site-footer h3{color:#fff;font-size:.95rem}
+.site-footer .foot-name{display:flex;align-items:center;gap:12px;margin-bottom:1em}
+.foot-name img:first-child{height:44px;width:auto}.foot-name img:last-child{height:30px;width:auto}
+.site-footer h3{color:#fff;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
 .site-footer ul{list-style:none;padding:0;margin:0}
-.site-footer li{margin-bottom:6px}
-.disclaimer{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:22px;font-size:.82rem;color:#8fa0bb}
+.site-footer li{margin-bottom:7px}
+.disclaimer{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:24px;font-size:.8rem;color:#7d8aa8}
+
+/* Floating quick menu */
+.quick{position:fixed;right:20px;bottom:24px;z-index:70;display:flex;flex-direction:column;align-items:center;gap:10px}
+.quick-list{list-style:none;margin:0;padding:8px 0;width:78px;background:#fff;border-radius:40px;box-shadow:0 18px 40px -16px rgba(10,26,63,.45);border:1px solid var(--line)}
+.quick-list a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;text-decoration:none;color:var(--navy);font-size:.64rem;font-weight:700;letter-spacing:.01em;line-height:1.1;border-radius:20px}
+.quick-list a:hover{background:var(--pearl);color:var(--blue)}
+.quick-list li + li a{border-top:1px solid var(--line);border-radius:0}
+.quick-list li:first-child a{border-radius:32px 32px 0 0}
+.quick-list li:last-child a{border-radius:0 0 32px 32px}
+.quick-list .qi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.quick-list .qi svg{width:19px;height:19px}
+.quick-toggle,.to-top{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -12px rgba(10,26,63,.55)}
+.quick-toggle{display:none;background:var(--blue);color:#fff}
+.quick-toggle svg{width:26px;height:26px}
+.quick-toggle .x{display:none}
+.quick.open .quick-toggle .x{display:block}
+.quick.open .quick-toggle .chat{display:none}
+.to-top{background:var(--navy);color:#fff;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{width:20px;height:20px}
+@media (max-width:1023px){
+  .quick{right:14px;bottom:16px}
+  .quick-toggle{display:grid}
+  .quick-list{display:none;width:72px}
+  .quick.open .quick-list{display:block}
+  .to-top{width:48px;height:48px;order:-2}
+}
 
 /* Review mode: only on localhost or with ?review=1 */
 .review-mode [data-review]{outline:2px dashed #e0a100;outline-offset:3px;position:relative}
@@ -345,114 +588,193 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
 .review-mode .chips [data-review]{cursor:help}
 .review-mode .chips [data-review]::after{content:"?";display:inline-block;margin:0 0 0 6px;padding:0 5px;border-radius:50%;font-size:10px;line-height:15px}
 .review-banner{display:none}
-.review-mode .review-banner{display:block;position:fixed;bottom:12px;left:12px;z-index:60;background:#fff6d6;color:#7a5600;border:1px solid #e0a100;border-radius:10px;padding:8px 12px;font:600 12px/1.3 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.review-mode .review-banner{display:block;position:fixed;bottom:12px;left:12px;z-index:60;max-width:calc(100% - 120px);background:#fff6d6;color:#7a5600;border:1px solid #e0a100;border-radius:10px;padding:8px 12px;font:600 12px/1.3 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="review-banner" role="note">Review mode: dashed items need confirmation. Not shown on the live site.</div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
+<header class="site-header" id="site-header">
+  <div class="wrap top-row">
     <a class="brand" href="#top" aria-label="Silver Lining Clinic, back to top">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#1e5bd0" stroke-width="1.6" stroke-linejoin="round"><path d="M9 29h22a7 7 0 0 0 .6-13.97A10 10 0 0 0 12.2 13.6 7.7 7.7 0 0 0 9 29z"/><path d="M12.5 21.5l6-6 4 7 5-4.5M18.5 15.5l-2 13.5M22.5 22.5l3 6.5" stroke-width="1.1"/></g><g fill="#1e5bd0"><circle cx="12.5" cy="21.5" r="1.6"/><circle cx="18.5" cy="15.5" r="1.6"/><circle cx="22.5" cy="22.5" r="1.6"/><circle cx="27.5" cy="18" r="1.6"/></g></svg>
-      <span class="brand-text"><span class="brand-name">Silver Lining</span><span class="brand-sub">Clinic · Songdo</span></span>
+      <img class="brand-mark" src="assets/logo-mark.png" width="240" height="154" alt="">
+      <img class="brand-word" src="assets/logo-wordmark.png" width="560" height="120" alt="Silver Lining Clinic">
     </a>
-    <nav class="main-nav" aria-label="Main">
-      <ul>
+    <div class="top-util">
+      <a class="util" href="#location">Location &amp; Hours</a>
+      <a class="util" href="tel:+82328588111">+82 32-858-8111</a>
+      <span class="lang"><span aria-current="true">EN</span><a href="https://silverlining.clinic/" hreflang="ko" lang="ko">KR</a></span>
+      <a class="btn btn-primary header-book js-book" href="#book">Book<span class="long">&nbsp;a Consultation</span></a>
+    </div>
+  </div>
+  <nav class="cat-bar" aria-label="Page sections">
+    <div class="wrap">
+      <ul id="cat-list">
         <li><a href="#face-neck-lifting">Face &amp; Neck</a></li>
         <li><a href="#skin-quality">Skin</a></li>
         <li><a href="#body-contouring">Body</a></li>
         <li><a href="#weight-wellness">Wellness</a></li>
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="#why-combine">Why Combine</a></li>
+        <li><a href="#doctors">Doctor</a></li>
         <li><a href="#your-visit">Your Visit</a></li>
-        <li><a href="#location">Getting Here</a></li>
+        <li><a href="#short-stays">Short Stays</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#videos">Videos</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li class="cat-book"><a href="#book">Appointments</a></li>
       </ul>
-    </nav>
-    <a class="btn btn-primary header-book" href="#book">Book a Consultation</a>
-    <a class="btn btn-primary mobile-book" href="#book">Book</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
-  </div>
-</header>
-<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
-    <ul>
-      <li class="menu-group" aria-hidden="true">Treatments</li>
-      <li><a href="#face-neck-lifting">Face &amp; Neck Lifting</a></li>
-      <li><a href="#skin-quality">Skin, Pigmentation &amp; Acne</a></li>
-      <li><a href="#body-contouring">Body Contouring</a></li>
-      <li><a href="#weight-wellness">Weight &amp; Wellness</a></li>
-      <li class="menu-group" aria-hidden="true">Visiting us</li>
-      <li><a href="#doctors">English-Speaking Doctors</a></li>
-      <li><a href="#your-visit">Your First Visit</a></li>
-      <li><a href="#short-stays">Short Stays &amp; Airline Crew</a></li>
-      <li><a href="#location">Getting Here &amp; Hours</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <div class="menu-cta">
-      <a class="btn btn-primary" href="#book">Book a Consultation</a>
-      <a class="btn btn-ghost js-wa" href="https://wa.me/821086178111" rel="noopener" target="_blank">Message us on WhatsApp</a>
     </div>
-</nav>
+  </nav>
+</header>
 
 <main id="main">
 
 <!-- HERO -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Songdo International City · Incheon, Korea</span>
-      <h1 id="hero-title">English-Speaking Dermatology &amp; Aesthetic Clinic in <em>Songdo, Incheon</em></h1>
+  <div class="hero-bg"><img src="assets/clinic-signage-1600.jpg" srcset="assets/clinic-signage-800.jpg 800w, assets/clinic-signage-1600.jpg 1600w" sizes="100vw" width="1600" height="900" alt="Silver Lining Clinic's signage: blue letters spelling SILVER LINING on a softly lit white wall" fetchpriority="high"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="hero-brand">Silver Lining Clinic</span>
+      <span class="kicker">Songdo International City, Incheon</span>
+      <h1 id="hero-title">English-Speaking Dermatology &amp; Aesthetic Clinic in <span class="hl">Songdo, Incheon</span></h1>
       <p class="lead">Doctor-led care for lifting, skin quality, body contouring and wellness. Consult in English, get a clear plan for your concern, and book before you arrive in Korea.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#book">Book a Consultation</a>
-        <a class="btn btn-ghost" href="#location">How to Find Us</a>
+        <a class="btn btn-light js-book" href="#book">Book a Consultation <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost-w" href="#treatments">Find Your Concern</a>
       </div>
-      <ul class="hero-facts">
-        <li>English consultations with Dr. Rick Kim</li>
-        <li>Private treatment rooms</li>
-        <li>Ultrasound-based assessment for body concerns</li>
-        <li>Reply by email, WhatsApp or KakaoTalk</li>
-      </ul>
     </div>
-    <div class="hero-photo">
-      <img src="assets/clinic-signage-800.jpg" srcset="assets/clinic-signage-800.jpg 800w, assets/clinic-signage-1600.jpg 1600w" sizes="(min-width: 960px) 50vw, 100vw" width="1600" height="900" alt="Silver Lining Clinic's signage: blue letters spelling SILVER LINING on a softly lit white wall" fetchpriority="high">
+  </div>
+  <div class="hero-strip">
+    <ul>
+      <li><strong>English consultations</strong>With Dr. Rick Kim</li>
+      <li><strong>Doctor-led plans</strong>Assessment before treatment</li>
+      <li><strong>Private rooms</strong>Calm, discreet treatment spaces</li>
+      <li><strong>Book from abroad</strong>Email, WhatsApp or KakaoTalk</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" aria-label="Our approach">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center">Our approach</span>
+    <blockquote>“And every body has a <em>silver lining</em>.”</blockquote>
+    <p class="lead">The words on our lounge wall sum up how we work. Before we suggest any treatment, we find out what is actually causing your concern, then design a plan around it and around your time in Korea.</p>
+    <div class="pillars">
+      <div><span class="no">I.</span><h3>Diagnose first</h3><p>Sagging, pigmentation or stubborn fat can each have several causes. The doctor identifies which apply to you before choosing a treatment.</p></div>
+      <div><span class="no">II.</span><h3>Combine with purpose</h3><p>When treatments are combined, each one has its own job, such as a different depth or a different problem. You'll hear why before you decide.</p></div>
+      <div><span class="no">III.</span><h3>Plan around your stay</h3><p>Downtime, flights and follow-up are part of the plan, whether you live in Songdo or are here for a few days.</p></div>
     </div>
   </div>
 </section>
 
 <!-- CONCERNS -->
-<section class="section" id="treatments" aria-labelledby="treatments-title">
+<section class="section pearl" id="treatments" aria-labelledby="treatments-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head center">
       <span class="eyebrow">Treatments</span>
       <h2 id="treatments-title">Find Treatments by Concern <a class="anchor" href="#treatments" aria-label="Link to this section">#</a></h2>
-      <p class="lead">Start with what you'd like to change. Under each concern you'll find the treatments and device names we use, so you can compare them with what you've read or tried before.</p>
+      <p class="lead">Start with what you'd like to change. Each concern lists the treatments and device names we use, so you can compare them with what you've read or tried before.</p>
     </div>
     <div class="concern-grid">
-      <a class="concern" href="#face-neck-lifting"><span class="num">01</span><h3>Face &amp; neck lifting and tightening</h3><p>Sagging jawline, loose neck skin, expression lines, double chin, lost volume.</p><span class="go">RF, HIFU, Botox, boosters →</span></a>
-      <a class="concern" href="#skin-quality"><span class="num">02</span><h3>Skin quality, pigmentation &amp; acne</h3><p>Dullness, dehydration, spots, melasma, acne, acne scars, large pores, unwanted hair.</p><span class="go">Skin boosters, pico laser, facials →</span></a>
-      <a class="concern" href="#body-contouring"><span class="num">03</span><h3>Body contouring, cellulite &amp; laxity</h3><p>Stubborn localized fat, loose skin after weight loss, cellulite, bulky muscle areas.</p><span class="go">Silline FLEX, body RF &amp; HIFU →</span></a>
-      <a class="concern" href="#weight-wellness"><span class="num">04</span><h3>Weight management &amp; wellness</h3><p>Medically supervised weight loss, IV therapy, regenerative care and vaccinations.</p><span class="go">GLP-1 care, IV therapy →</span></a>
+      <a class="concern" href="#face-neck-lifting"><span class="type">Type A</span><span class="letter" aria-hidden="true">A</span><h3>Face &amp; neck lifting and tightening</h3><p>Sagging jawline, loose neck skin, expression lines, double chin, lost volume.</p><span class="go">RF · HIFU · Botox · Boosters <span aria-hidden="true">→</span></span></a>
+      <a class="concern" href="#skin-quality"><span class="type">Type B</span><span class="letter" aria-hidden="true">B</span><h3>Skin quality, pigmentation &amp; acne</h3><p>Dullness, dehydration, spots, melasma, acne, acne scars, large pores, unwanted hair.</p><span class="go">Skin boosters · Pico · Facials <span aria-hidden="true">→</span></span></a>
+      <a class="concern" href="#body-contouring"><span class="type">Type C</span><span class="letter" aria-hidden="true">C</span><h3>Body contouring, cellulite &amp; laxity</h3><p>Stubborn localized fat, loose skin after weight loss, cellulite, bulky muscle areas.</p><span class="go">Silline FLEX · Body RF &amp; HIFU <span aria-hidden="true">→</span></span></a>
+      <a class="concern" href="#weight-wellness"><span class="type">Type D</span><span class="letter" aria-hidden="true">D</span><h3>Weight management &amp; wellness</h3><p>Medically supervised weight loss, IV therapy, regenerative care and vaccinations.</p><span class="go">GLP-1 care · IV therapy <span aria-hidden="true">→</span></span></a>
     </div>
   </div>
 </section>
 
+<!-- WHY COMBINE -->
+<section class="section navy combine" id="why-combine" aria-labelledby="combine-title">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">At a glance</span>
+      <h2 id="combine-title">Why One Treatment Is Rarely Enough <a class="anchor" href="#why-combine" aria-label="Link to this section">#</a></h2>
+      <p class="lead">Skin is built in layers, and each sign of change begins at its own depth. Every device or injectable works best on one layer and suits a different kind of concern. Combining them lets each one do its own job, instead of asking a single treatment to do everything.</p>
+    </div>
+
+    <div class="layers" role="table" aria-label="Skin layers and the treatments that reach them">
+      <div class="layer layer-head" role="row">
+        <span role="columnheader">Layer</span><span role="columnheader">What changes there</span><span role="columnheader">Treatments that reach it</span><span role="columnheader">Often suits</span>
+      </div>
+      <div class="layer" role="row">
+        <div class="depth" role="cell"><span class="no">01</span><strong>Surface</strong><em>Epidermis</em></div>
+        <p role="cell">Tone, spots, glow and fine texture</p>
+        <p role="cell" class="tools">Pico Toning · Genesis Toning · Medical facials</p>
+        <p role="cell">Dull or uneven skin, pigmentation, a fresh look before an event or flight</p>
+      </div>
+      <div class="layer" role="row">
+        <div class="depth" role="cell"><span class="no">02</span><strong>Dermis</strong><em>Collagen layer</em></div>
+        <p role="cell">Hydration, elasticity, fine lines, pores and scars</p>
+        <p role="cell" class="tools">Skin boosters · RF (XERF, Volnewmer) · Microneedling RF</p>
+        <p role="cell">Dehydrated or crepey skin, fine lines, acne scars</p>
+      </div>
+      <div class="layer" role="row">
+        <div class="depth" role="cell"><span class="no">03</span><strong>Deep support</strong><em>SMAS layer</em></div>
+        <p role="cell">The structure that holds the face up</p>
+        <p role="cell" class="tools">HIFU (Shurink Universe, Oligio XM)</p>
+        <p role="cell">Early sagging along the jawline, cheeks and under the chin</p>
+      </div>
+      <div class="layer" role="row">
+        <div class="depth" role="cell"><span class="no">04</span><strong>Fat</strong><em>Subcutaneous layer</em></div>
+        <p role="cell">Localized fullness that diet and exercise don't shift</p>
+        <p role="cell" class="tools">Silline FLEX · Silline V · Body HIFU</p>
+        <p role="cell">Stubborn areas on the abdomen, arms, thighs or under the chin</p>
+      </div>
+      <div class="layer" role="row">
+        <div class="depth" role="cell"><span class="no">05</span><strong>Muscle</strong><em>Expression &amp; bulk</em></div>
+        <p role="cell">Lines from movement, and bulk from muscle rather than fat</p>
+        <p role="cell" class="tools">Botox · Body Botox</p>
+        <p role="cell">Frown lines, a square jaw, bulky shoulders or calves</p>
+      </div>
+      <div class="layer" role="row">
+        <div class="depth" role="cell"><span class="no">06</span><strong>Whole body</strong><em>Metabolism</em></div>
+        <p role="cell">Weight, energy and recovery</p>
+        <p role="cell" class="tools">GLP-1 care (tirzepatide, semaglutide) · IV therapy</p>
+        <p role="cell">Overall weight goals, fatigue, recovery after travel</p>
+      </div>
+    </div>
+
+    <div class="recipes">
+      <article class="recipe">
+        <span class="lbl">Sagging + crepey skin</span>
+        <p class="formula"><span>HIFU</span><i aria-hidden="true">+</i><span>RF</span></p>
+        <p>HIFU lifts the deep support layer, while RF firms the skin above it. Two depths, one plan.</p>
+      </article>
+      <article class="recipe">
+        <span class="lbl">Dull skin + spots</span>
+        <p class="formula"><span>Pico toning</span><i aria-hidden="true">+</i><span>Skin booster</span></p>
+        <p>The laser clears pigment at the surface. The booster restores hydration and elasticity below it.</p>
+      </article>
+      <article class="recipe">
+        <span class="lbl">Stubborn fat + loose skin</span>
+        <p class="formula"><span>Silline FLEX</span><i aria-hidden="true">+</i><span>Body RF</span></p>
+        <p>Injections reduce localized fat, and RF tightens the skin that remains, so the contour stays smooth.</p>
+      </article>
+    </div>
+    <p class="combine-note">Combinations are decided only after a doctor's consultation. Some can be done in one visit, while others are better spaced apart.</p>
+  </div>
+</section>
+
 <!-- DOCTORS -->
-<section class="section tint" id="doctors" aria-labelledby="doctors-title">
+<section class="section" id="doctors" aria-labelledby="doctors-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Consult in English</span>
-      <h2 id="doctors-title">Meet Our Doctors <a class="anchor" href="#doctors" aria-label="Link to this section">#</a></h2>
+      <span class="eyebrow">Medical team</span>
+      <h2 id="doctors-title">Meet Your Doctor <a class="anchor" href="#doctors" aria-label="Link to this section">#</a></h2>
       <p class="lead">Every plan starts with a doctor's consultation. Dr. Rick Kim studied and worked internationally and consults in English, so you can ask questions and understand your options before deciding.</p>
     </div>
     <div class="doctors">
       <article class="doctor">
-        <img src="assets/dr-rick-kim.jpg" width="560" height="560" loading="lazy" alt="Dr. Rick Kim, representative director of Silver Lining Clinic, in a dark suit with arms crossed">
-        <div>
+        <div class="portrait"><img src="assets/dr-rick-kim.jpg" width="560" height="560" loading="lazy" alt="Dr. Rick Kim, representative director of Silver Lining Clinic, in a dark suit with arms crossed"></div>
+        <div class="body">
           <span class="badge">English consultations</span>
+          <p class="role-top">Representative Director</p>
           <h3>Dr. Rick Kim</h3>
-          <p class="role" data-review="Specialty shown as Family Medicine (from Korean site). Keep, or show only 'Board-certified specialist'?">Representative Director · Board-certified specialist (Family Medicine)</p>
+          <p class="role" data-review="Specialty shown as Family Medicine (from Korean site). Keep, or show only 'Board-certified specialist'?">Board-certified specialist (Family Medicine)</p>
           <ul>
             <li>Former Fellow, Seoul National University Hospital</li>
             <li>Former Clinical Professor, VIP Health Promotion Center, Gachon University Gil Medical Center</li>
@@ -464,249 +786,347 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
           </ul>
         </div>
       </article>
-      <article class="doctor">
-        <img src="assets/dr-kyeongeun-shin.jpg" width="560" height="560" loading="lazy" alt="Dr. Kyeongeun Shin, representative director of Silver Lining Clinic, in a white coat">
-        <div>
-          <span class="badge" data-review="Does Dr. Shin consult in English? Badge text may need changing.">Ultrasound assessment</span>
-          <h3>Dr. Kyeongeun Shin</h3>
-          <p class="role">Representative Director · Board-certified specialist (Radiology)</p>
-          <ul>
-            <li>Trained at Samsung Medical Center, Seoul</li>
-            <li>Former Associate Professor, Soonchunhyang University Bucheon Hospital</li>
-            <li>Former Clinical Professor, Seoul National University Hospital</li>
-            <li>Former Clinical Assistant Professor, Kyung Hee University Hospital</li>
-            <li>Certified Obesity Specialist, Korean Society of Obesity &amp; Aesthetic Treatment</li>
-            <li>PhD and MSc, The Catholic University of Korea College of Medicine</li>
-          </ul>
+      <div class="care">
+        <p class="care-title">Behind every plan</p>
+        <div class="care-grid">
+          <figure><img src="assets/care-consult.jpg" width="800" height="500" loading="lazy" alt="Consultation notes being written at the doctor's desk"><figcaption><strong>One-to-one consultation</strong>Your goals, history and options, explained in English</figcaption></figure>
+          <figure><img src="assets/care-ultrasound.jpg" width="800" height="500" loading="lazy" alt="Ultrasound images displayed on a monitor in the consultation room"><figcaption><strong>Ultrasound assessment</strong>Seeing fat, skin and tissue before choosing a treatment</figcaption></figure>
+          <figure><img src="assets/care-prep.jpg" width="800" height="500" loading="lazy" alt="Gloved hands preparing an injection with a sterile syringe"><figcaption><strong>Careful preparation</strong>Sterile instruments and gloved handling</figcaption></figure>
+          <figure><img src="assets/clinic-treatment-room.jpg" width="800" height="440" loading="lazy" alt="Private treatment room with a treatment bed, sink and two armchairs"><figcaption><strong>Private rooms</strong>Calm, discreet spaces for treatment and recovery</figcaption></figure>
         </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 01 FACE & NECK -->
-<section class="section" id="face-neck-lifting" aria-labelledby="face-title">
+<!-- A · FACE & NECK -->
+<section class="section pearl" id="face-neck-lifting" aria-labelledby="face-title">
   <div class="wrap">
-    <div class="treat-intro">
+    <div class="treat-head">
       <div class="section-head">
-        <span class="eyebrow">01 · Face &amp; neck</span>
+        <span class="type-tag"><span class="t">A</span><span class="n">Face &amp; Neck</span></span>
         <h2 id="face-title">Face &amp; Neck Lifting and Skin Tightening <a class="anchor" href="#face-neck-lifting" aria-label="Link to this section">#</a></h2>
         <p class="lead">A heavier lower face can come from loose skin, weakened deeper support tissue, muscle pull, localized fat or lost volume, often several at once. We look at which of these applies to you before suggesting a treatment.</p>
       </div>
-      <div class="treat-photo"><img src="assets/clinic-treatment-room.jpg" width="800" height="440" loading="lazy" alt="Private treatment room at Silver Lining Clinic with a treatment bed, sink and two armchairs"></div>
+      <div class="treat-photo"><img src="assets/mood-lift.jpg" width="1400" height="620" loading="lazy" alt="Woman with a defined jawline tying her hair against a clear blue sky"></div>
+    </div>
+    <div class="signs">
+      <h3>If you notice…</h3>
+      <ul>
+        <li>Your jawline looks less defined than it used to</li>
+        <li>The skin on your neck feels loose or crepey</li>
+        <li>Lines stay visible even when your face is relaxed</li>
+        <li>Your cheeks or temples look hollower</li>
+      </ul>
     </div>
     <div class="cards">
       <article class="card" id="rf-lifting">
-        <h3>Radiofrequency (RF) lifting</h3>
+        <span class="cat">Radiofrequency</span>
+        <h3>RF lifting</h3>
         <p>RF energy gently heats the skin's deeper layers to encourage new collagen and a firmer, smoother surface. It is often chosen for mild laxity, crepey texture and a softer jawline.</p>
         <ul class="chips"><li>XERF</li><li>Oligio XM (RF)</li><li>Volnewmer</li></ul>
       </article>
       <article class="card" id="hifu-lifting">
-        <h3>HIFU ultrasound lifting</h3>
+        <span class="cat">Focused ultrasound</span>
+        <h3>HIFU lifting</h3>
         <p>Focused ultrasound reaches deeper than RF, down to the supporting layer beneath the skin. It is often considered for sagging along the jawline, cheeks and under the chin.</p>
         <ul class="chips"><li>Oligio XM (HIFU)</li><li>Shurink Universe</li></ul>
       </article>
       <article class="card" id="botox">
+        <span class="cat">Injectable</span>
         <h3>Botox &amp; skin botox</h3>
         <p>Botulinum toxin relaxes the muscles behind expression lines and can slim a square jaw. Skin botox uses tiny, shallow doses to refine texture, pores and oiliness. It is also used for excessive sweating.</p>
         <ul class="chips"><li>Wrinkle botox</li><li>Jaw contouring</li><li>Skin botox</li><li>Sweating</li></ul>
       </article>
       <article class="card" id="double-chin-jawline">
+        <span class="cat">Contouring</span>
         <h3>Double chin &amp; jawline</h3>
         <p>When fullness under the chin comes from localized fat, injections that break down fat may help. When it comes from loose skin, lifting is usually the better fit. We check which before recommending either.</p>
         <ul class="chips"><li>Silline V</li><li data-review="Brochure reads 'Laser Into Shockwaves (LISW)'. Confirm the exact name and which area it treats.">LISW</li></ul>
       </article>
       <article class="card" id="volume-boosters">
+        <span class="cat">Collagen stimulator</span>
         <h3>Collagen volume boosters</h3>
         <p>Collagen stimulators gradually encourage your skin to rebuild support where volume has thinned with age, such as the temples, cheeks or around the mouth. Results develop over weeks, not overnight.</p>
         <ul class="chips"><li>Juvelook Volume</li><li>Sculptra</li><li>Olidia</li><li>Ultracol</li></ul>
       </article>
     </div>
+    <div class="lineup">
+      <div class="lineup-head"><span class="lbl">In our treatment rooms</span><h3>Lifting devices</h3><p>Each reaches a different depth, which is why they're often used together.</p></div>
+      <figure><div class="ph"><img src="assets/dev-xerf.jpg" width="800" height="650" loading="lazy" alt="XERF radiofrequency lifting device"></div><figcaption><span>RF</span><strong>XERF</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/dev-volnewmer.jpg" width="800" height="650" loading="lazy" alt="Volnewmer monopolar radiofrequency device"></div><figcaption><span>RF</span><strong>Volnewmer</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/dev-shurink.jpg" width="800" height="650" loading="lazy" alt="Shurink Universe focused ultrasound device"></div><figcaption><span>HIFU</span><strong>Shurink Universe</strong></figcaption></figure>
+    </div>
     <div class="callouts">
       <div class="callout">
+        <span class="lbl">Combination</span>
         <h3>Why RF and HIFU are often combined</h3>
         <p>They work at different depths. HIFU targets the deeper support layer that holds the face up, while RF works closer to the surface, where firmness and texture show. If you have both sagging and loose, crepey skin, the doctor may suggest one session that uses both.</p>
       </div>
       <div class="callout light">
+        <span class="lbl">Sessions</span>
         <h3>How many sessions?</h3>
         <p>There's no fixed number. Lifting results build over the following weeks, and how long they last varies from person to person. Some people have a single session and repeat it later, while others plan a short course. Your doctor will base the plan on your skin, the device and how you respond.</p>
       </div>
     </div>
-    <div class="section-cta"><p>Not sure whether you need lifting, volume or both?</p><a class="btn btn-primary js-book" href="#book" data-concern="Face & neck lifting">Ask about face &amp; neck treatments</a></div>
+    <div class="section-cta"><p>Not sure whether you need lifting, volume or both?</p><a class="btn btn-primary js-book" href="#book" data-concern="Face & neck lifting">Ask about face &amp; neck treatments <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<!-- 02 SKIN -->
-<section class="section tint" id="skin-quality" aria-labelledby="skin-title">
+<!-- B · SKIN -->
+<section class="section" id="skin-quality" aria-labelledby="skin-title">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">02 · Skin</span>
-      <h2 id="skin-title">Skin Quality, Pigmentation, Acne &amp; Acne Scars <a class="anchor" href="#skin-quality" aria-label="Link to this section">#</a></h2>
-      <p class="lead">Medical skin care that combines lasers, skin boosters and facials. Pigmentation, texture and hydration are different problems, so the doctor plans each one separately even when they're treated in the same visit.</p>
+    <div class="treat-head">
+      <div class="section-head">
+        <span class="type-tag"><span class="t">B</span><span class="n">Skin</span></span>
+        <h2 id="skin-title">Skin Quality, Pigmentation, Acne &amp; Acne Scars <a class="anchor" href="#skin-quality" aria-label="Link to this section">#</a></h2>
+        <p class="lead">Medical skin care that combines lasers, skin boosters and facials. Pigmentation, texture and hydration are different problems, so the doctor plans each one separately even when they're treated in the same visit.</p>
+      </div>
+      <div class="treat-photo"><img src="assets/mood-face.jpg" width="1400" height="620" loading="lazy" alt="Soft blue abstract of collagen-like molecular strands"></div>
+    </div>
+    <div class="signs">
+      <h3>If you notice…</h3>
+      <ul>
+        <li>Spots or melasma keep coming back</li>
+        <li>Acne scars or large pores show through makeup</li>
+        <li>Your skin looks dull or feels dehydrated</li>
+        <li>Breakouts keep returning</li>
+      </ul>
     </div>
     <div class="cards">
       <article class="card" id="skin-boosters">
+        <span class="cat">Injectable</span>
         <h3>Collagen skin boosters</h3>
         <p>Injectable treatments that improve hydration, fine lines, elasticity and overall skin quality. They don't change your features. Different boosters suit different goals, such as glow, firmness or repair.</p>
-        <ul class="chips"><li>Juvelook</li><li>Vitaran</li><li>Rejuran</li><li data-review="Brochure shows 'Re20'. Is it Re2O?">Re2O</li><li data-review="Confirm spelling: CellREDM">CellREDM</li><li>Juveacell</li><li data-review="Confirm spelling: Reju-N">Reju-N</li></ul>
+        <ul class="chips"><li>Juvelook</li><li>Vitaran</li><li>Rejuran</li><li>Re2O</li><li data-review="Confirm spelling: CellREDM">CellREDM</li><li>Juveacell</li><li data-review="Confirm spelling: Reju-N">Reju-N</li></ul>
       </article>
       <article class="card" id="laser-toning">
+        <span class="cat">Laser</span>
         <h3>Laser toning &amp; resurfacing</h3>
         <p>Low-energy laser toning brightens uneven tone with little visible downtime. Fractional pico treatments work on texture, pores and scarring.</p>
         <ul class="chips"><li>Pico Toning</li><li>Genesis Toning</li><li>Pico Fraxel</li></ul>
       </article>
       <article class="card" id="pigmentation">
+        <span class="cat">Pigment</span>
         <h3>Pigmentation &amp; melasma</h3>
         <p>Sun spots, age spots and freckles usually respond differently from melasma. Melasma needs a gentle, gradual approach and can return, so daily sun protection is part of every plan.</p>
         <ul class="chips"><li>Sun spots</li><li>Age spots</li><li>Freckles</li><li>Melasma</li><li>Uneven tone</li></ul>
       </article>
       <article class="card" id="acne-scars">
+        <span class="cat">Texture &amp; scars</span>
         <h3>Acne, acne scars &amp; pores</h3>
         <p>Microneedling RF delivers energy through fine needles to remodel scars and refine pores. It can also help skin absorb other treatments. Active acne is calmed first, before scars are treated.</p>
         <ul class="chips"><li>Microneedling RF</li><li data-review="Gold PTT appears only in the promotion flyer. Offer it year-round?">Gold PTT</li><li>Pico Fraxel</li></ul>
       </article>
       <article class="card" id="medical-facials">
+        <span class="cat">Low downtime</span>
         <h3>Medical facials</h3>
         <p>Low-downtime treatments that cleanse, hydrate and soothe the skin. They're a good choice before an event or a flight, or alongside lasers and boosters.</p>
         <ul class="chips"><li>Aqua Peel</li><li>Vitamin care</li><li>LDM</li><li>LED care</li><li>Cryo care</li><li data-review="Exosome products are regulated in Korea. Confirm how they're used (topical after procedures?) and whether to list them.">Exosomes</li></ul>
       </article>
       <article class="card" id="regenerative-skin">
+        <span class="cat">Regenerative</span>
         <h3>Stem cell / PRP skin care</h3>
         <p data-review="Confirm wording for stem cell / PRP skin treatment (what's used, approved claims).">Regenerative treatments prepared from your own blood, used on the face and neck to support skin quality and repair.</p>
         <ul class="chips"><li>Face</li><li>Neck</li></ul>
       </article>
       <article class="card" id="hair-removal">
+        <span class="cat">Laser</span>
         <h3>Laser hair removal</h3>
         <p>Hair grows in cycles, and lasers only affect hairs in their active phase. That's why hair removal is always planned as a series spaced over time.</p>
         <ul class="chips"><li>Face</li><li>Underarms</li><li>Arms</li><li>Legs</li><li>Bikini line</li></ul>
       </article>
     </div>
+    <div class="lineup">
+      <div class="lineup-head"><span class="lbl">Skin boosters</span><h3>Products we use</h3><p data-review="Korean site says genuine products are opened in front of the patient. Keep this line? Also check the one-word goal under each product.">Genuine products, opened in front of you. Each suits a different goal: repair, glow or firmness.</p></div>
+      <figure><div class="ph"><img src="assets/prod-rejuran.jpg" width="500" height="500" loading="lazy" alt="Rejuran skin booster box and syringes"></div><figcaption><span>Repair</span><strong>Rejuran</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-juvelook.jpg" width="500" height="500" loading="lazy" alt="Juvelook Skin vial"></div><figcaption><span>Collagen</span><strong>Juvelook</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-re2o.jpg" width="500" height="500" loading="lazy" alt="Re2O skin booster boxes and syringe"></div><figcaption><span>Firmness</span><strong>Re2O</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-vitaran.jpg" width="500" height="500" loading="lazy" alt="Vitaran skin booster box and syringe"></div><figcaption><span>Glow</span><strong>Vitaran</strong></figcaption></figure>
+    </div>
     <div class="callouts">
       <div class="callout">
+        <span class="lbl">Combination</span>
         <h3>Combining skin treatments</h3>
         <p>A common plan pairs a laser for pigmentation or texture with a skin booster for hydration and elasticity. They solve different problems in the same area. Your doctor will decide what can safely be done together and what should be spaced apart.</p>
       </div>
       <div class="callout light">
+        <span class="lbl">Sessions</span>
         <h3>Why skin care is planned as a series</h3>
         <p>Skin renews itself over weeks, so toning, pigmentation and scar treatments are usually repeated at intervals. How many visits you need depends on your skin type, the condition and how your skin responds.</p>
       </div>
     </div>
-    <div class="section-cta"><p>Tell us about your skin concern and how long you'll be in Korea.</p><a class="btn btn-primary js-book" href="#book" data-concern="Skin quality, pigmentation or acne">Ask about skin treatments</a></div>
+    <div class="section-cta"><p>Tell us about your skin concern and how long you'll be in Korea.</p><a class="btn btn-primary js-book" href="#book" data-concern="Skin quality, pigmentation or acne">Ask about skin treatments <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<!-- 03 BODY -->
-<section class="section" id="body-contouring" aria-labelledby="body-title">
+<!-- C · BODY -->
+<section class="section pearl" id="body-contouring" aria-labelledby="body-title">
   <div class="wrap">
-    <div class="treat-intro">
+    <div class="treat-head">
       <div class="section-head">
-        <span class="eyebrow">03 · Body</span>
+        <span class="type-tag"><span class="t">C</span><span class="n">Body</span></span>
         <h2 id="body-title">Body Contouring, Cellulite &amp; Skin Laxity <a class="anchor" href="#body-contouring" aria-label="Link to this section">#</a></h2>
         <p class="lead">Body contouring usually involves three separate decisions: localized fat, loose skin and cellulite or texture. Ultrasound assessment helps show what's under the skin, so each part of the plan targets the right problem.</p>
       </div>
-      <div class="treat-photo"><img src="assets/clinic-private-room.jpg" width="800" height="440" loading="lazy" alt="VIP room 1 at Silver Lining Clinic, a private room with pastel chairs and a small table"></div>
+      <div class="treat-photo"><img src="assets/mood-body.jpg" width="1400" height="620" loading="lazy" alt="Woman in a light blue dress sitting on white sand dunes"></div>
+    </div>
+    <div class="signs">
+      <h3>If you notice…</h3>
+      <ul>
+        <li>A stubborn area doesn't change with diet and exercise</li>
+        <li>Skin feels loose after weight loss</li>
+        <li>Dimpled skin on the thighs or hips</li>
+        <li>Shoulders or calves look bulky from muscle</li>
+      </ul>
     </div>
     <div class="cards">
       <article class="card" id="silline-flex">
-        <h3>Silline FLEX fat-dissolving injections</h3>
+        <div class="card-media"><img src="assets/mood-silline.jpg" width="1400" height="620" loading="lazy" alt="Woman in a white top and denim shorts standing on a beach"></div>
+        <span class="sig">Signature</span>
+        <span class="cat">Fat-dissolving injection</span>
+        <h3>Silline FLEX</h3>
         <p>Our signature program of personalized fat-dissolving injections for stubborn areas that don't respond to diet and exercise. The formula and the points injected are planned for each area.</p>
         <p class="for"><strong>Common areas:</strong> abdomen, flanks, upper arms, thighs, bra line and back</p>
-        <ul class="chips"><li>Silline FLEX</li><li>Signature</li></ul>
+        <ul class="chips"><li>Silline FLEX</li></ul>
       </article>
       <article class="card" id="body-rf">
+        <span class="cat">Radiofrequency</span>
         <h3>RF body tightening</h3>
         <p>Radiofrequency for loose or crepey skin on the body, for example after weight loss, on the upper arms or around the abdomen.</p>
         <ul class="chips"><li>Body XERF</li><li>Body Volnewmer</li></ul>
       </article>
       <article class="card" id="body-hifu">
+        <span class="cat">Focused ultrasound</span>
         <h3>HIFU body slimming</h3>
         <p>Focused ultrasound used on the body to target deeper tissue and support firmer contours.</p>
         <ul class="chips"><li>Body Shurink Universe</li></ul>
       </article>
       <article class="card" id="cellulite">
+        <span class="cat">Device care</span>
         <h3>Cellulite &amp; texture care</h3>
         <p>Device-based care to smooth dimpled or uneven skin on the thighs, hips and buttocks.</p>
-        <ul class="chips"><li data-review="Confirm device name: TripleBody">TripleBody</li><li data-review="Confirm device name: Ti-Wave">Ti-Wave</li></ul>
+        <ul class="chips"><li>TripleBody</li><li>Ti-Wave</li></ul>
       </article>
       <article class="card" id="body-botox">
+        <span class="cat">Injectable</span>
         <h3>Body Botox</h3>
         <p>Softens the look of areas where muscle, not fat, causes the bulk, such as the shoulders (trapezius), calves, arms or thighs.</p>
         <ul class="chips"><li>Shoulders</li><li>Arms</li><li>Thighs</li><li>Calves</li></ul>
       </article>
       <article class="card" id="body-boosters">
+        <span class="cat">Collagen stimulator</span>
         <h3>Body volume &amp; skin boosters</h3>
         <p data-review="Which body areas is Juvelook Glam used for?">Collagen-stimulating injections for body areas where the skin looks thin or crepey.</p>
         <ul class="chips"><li>Juvelook Glam</li></ul>
       </article>
       <article class="card" id="body-tone">
+        <span class="cat">Laser</span>
         <h3>Body tone &amp; texture</h3>
         <p>Pico laser care for pigmentation and rough texture on the body, such as the back, arms or chest.</p>
         <ul class="chips"><li>Pico Toning</li><li>Pigmentation</li><li>Skin texture</li></ul>
       </article>
     </div>
+    <div class="lineup">
+      <div class="lineup-head"><span class="lbl">Body devices</span><h3>For fat, laxity &amp; cellulite</h3><p>Body treatments use their own set of devices, chosen after the ultrasound assessment.</p></div>
+      <figure><div class="ph"><img src="assets/dev-triplebody.jpg" width="800" height="650" loading="lazy" alt="TripleBody 3-in-1 body contouring device"></div><figcaption><span>Cellulite</span><strong>TripleBody</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/dev-tiwave.jpg" width="800" height="650" loading="lazy" alt="Ti-Wave shockwave device with two handpieces"></div><figcaption><span>Shockwave</span><strong>Ti-Wave</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/cert-plate.jpg" width="800" height="600" loading="lazy" alt="Certification plates for body Shurink Universe and body Volnewmer treatment at Silver Lining Clinic"></div><figcaption><span>Certified clinic</span><strong data-review="Plates read official No.1 body treatment clinic for Shurink Universe and Volnewmer. OK to show (not a ranking claim)?">Body Shurink &amp; Volnewmer</strong></figcaption></figure>
+    </div>
     <div class="callouts">
       <div class="callout">
+        <span class="lbl">Combination</span>
         <h3>Example: loose upper arms after dieting</h3>
         <p>If some fat remains, injections may reduce it. If the main issue is loose skin, RF tightening is the better fit. Many people have a little of both, so a plan may combine the two, each aimed at a different problem.</p>
       </div>
       <div class="callout light">
+        <span class="lbl">Sessions</span>
         <h3>Why body treatments come as a course</h3>
         <p>Fat reduction and skin tightening develop gradually, so treatments are usually repeated weeks apart. How many sessions you need depends on the assessment, the area, the procedure and how your body responds. We'll explain this before you start.</p>
       </div>
     </div>
-    <div class="section-cta"><p>Find out whether your concern is fat, laxity or cellulite.</p><a class="btn btn-primary js-book" href="#book" data-concern="Body contouring">Ask about body contouring</a></div>
+    <div class="section-cta"><p>Find out whether your concern is fat, laxity or cellulite.</p><a class="btn btn-primary js-book" href="#book" data-concern="Body contouring">Ask about body contouring <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<!-- 04 WELLNESS -->
-<section class="section tint" id="weight-wellness" aria-labelledby="wellness-title">
+<!-- D · WELLNESS -->
+<section class="section" id="weight-wellness" aria-labelledby="wellness-title">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">04 · Wellness</span>
-      <h2 id="wellness-title">Weight Management &amp; Wellness <a class="anchor" href="#weight-wellness" aria-label="Link to this section">#</a></h2>
-      <p class="lead">Medically supervised programs for weight, energy and recovery, plus routine vaccinations. Prescription treatments start with a medical consultation and include follow-up.</p>
+    <div class="treat-head">
+      <div class="section-head">
+        <span class="type-tag"><span class="t">D</span><span class="n">Wellness</span></span>
+        <h2 id="wellness-title">Weight Management &amp; Wellness <a class="anchor" href="#weight-wellness" aria-label="Link to this section">#</a></h2>
+        <p class="lead">Medically supervised programs for weight, energy and recovery, plus routine vaccinations. Prescription treatments start with a medical consultation and include follow-up.</p>
+      </div>
+      <div class="treat-photo"><img src="assets/mood-wellness.jpg" width="1400" height="620" loading="lazy" alt="Clear droplets and molecules on a soft blue background"></div>
+    </div>
+    <div class="signs">
+      <h3>If you'd like…</h3>
+      <ul>
+        <li>Medical support to manage your weight</li>
+        <li>To know whether IV therapy suits you</li>
+        <li>Advice about thinning hair</li>
+        <li>A routine adult vaccination</li>
+      </ul>
     </div>
     <div class="cards">
       <article class="card" id="weight-management">
+        <span class="cat">Prescription program</span>
         <h3>Medical weight management</h3>
         <p>For suitable patients, weight loss supported by GLP-1-based prescription medicine, with nutrition counselling and regular check-ins. Because these medicines need monitoring, this program suits people who can come in for follow-up visits.</p>
         <ul class="chips"><li>Tirzepatide</li><li>Semaglutide</li><li>Nutrition counselling</li></ul>
       </article>
       <article class="card" id="iv-therapy">
+        <span class="cat">IV drip</span>
         <h3>IV therapy</h3>
         <p>Vitamin and nutrient IV drips tailored to your goals. Some visitors ask about IV therapy around long-haul travel. Your doctor will check whether it's suitable for you.</p>
         <ul class="chips"><li>NAD+</li><li>Energy</li><li>Antioxidant</li><li>Immunity</li><li>Metabolism</li><li>Recovery</li><li>Anti-fatigue</li></ul>
       </article>
       <article class="card" id="regenerative-iv">
+        <span class="cat">Regenerative</span>
         <h3>Stem cell / PRP IV therapy</h3>
         <p data-review="Confirm the wording and claims for stem cell / PRP IV therapy (regulatory).">Personalized regenerative IV care planned after a medical consultation.</p>
         <ul class="chips"><li>Regenerative IV care</li></ul>
       </article>
       <article class="card" id="scalp-hair">
+        <span class="cat">Regenerative</span>
         <h3>Scalp &amp; hair</h3>
         <p data-review="Confirm wording for stem cell / PRP scalp treatment.">Stem cell / PRP treatments for the scalp, for people concerned about thinning hair.</p>
         <ul class="chips"><li>Scalp</li><li>Hair</li></ul>
       </article>
       <article class="card" id="vaccinations">
+        <span class="cat">Prevention</span>
         <h3>Vaccinations</h3>
         <p data-review="Are vaccinations available to short-stay visitors without Korean health insurance?">Routine vaccinations for adults.</p>
         <ul class="chips"><li>HPV</li><li>Shingles</li><li>Seasonal flu</li></ul>
       </article>
     </div>
+    <div class="lineup">
+      <div class="lineup-head"><span class="lbl">IV therapy</span><h3>Popular drips</h3><p>Your doctor checks which formula suits your goals and health history.</p></div>
+      <figure><div class="ph"><img src="assets/prod-myers.jpg" width="800" height="560" loading="lazy" alt="Illustration of an IV bag with citrus slices among bubbles"></div><figcaption><span>Energy</span><strong>Myers&#39; cocktail</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-glutathione.jpg" width="800" height="560" loading="lazy" alt="Illustration of a pearl among clear bubbles"></div><figcaption><span>Antioxidant</span><strong>Glutathione</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-nad.jpg" width="800" height="560" loading="lazy" alt="Illustration of a DNA helix inside a bubble"></div><figcaption><span>Cellular energy</span><strong>NAD+</strong></figcaption></figure>
+    </div>
     <div class="callouts">
       <div class="callout">
+        <span class="lbl">Combination</span>
         <h3>Weight management and body contouring together</h3>
         <p>Overall weight loss and localized fat are different goals. Medical weight management works on the whole body, while contouring treatments target specific areas. Some people use both, usually with contouring planned once their weight is more stable.</p>
       </div>
+      <div class="callout light">
+        <span class="lbl">Follow-up</span>
+        <h3>Why follow-up matters</h3>
+        <p>Prescription weight medicines are adjusted over time, based on how you respond and how you feel. Regular check-ins let the doctor review your progress and change the plan when needed.</p>
+      </div>
     </div>
-    <div class="section-cta"><p>Questions about weight management, IV therapy or vaccinations?</p><a class="btn btn-primary js-book" href="#book" data-concern="Weight management & wellness">Ask about wellness care</a></div>
+    <div class="section-cta"><p>Questions about weight management, IV therapy or vaccinations?</p><a class="btn btn-primary js-book" href="#book" data-concern="Weight management & wellness">Ask about wellness care <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
 <!-- YOUR VISIT -->
-<section class="section" id="your-visit" aria-labelledby="visit-title">
+<section class="section navy" id="your-visit" aria-labelledby="visit-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head center">
       <span class="eyebrow">Your first visit</span>
       <h2 id="visit-title">What to Expect at Your First Visit <a class="anchor" href="#your-visit" aria-label="Link to this section">#</a></h2>
       <p class="lead">You won't be rushed into a decision. Here's how a first visit usually goes.</p>
@@ -723,7 +1143,7 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
 </section>
 
 <!-- SHORT STAYS -->
-<section class="section tint" id="short-stays" aria-labelledby="stays-title">
+<section class="section pearl" id="short-stays" aria-labelledby="stays-title">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Visitors, expats &amp; airline crew</span>
@@ -731,7 +1151,7 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
       <p class="lead">Songdo is close to Incheon International Airport, and many of our international patients live in Songdo or visit between flights. If your time is limited, a little planning helps.</p>
     </div>
     <div class="two-col">
-      <div>
+      <div class="panel">
         <h3>Before you arrive</h3>
         <ul class="checklist">
           <li>Send us your arrival and departure dates, including flight times if you know them.</li>
@@ -741,12 +1161,12 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
         <h3>Downtime and flying</h3>
         <p>Downtime ranges from none to several days, depending on the treatment. Injections can cause temporary swelling, bruising or small bumps, and lasers can cause temporary redness. Your doctor will explain what to expect for your plan, including timing around flights, before you decide.</p>
       </div>
-      <div>
+      <div class="panel">
         <h3>Treatments planned as a series</h3>
         <p>Some treatments work best as a course of visits weeks apart. If you're only here once, we'll tell you honestly what one visit can and can't do. If you visit Songdo regularly, for example on a work rotation, a series can be planned across your trips.</p>
         <h3>Follow-up after you leave</h3>
         <p data-review="Confirm follow-up policy for visitors after they leave Korea.">You can message us by email, WhatsApp or KakaoTalk with aftercare questions. For any urgent concern after you return home, see a local doctor.</p>
-        <p><a class="btn btn-primary js-book" href="#book" data-concern="Short stay / travel planning">Plan around my travel dates</a></p>
+        <p><a class="btn btn-primary js-book" href="#book" data-concern="Short stay / travel planning">Plan around my travel dates <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </div>
@@ -768,12 +1188,12 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
           <p class="small">For a taxi driver, show this Korean address:</p>
           <p class="addr-ko" lang="ko" id="addr-ko">인천광역시 연수구 해돋이로 160-15, 더퍼스트시티송도 2층 201~205호 (실버라이닝의원)</p>
           <div class="btn-row">
-            <button class="btn btn-ghost btn-sm" type="button" id="copy-addr">Copy Korean address</button>
-            <a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/Wx1PqCQ1xuX2M1xz5" target="_blank" rel="noopener">Google Maps</a>
-            <a class="btn btn-ghost btn-sm" href="https://naver.me/FfeYcBfW" target="_blank" rel="noopener">Naver Map</a>
-            <a class="btn btn-ghost btn-sm" href="https://kko.to/mXvimQd6MQ" target="_blank" rel="noopener">Kakao Map</a>
+            <button class="btn btn-outline btn-sm" type="button" id="copy-addr">Copy Korean address</button>
+            <a class="btn btn-outline btn-sm" href="https://maps.app.goo.gl/Wx1PqCQ1xuX2M1xz5" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-outline btn-sm" href="https://naver.me/FfeYcBfW" target="_blank" rel="noopener">Naver Map</a>
+            <a class="btn btn-outline btn-sm" href="https://kko.to/mXvimQd6MQ" target="_blank" rel="noopener">Kakao Map</a>
           </div>
-          <p class="small" style="margin-top:12px">Naver Map and Kakao Map give the most accurate directions in Korea.</p>
+          <p class="small" style="margin-top:14px">Naver Map and Kakao Map give the most accurate directions in Korea.</p>
         </div>
         <div class="panel" id="directions">
           <h3>By subway and bus (Incheon Line 1)</h3>
@@ -794,11 +1214,11 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
             <tbody>
               <tr><th scope="row">Mon · Tue · Thu · Fri</th><td>9:30 AM – 8:00 PM</td></tr>
               <tr><th scope="row">Saturday</th><td>9:30 AM – 3:30 PM</td></tr>
-              <tr><th scope="row">Wednesday · Sunday</th><td>Closed</td></tr>
-              <tr><th scope="row">Korean public holidays</th><td>Closed</td></tr>
+              <tr class="closed"><th scope="row">Wednesday · Sunday</th><td>Closed</td></tr>
+              <tr class="closed"><th scope="row">Korean public holidays</th><td>Closed</td></tr>
             </tbody>
           </table>
-          <p class="small" style="margin-top:12px">Registration closes 90 minutes before closing: 6:30 PM on weekdays and 2:00 PM on Saturdays.</p>
+          <p class="small" style="margin-top:14px">Registration closes 90 minutes before closing: 6:30 PM on weekdays and 2:00 PM on Saturdays.</p>
           <p class="small">Phone: <a href="tel:+82328588111">+82 32-858-8111</a></p>
         </div>
         <div class="loc-photos">
@@ -808,108 +1228,175 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- BOOK -->
-<section class="section book" id="book" aria-labelledby="book-title">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Appointments</span>
-      <h2 id="book-title">Book a Consultation <a class="anchor" href="#book" aria-label="Link to this section">#</a></h2>
-      <p class="lead">Message us in English through whichever channel suits you. Include your preferred dates, and if you're traveling, the dates you're in Korea.</p>
-    </div>
-    <div class="book-grid">
-      <form class="form" id="booking-form" novalidate>
-        <h3>Email inquiry</h3>
-        <div class="field">
-          <label for="f-email">Your email <span class="opt">(required)</span></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
-          <p id="email-err" class="small" role="alert" hidden style="color:#c0392b;margin:6px 0 0">Please enter a valid email address so we can reply.</p>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-name">Name <span class="opt">(optional)</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="f-dates">Preferred date or travel window <span class="opt">(optional)</span></label>
-            <input id="f-dates" name="dates" type="text" placeholder="e.g. 12–15 March, afternoons">
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-concern">Treatment or concern <span class="opt">(optional)</span></label>
-          <select id="f-concern" name="concern">
-            <option value="">Choose one</option>
-            <option>Face & neck lifting</option>
-            <option>Skin quality, pigmentation or acne</option>
-            <option>Body contouring</option>
-            <option>Weight management & wellness</option>
-            <option>Short stay / travel planning</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-msg">Anything else? <span class="opt">(optional)</span></label>
-          <textarea id="f-msg" name="message" placeholder="Areas of concern, treatments you're interested in, questions"></textarea>
-        </div>
-        <button class="btn btn-primary" type="submit" style="width:100%">Write my email</button>
-        <p class="form-note">This opens your email app with your message ready to send to silverliningclinic.staff@gmail.com. Nothing is sent until you press send. Please don't include sensitive medical details.</p>
-        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-      </form>
-
-      <div>
-        <div class="channels">
-          <a class="channel js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener"><span class="ico wa" aria-hidden="true">W</span><span><strong>WhatsApp</strong><span class="sub">+82 10-8617-8111</span></span></a>
-          <a class="channel" href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener"><span class="ico kakao" aria-hidden="true">K</span><span><strong>KakaoTalk</strong><span class="sub">Silver Lining Clinic channel</span></span></a>
-          <a class="channel" id="email-link" href="mailto:silverliningclinic.staff@gmail.com"><span class="ico mail" aria-hidden="true">@</span><span><strong>Email us</strong><span class="sub">silverliningclinic.staff@gmail.com</span></span></a>
-          <a class="channel" href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener"><span class="ico ig" aria-hidden="true">IG</span><span><strong>Instagram DM</strong><span class="sub">@silver_lining_songdo</span></span></a>
-          <a class="channel" href="tel:+82328588111"><span class="ico tel" aria-hidden="true">☏</span><span><strong>Call the clinic</strong><span class="sub" data-review="Can phone staff help in English? Wording depends on this.">+82 32-858-8111 (front desk mainly speaks Korean)</span></span></a>
-          <a class="channel" href="https://m.booking.naver.com/booking/13/bizes/1301603?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener"><span class="ico naver" aria-hidden="true">N</span><span><strong>Naver Booking</strong><span class="sub">For residents with a Naver account (Korean interface)</span></span></a>
-        </div>
-      </div>
+    <div class="maps">
+      <figure class="map-card">
+        <img src="assets/map-illustrated.jpg" width="900" height="900" loading="lazy" alt="Illustrated map: Silver Lining Clinic is north of Central Park, near Daiso, Olive Young and the Korea Coast Guard building. Central Park and Incheon National University subway stations are to the south. Look for the white cloud sign.">
+        <figcaption><strong>Our neighbourhood</strong>Landmarks around the clinic, from Central Park to the subway.</figcaption>
+      </figure>
+      <figure class="map-card">
+        <iframe src="https://www.google.com/maps?q=%EC%9D%B8%EC%B2%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%ED%95%B4%EB%8F%8B%EC%9D%B4%EB%A1%9C%20160-15&amp;hl=en&amp;z=16&amp;output=embed" title="Google Map showing Silver Lining Clinic, 160-15 Haedoji-ro, Yeonsu-gu, Incheon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <figcaption><strong>Google Maps</strong><a href="https://maps.app.goo.gl/Wx1PqCQ1xuX2M1xz5" target="_blank" rel="noopener">Open in Google Maps for directions →</a></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- VIDEOS -->
-<section class="section" id="videos" aria-labelledby="videos-title">
+<section class="section pearl" id="videos" aria-labelledby="videos-title">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Watch our videos</span>
       <h2 id="videos-title">Short Videos in English <a class="anchor" href="#videos" aria-label="Link to this section">#</a></h2>
-      <p class="lead">Short explainers from our doctors. Each opens on YouTube. For more, visit our <a href="https://www.youtube.com/@SilverLiningClinic_songdo" target="_blank" rel="noopener">YouTube channel</a> or follow <a href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener">@silver_lining_songdo</a> on Instagram.</p>
+      <p class="lead">Short explainers from our doctors, shown in a different order on each visit. Each opens on YouTube. For more, visit our <a href="https://www.youtube.com/@SilverLiningClinic_songdo" target="_blank" rel="noopener">YouTube channel</a> or follow <a href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener">@silver_lining_songdo</a> on Instagram.</p>
     </div>
-    <div class="videos">
-      <a class="video" href="https://www.youtube.com/shorts/d2SYpXxVXcU" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/d2SYpXxVXcU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Visiting or living in Songdo, Incheon? K-beauty treatments with minimal downtime</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/iyN8P9569N0" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/iyN8P9569N0/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Ultrasound vs. radiofrequency lifting: which one is right for you?</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/Bol6JClXKjI" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/Bol6JClXKjI/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>What exactly is skin botox?</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/hPu3tDh6wyU" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/hPu3tDh6wyU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Korean vs. imported botox: which should you choose?</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/Ka0LYYAFmNQ" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/Ka0LYYAFmNQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Loose upper arms even after dieting?</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/BKKJLLjcNAk" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/BKKJLLjcNAk/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Skin regeneration with salmon DNA?</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/H6ji78L2X9U" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/H6ji78L2X9U/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When the lower face starts to feel heavier</span></a>
-      <a class="video" href="https://www.youtube.com/shorts/6G1-FSJYQrU" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/6G1-FSJYQrU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When your weight changes but your body shape doesn't</span></a>
+    <div class="vcarousel" id="vcarousel">
+      <ul class="vtrack" id="vtrack" aria-label="English Shorts from our YouTube channel">
+        <li><a class="video" href="https://www.youtube.com/shorts/d2SYpXxVXcU" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/d2SYpXxVXcU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Visiting or living in Songdo, Incheon? K-beauty treatments with minimal downtime</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/iyN8P9569N0" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/iyN8P9569N0/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Ultrasound vs. radiofrequency lifting: which one is right for you?</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/Bol6JClXKjI" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/Bol6JClXKjI/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>What exactly is skin botox?</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/hPu3tDh6wyU" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/hPu3tDh6wyU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Korean vs. imported botox: which should you choose?</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/Ka0LYYAFmNQ" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/Ka0LYYAFmNQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Loose upper arms even after dieting?</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/BKKJLLjcNAk" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/BKKJLLjcNAk/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Skin regeneration with salmon DNA?</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/CpewlOrKev8" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/CpewlOrKev8/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>Why cellulite doesn't disappear even after you lose weight</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/H6ji78L2X9U" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/H6ji78L2X9U/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When the lower face starts to feel heavier</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/6G1-FSJYQrU" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/6G1-FSJYQrU/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When your weight changes but your body shape doesn't</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/EwlzC8L9ukQ" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/EwlzC8L9ukQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When dullness and aging show up together</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/JlcfujqAmQI" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/JlcfujqAmQI/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When makeup doesn't sit the way it used to</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/I6cowr78cuY" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/I6cowr78cuY/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""></div><span>When rest doesn't feel like enough</span></a></li>
+      </ul>
+      <div class="vctrl">
+        <button type="button" class="vbtn" id="vprev" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="vbtn" id="vnext" aria-label="Next videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section tint" id="faq" aria-labelledby="faq-title">
+<section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head center">
       <span class="eyebrow">FAQ</span>
       <h2 id="faq-title">Questions International Patients Ask <a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
     </div>
     <div class="faq">
       <details id="faq-english"><summary>Can I have my consultation in English?</summary><div><p>Yes. Dr. Rick Kim consults in English. You can also message us in English by email, WhatsApp, KakaoTalk or Instagram before your visit.</p></div></details>
-      <details id="faq-book-ahead"><summary>Can I book before I arrive in Korea?</summary><div><p>Yes. Send us your travel dates, your concern and your preferred times, and we'll reply with available appointments. <a href="#book">Book a consultation</a>.</p></div></details>
+      <details id="faq-book-ahead"><summary>Can I book before I arrive in Korea?</summary><div><p>Yes. Send us your travel dates, your concern and your preferred times, and we'll reply with available appointments. <a href="#book">Request an appointment</a>.</p></div></details>
       <details id="faq-same-day"><summary>Can I have treatment on the same day as my consultation?</summary><div><p>Sometimes. It depends on the doctor's assessment, the treatment, your skin and health history, and the time available that day. If your stay is short, tell us when you book so we can plan around it.</p></div></details>
       <details id="faq-sessions"><summary>How many sessions will I need?</summary><div><p>There's no single answer. Some treatments are done once and repeated later. Others, such as laser toning, hair removal and fat-dissolving injections, are planned as a series. The number of visits depends on your assessment, the procedure and how you respond. The doctor will explain this before you start.</p></div></details>
       <details id="faq-cost"><summary>How much do treatments cost?</summary><div><p data-review="Confirm the pricing policy shown to international patients (quote after consultation? price list on request?).">Costs depend on the treatments and the amount needed for your plan. You'll get the cost before any treatment, and you're welcome to ask for estimates when you message us.</p></div></details>
       <details id="faq-flying"><summary>Can I fly after treatment?</summary><div><p>For many treatments, yes, but it depends on what you have done. Tell us your flight times when you book, and the doctor will advise you on timing and aftercare.</p></div></details>
       <details id="faq-bring"><summary>What should I bring?</summary><div><p data-review="Confirm ID requirements and accepted payment methods (foreign cards? cash?).">Photo ID, a list of any medications or supplements you take, and details of recent cosmetic treatments.</p></div></details>
       <details id="faq-parking"><summary>Is there parking?</summary><div><p>Yes. Park on basement level 1 of The First City Songdo and take the elevator for the shops and offices to the 2nd floor. Parking is free for up to 2 hours.</p></div></details>
-      <details id="faq-dermatologist"><summary>Are your doctors dermatologists?</summary><div><p>Our doctors are Korean board-certified specialists in family medicine and radiology, and both are certified obesity specialists. They focus on aesthetic, skin and body treatments. See <a href="#doctors">Meet Our Doctors</a> for their full backgrounds.</p></div></details>
+      <details id="faq-dermatologist"><summary>Are your doctors dermatologists?</summary><div><p>Dr. Rick Kim is a Korean board-certified specialist in family medicine and a certified obesity specialist, focusing on aesthetic, skin and body treatments. See <a href="#doctors">Meet Your Doctor</a> for his full background.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK (bottom) -->
+<section class="section book" id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Easy appointment</span>
+      <h2 id="book-title">Request an Appointment <a class="anchor" href="#book" aria-label="Link to this section">#</a></h2>
+      <p class="lead">Choose a preferred date and time of day, and tell us your main concern. You'll get an email confirming we've received your request, and our staff will contact you by email to arrange a time.</p>
+    </div>
+    <div class="book-grid">
+      <form class="form" id="booking-form" novalidate>
+        <div id="form-fields">
+          <h3>Appointment request</h3>
+          <p class="form-intro">Fields marked <span class="req">*</span> are required. Please don't include detailed medical information here.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-first">First name <span class="req">*</span></label>
+              <input id="f-first" name="first_name" type="text" autocomplete="given-name" required aria-describedby="first-err">
+              <p id="first-err" class="err" hidden>Please enter your first name.</p>
+            </div>
+            <div class="field">
+              <label for="f-last">Last name <span class="req">*</span></label>
+              <input id="f-last" name="last_name" type="text" autocomplete="family-name" required aria-describedby="last-err">
+              <p id="last-err" class="err" hidden>Please enter your last name.</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email address <span class="req">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+              <p id="email-err" class="err" hidden>Please enter a valid email address so we can reply.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Korean phone number <span class="opt">(if you have one)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" aria-describedby="phone-err">
+              <p id="phone-err" class="err" hidden>Please enter a Korean number, for example 010-1234-5678.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-concern">Main concern <span class="req">*</span></label>
+            <select id="f-concern" name="concern" required aria-describedby="concern-err">
+              <option value="">Select your main concern</option>
+              <option>Face & neck lifting</option>
+              <option>Skin quality, pigmentation or acne</option>
+              <option>Body contouring</option>
+              <option>Weight management & wellness</option>
+              <option>Short stay / travel planning</option>
+              <option>Not sure yet</option>
+            </select>
+            <p id="concern-err" class="err" hidden>Please choose your main concern.</p>
+          </div>
+          <div class="pick">
+            <fieldset class="field cal-field" aria-describedby="date-err date-note">
+              <legend>Preferred date <span class="req">*</span></legend>
+              <div class="cal" id="cal">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                  <p class="cal-month" id="cal-month" aria-live="polite"></p>
+                  <button type="button" class="cal-nav" id="cal-next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                </div>
+                <div class="cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                <div class="cal-grid" id="cal-grid"></div>
+              </div>
+              <input type="hidden" name="date" id="f-date">
+              <p class="cal-note" id="date-note">Closed on Wednesdays, Sundays and Korean public holidays.</p>
+              <p id="date-err" class="err" hidden>Please choose a date.</p>
+            </fieldset>
+            <fieldset class="field time-field" aria-describedby="time-err">
+              <legend>Preferred time <span class="req">*</span></legend>
+              <p class="picked" id="picked-date">Choose a date first, or pick a time now.</p>
+              <div class="slots">
+                <label class="slot"><input type="radio" name="time" value="Morning (9:30 AM – 12 PM)"><span><strong>Morning</strong>9:30 AM – 12 PM</span></label>
+                <label class="slot"><input type="radio" name="time" value="Early afternoon (12 – 3 PM)"><span><strong>Early afternoon</strong>12 – 3 PM</span></label>
+                <label class="slot" id="slot-late"><input type="radio" name="time" value="Late afternoon (3 – 6:30 PM)"><span><strong>Late afternoon</strong>3 – 6:30 PM<em class="sat-note">Not on Saturdays</em></span></label>
+              </div>
+              <p id="time-err" class="err" hidden>Please choose a time of day.</p>
+              <p class="cal-note">This is a request. We'll confirm the exact time by email.</p>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="f-msg">A short note <span class="opt">(optional)</span></label>
+            <textarea id="f-msg" name="message" placeholder="e.g. In Korea until 15 March, other days also possible"></textarea>
+          </div>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="consent">
+            <input id="f-consent" name="consent" type="checkbox" required aria-describedby="consent-err">
+            <label for="f-consent">I agree that Silver Lining Clinic may collect and use my name, email, phone number and concern to reply to this request. <span class="req">*</span></label>
+          </div>
+          <p id="consent-err" class="err" hidden style="font-size:.83rem;color:#c0392b;margin:6px 0 0">Please tick the box so we can process your request.</p>
+          <p class="consent-more" data-review="Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it.">Your request is delivered to the clinic by email through FormSubmit, a form delivery service, and is used only to respond to you. <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">Privacy policy (Korean)</a></p>
+          <button class="btn btn-primary" type="submit" id="f-submit">Send appointment request <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="channels">
+        <p class="ch-title">Or message us directly</p>
+        <a class="channel" href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener"><span class="ico kakao" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8h1c5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg></span><span><strong>KakaoTalk</strong><span class="sub">Silver Lining Clinic channel</span></span></a>
+        <a class="channel js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener"><span class="ico wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.4z"/></svg></span><span><strong>WhatsApp</strong><span class="sub">+82 10-8617-8111</span></span></a>
+        <a class="channel" href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener"><span class="ico ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span><span><strong>Instagram DM</strong><span class="sub">@silver_lining_songdo</span></span></a>
+        <a class="channel" id="email-link" href="mailto:silverliningclinic.staff@gmail.com"><span class="ico mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span><strong>Email: appointments &amp; medical questions</strong><span class="sub">silverliningclinic.staff@gmail.com</span></span></a>
+        <a class="channel" href="mailto:silverlining.songdo@gmail.com?subject=Partnership%20inquiry%20(English%20website)"><span class="ico mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12.5l2.5 2.5a1.8 1.8 0 0 0 2.5 0l4-4M3 12l4-4 3 1 2-1.5 3 .5 6 4-3.5 3.5M3 12l5 5"/></svg></span><span><strong>Partnerships &amp; collaboration</strong><span class="sub">silverlining.songdo@gmail.com</span></span></a>
+        <a class="channel" href="tel:+82328588111"><span class="ico tel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span><span><strong>Call the clinic</strong><span class="sub" data-review="Can phone staff help in English? Wording depends on this.">+82 32-858-8111 (front desk mainly speaks Korean)</span></span></a>
+        <a class="channel" href="https://m.booking.naver.com/booking/13/bizes/1301603?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener"><span class="ico naver" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4l4 6.3V5h4v14h-4l-4-6.3V19H6z"/></svg></span><span><strong>Naver Booking</strong><span class="sub">For residents with a Naver account (Korean interface)</span></span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -920,10 +1407,11 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <p class="foot-name">Silver Lining Clinic</p>
+        <p class="foot-name"><img src="assets/logo-mark-white.png" width="240" height="154" alt=""><img src="assets/logo-wordmark-white.png" width="560" height="120" alt="Silver Lining Clinic"></p>
         <p>실버라이닝의원 · Dermatology &amp; aesthetic clinic in Songdo, Incheon</p>
         <p>2F, Units 201–205, The First City Songdo, 160-15 Haedoji-ro, Yeonsu-gu, Incheon, Korea</p>
-        <p><a href="tel:+82328588111">+82 32-858-8111</a> · <a href="mailto:silverliningclinic.staff@gmail.com">silverliningclinic.staff@gmail.com</a></p>
+        <p><a href="tel:+82328588111">+82 32-858-8111</a></p>
+        <p>Appointments &amp; medical questions: <a href="mailto:silverliningclinic.staff@gmail.com">silverliningclinic.staff@gmail.com</a><br>Partnerships &amp; collaboration: <a href="mailto:silverlining.songdo@gmail.com">silverlining.songdo@gmail.com</a></p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -933,7 +1421,7 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
           <li><a href="#body-contouring">Body contouring</a></li>
           <li><a href="#weight-wellness">Weight &amp; wellness</a></li>
           <li><a href="#location">Getting here</a></li>
-          <li><a href="#book">Book a consultation</a></li>
+          <li><a href="#book">Request an appointment</a></li>
         </ul>
       </div>
       <div>
@@ -954,15 +1442,33 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
   </div>
 </footer>
 
+<!-- Floating quick menu -->
+<div class="quick" id="quick">
+  <ul class="quick-list" id="quick-list" aria-label="Contact us">
+    <li><a href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener"><span class="qi" style="background:#fee500;color:#3a1d1d" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8h1c5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg></span>KakaoTalk</a></li>
+    <li><a class="js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener"><span class="qi" style="background:#25d366;color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.4z"/></svg></span>WhatsApp</a></li>
+    <li><a href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener"><span class="qi" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span>Instagram</a></li>
+    <li><a class="js-email" href="mailto:silverliningclinic.staff@gmail.com"><span class="qi" style="background:var(--pearl);color:var(--navy)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>Email</a></li>
+    <li><a href="tel:+82328588111"><span class="qi" style="background:var(--pearl);color:var(--navy)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span>Call</a></li>
+    <li><a class="js-book" href="#book"><span class="qi" style="background:var(--blue);color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Book</a></li>
+  </ul>
+  <button class="quick-toggle" id="quick-toggle" type="button" aria-expanded="false" aria-controls="quick-list" aria-label="Contact options"><svg class="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+</div>
+
 <script>
 (function(){
-  var CLINIC_EMAIL = 'silverliningclinic.staff@gmail.com';
+  var CLINIC_EMAIL = 'silverliningclinic.staff@gmail.com';   // shown publicly / mailto links
+  var FORM_EMAIL = 'silverlining.songdo@gmail.com';          // receives appointment requests
+  var FORM_CC = 'silverliningclinic.staff@gmail.com';        // copy to the appointments inbox
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_EMAIL;
   var WA_NUMBER = '821086178111';
   var root = document.documentElement;
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Review highlights: local preview or ?review=1 only.
   var h = location.hostname;
-  if (!/[?&]review=0/.test(location.search) && (h === 'localhost' || h === '127.0.0.1' || h === '' || /[?&]review=1/.test(location.search))) {
+  if (!/[?&]review=0/.test(location.search) && (h === 'localhost' || h === '127.0.0.1' || /^192\.168\./.test(h) || h === '' || /[?&]review=1/.test(location.search))) {
     root.classList.add('review-mode');
     document.querySelectorAll('[data-review]').forEach(function(el){ el.title = 'CONFIRM: ' + el.getAttribute('data-review'); });
   }
@@ -971,69 +1477,96 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
   var waText = encodeURIComponent("Hello Silver Lining Clinic, I'd like to ask about a consultation.");
   document.querySelectorAll('.js-wa').forEach(function(a){ a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + waText; });
 
-  // Prefilled "Email us" link.
-  var emailLink = document.getElementById('email-link');
-  emailLink.href = 'mailto:' + CLINIC_EMAIL + '?subject=' + encodeURIComponent('Consultation inquiry (English website)') +
+  // Prefilled "Email us" links.
+  var mailHref = 'mailto:' + CLINIC_EMAIL + '?subject=' + encodeURIComponent('Consultation inquiry (English website)') +
     '&body=' + encodeURIComponent('Hello,\n\nI would like to ask about a consultation.\n\nName:\nPreferred date or travel window:\nTreatment or concern:\n\nThank you.');
+  document.querySelectorAll('#email-link, .js-email').forEach(function(a){ a.href = mailHref; });
 
-  // Mobile menu.
-  var toggle = document.querySelector('.menu-toggle');
-  var menu = document.getElementById('mobile-menu');
-  function setMenu(open){
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.classList.toggle('open', open);
-    document.body.classList.toggle('menu-open', open);
-    if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+  // Header shadow + back-to-top visibility.
+  var header = document.getElementById('site-header');
+  var toTop = document.getElementById('to-top');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    header.classList.toggle('scrolled', y > 8);
+    toTop.classList.toggle('show', y > 600);
   }
-  toggle.addEventListener('click', function(){ setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
-  menu.addEventListener('click', function(e){
-    var a = e.target.closest('a'); if (!a) return;
-    var id = (a.getAttribute('href') || '').slice(1);
-    var target = id && document.getElementById(id);
-    setMenu(false);
-    if (!target) return;
-    e.preventDefault();
-    setTimeout(function(){
-      target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-      if (history.pushState) history.pushState(null, '', '#' + id);
-      var hd = target.querySelector('h2') || target;
-      hd.setAttribute('tabindex', '-1'); hd.focus({preventScroll: true});
-    }, 10);
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: reduceMotion ? 'auto' : 'smooth'});
+    var brand = document.querySelector('.brand'); if (brand) brand.focus({preventScroll: true});
   });
-  document.addEventListener('keydown', function(e){
-    if (!menu.classList.contains('open')) return;
-    if (e.key === 'Escape') { setMenu(false); toggle.focus(); }
-    if (e.key === 'Tab') { // keep focus inside menu + toggle
-      var items = [toggle].concat([].slice.call(menu.querySelectorAll('a')));
-      var i = items.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length-1].focus(); }
-      else if (!e.shiftKey && i === items.length-1) { e.preventDefault(); items[0].focus(); }
-    }
-  });
-  window.matchMedia('(min-width: 1100px)').addEventListener('change', function(m){ if (m.matches) setMenu(false); });
 
-  // Highlight the current section in the desktop nav.
-  var navLinks = [].slice.call(document.querySelectorAll('.main-nav a'));
+  // Category bar: highlight the current section and keep its tab in view.
+  var catList = document.getElementById('cat-list');
+  var catLinks = [].slice.call(catList.querySelectorAll('a'));
   var map = {};
-  navLinks.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  catLinks.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var current = null;
+  function setCurrent(id){
+    var a = map[id] || null;
+    if (a === current) return;
+    catLinks.forEach(function(l){ l.removeAttribute('aria-current'); });
+    current = a;
+    if (!a) return;
+    a.setAttribute('aria-current', 'true');
+    var left = a.offsetLeft - (catList.clientWidth - a.offsetWidth) / 2;
+    catList.scrollTo({left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth'});
+  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) {
-          navLinks.forEach(function(a){ a.removeAttribute('aria-current'); });
-          var a = map[en.target.id]; if (a) a.setAttribute('aria-current', 'true');
-        }
-      });
-    }, {rootMargin: '-40% 0px -55% 0px'});
+      entries.forEach(function(en){ if (en.isIntersecting) setCurrent(en.target.id); });
+    }, {rootMargin: '-35% 0px -60% 0px'});
     document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
   }
+  // After jumping via the bar, move focus to the section heading (keyboard & screen readers).
+  catList.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if (!a) return;
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    var hd = target.querySelector('h2') || target;
+    setTimeout(function(){ hd.setAttribute('tabindex', '-1'); hd.focus({preventScroll: true}); }, 400);
+  });
+
+  // Floating quick menu (collapsible on tablets and phones).
+  var quick = document.getElementById('quick');
+  var qToggle = document.getElementById('quick-toggle');
+  function setQuick(open){
+    quick.classList.toggle('open', open);
+    qToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    qToggle.setAttribute('aria-label', open ? 'Close contact options' : 'Contact options');
+  }
+  qToggle.addEventListener('click', function(){ setQuick(!quick.classList.contains('open')); });
+  document.getElementById('quick-list').addEventListener('click', function(e){ if (e.target.closest('a')) setQuick(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && quick.classList.contains('open')) { setQuick(false); qToggle.focus(); } });
+  document.addEventListener('click', function(e){ if (quick.classList.contains('open') && !quick.contains(e.target)) setQuick(false); });
 
   // Contextual booking links preselect the concern.
   var concernSel = document.getElementById('f-concern');
   document.querySelectorAll('.js-book').forEach(function(a){
     a.addEventListener('click', function(){ var c = a.getAttribute('data-concern'); if (c) concernSel.value = c; });
   });
+
+  // Shorts carousel: random order on each visit, gentle auto-advance (paused on hover, focus or touch).
+  var vtrack = document.getElementById('vtrack');
+  if (vtrack) {
+    var vitems = [].slice.call(vtrack.children);
+    for (var i = vitems.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = vitems[i]; vitems[i] = vitems[j]; vitems[j] = tmp; }
+    vitems.forEach(function(li){ vtrack.appendChild(li); });
+    var step = function(dir){
+      var w = vitems[0].getBoundingClientRect().width + parseFloat(getComputedStyle(vtrack).columnGap || 16);
+      var atEnd = vtrack.scrollLeft + vtrack.clientWidth >= vtrack.scrollWidth - 4;
+      if (dir > 0 && atEnd) vtrack.scrollTo({left: 0, behavior: 'smooth'});
+      else if (dir < 0 && vtrack.scrollLeft <= 2) vtrack.scrollTo({left: vtrack.scrollWidth, behavior: 'smooth'});
+      else vtrack.scrollBy({left: dir * w, behavior: 'smooth'});
+    };
+    document.getElementById('vprev').addEventListener('click', function(){ step(-1); });
+    document.getElementById('vnext').addEventListener('click', function(){ step(1); });
+    var vbox = document.getElementById('vcarousel'), paused = false, visible = false;
+    ['mouseenter','focusin','touchstart'].forEach(function(ev){ vbox.addEventListener(ev, function(){ paused = true; }, {passive: true}); });
+    ['mouseleave','focusout'].forEach(function(ev){ vbox.addEventListener(ev, function(){ paused = false; }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(vbox);
+    if (!reduceMotion) setInterval(function(){ if (visible && !paused && !document.hidden) step(1); }, 4500);
+  }
 
   // Copy Korean address.
   var copyBtn = document.getElementById('copy-addr');
@@ -1043,34 +1576,126 @@ h2:hover .anchor,h3:hover .anchor,.anchor:focus{opacity:1}
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){});
   });
 
-  // Booking form: builds a prefilled email (no server involved).
+  // Booking calendar: from tomorrow, up to 6 months ahead; closed on Wednesdays and Sundays.
+  var calGrid = document.getElementById('cal-grid'), calMonth = document.getElementById('cal-month');
+  var calPrev = document.getElementById('cal-prev'), calNext = document.getElementById('cal-next');
+  var dateInput = document.getElementById('f-date'), pickedDate = document.getElementById('picked-date');
+  var lateSlot = document.getElementById('slot-late'), lateInput = lateSlot.querySelector('input');
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var today = new Date(); today.setHours(0,0,0,0);
+  var minDate = new Date(today); minDate.setDate(minDate.getDate() + 1);
+  var maxDate = new Date(today); maxDate.setMonth(maxDate.getMonth() + 6);
+  var view = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
+  var selected = null, focusDay = null;
+  function sameDay(a, b){ return a && b && a.getTime() === b.getTime(); }
+  function isOpen(d){ var w = d.getDay(); return d >= minDate && d <= maxDate && w !== 0 && w !== 3; }
+  function label(d){ return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function firstOpenIn(y, m){ for (var d = new Date(y, m, 1); d.getMonth() === m; d.setDate(d.getDate() + 1)) if (isOpen(d)) return new Date(d); return null; }
+  function renderCal(focus){
+    var y = view.getFullYear(), m = view.getMonth();
+    calMonth.textContent = MONTHS[m] + ' ' + y;
+    calPrev.disabled = (y === minDate.getFullYear() && m === minDate.getMonth());
+    calNext.disabled = (y === maxDate.getFullYear() && m === maxDate.getMonth());
+    calGrid.innerHTML = '';
+    var lead = (new Date(y, m, 1).getDay() + 6) % 7; // Monday first
+    for (var i = 0; i < lead; i++) { var b0 = document.createElement('span'); b0.className = 'blank'; calGrid.appendChild(b0); }
+    if (!focusDay || focusDay.getMonth() !== m || !isOpen(focusDay)) focusDay = (selected && selected.getMonth() === m && selected.getFullYear() === y) ? selected : firstOpenIn(y, m);
+    for (var d = new Date(y, m, 1); d.getMonth() === m; d.setDate(d.getDate() + 1)) {
+      var day = new Date(d), btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = day.getDate(); btn.setAttribute('aria-label', label(day));
+      btn.dataset.t = day.getTime();
+      if (sameDay(day, today)) btn.className = 'today';
+      if (!isOpen(day)) btn.disabled = true;
+      btn.setAttribute('aria-pressed', sameDay(day, selected) ? 'true' : 'false');
+      btn.tabIndex = sameDay(day, focusDay) ? 0 : -1;
+      calGrid.appendChild(btn);
+    }
+    if (focus) { var f = calGrid.querySelector('[tabindex="0"]'); if (f) f.focus(); }
+  }
+  function choose(day){
+    selected = day; focusDay = day; dateInput.value = label(day);
+    pickedDate.innerHTML = 'Selected: <strong>' + label(day) + '</strong>';
+    var sat = day.getDay() === 6;
+    lateInput.disabled = sat; lateSlot.classList.toggle('off', sat);
+    if (sat && lateInput.checked) lateInput.checked = false;
+    document.querySelector('.cal-field').classList.remove('invalid'); document.getElementById('date-err').hidden = true;
+    renderCal(true);
+  }
+  calGrid.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && !b.disabled) choose(new Date(+b.dataset.t)); });
+  calGrid.addEventListener('keydown', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var delta = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key]; if (!delta) return;
+    e.preventDefault();
+    var d = new Date(+b.dataset.t), guard = 0;
+    do { d.setDate(d.getDate() + delta); guard++; } while (!isOpen(d) && d >= minDate && d <= maxDate && guard < 60);
+    if (!isOpen(d)) return;
+    focusDay = d; view = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(true);
+  });
+  calPrev.addEventListener('click', function(){ view.setMonth(view.getMonth() - 1); focusDay = null; renderCal(); });
+  calNext.addEventListener('click', function(){ view.setMonth(view.getMonth() + 1); focusDay = null; renderCal(); });
+  renderCal();
+  document.querySelectorAll('input[name="time"]').forEach(function(r){ r.addEventListener('change', function(){ document.querySelector('.time-field').classList.remove('invalid'); document.getElementById('time-err').hidden = true; }); });
+
+  // Appointment form: sends to the clinic and an automatic confirmation to the patient (FormSubmit).
   var form = document.getElementById('booking-form');
+  var fields = document.getElementById('form-fields');
   var status = document.getElementById('form-status');
-  var emailInput = document.getElementById('f-email');
-  var err = document.getElementById('email-err');
+  var submitBtn = document.getElementById('f-submit');
+  function showErr(input, errId, bad){
+    document.getElementById(errId).hidden = !bad;
+    if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    return bad;
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    if (!emailInput.checkValidity() || !emailInput.value.trim()) {
-      err.hidden = false; emailInput.setAttribute('aria-invalid', 'true'); emailInput.focus(); return;
-    }
-    err.hidden = true; emailInput.removeAttribute('aria-invalid');
-    var f = new FormData(form);
-    var concern = f.get('concern') || 'General inquiry';
-    var subject = 'Consultation request: ' + concern + (f.get('name') ? ' (' + f.get('name') + ')' : '');
-    var body = [
-      'Hello Silver Lining Clinic,', '',
-      'I would like to book a consultation.', '',
-      'Name: ' + (f.get('name') || '-'),
-      'Email: ' + f.get('email'),
-      'Preferred date / travel window: ' + (f.get('dates') || '-'),
-      'Treatment or concern: ' + concern, '',
-      (f.get('message') || ''), '',
-      'Sent from the English website'
-    ].join('\n');
-    var href = 'mailto:' + CLINIC_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    status.innerHTML = 'Your email app should open with your message ready. If it doesn\'t, email <a href="mailto:' + CLINIC_EMAIL + '">' + CLINIC_EMAIL + '</a> or message us on WhatsApp.';
-    status.classList.add('show');
-    window.location.href = href;
+    var first = form.first_name.value.trim(), last = form.last_name.value.trim();
+    var name = first + ' ' + last, email = form.email.value.trim(), phone = form.phone.value.trim();
+    var concern = form.concern.value, msg = form.message.value.trim();
+    var date = dateInput.value, timeEl = form.querySelector('input[name="time"]:checked'), time = timeEl ? timeEl.value : '';
+    var phoneOk = !phone || /^(\+?82[-\s]?|0)1[016789][-\s]?\d{3,4}[-\s]?\d{4}$/.test(phone);
+    var bad = [];
+    if (showErr(form.first_name, 'first-err', !first)) bad.push(form.first_name);
+    if (showErr(form.last_name, 'last-err', !last)) bad.push(form.last_name);
+    if (showErr(form.email, 'email-err', !email || !form.email.checkValidity())) bad.push(form.email);
+    if (showErr(form.phone, 'phone-err', !phoneOk)) bad.push(form.phone);
+    if (showErr(form.concern, 'concern-err', !concern)) bad.push(form.concern);
+    document.getElementById('date-err').hidden = !!date; document.querySelector('.cal-field').classList.toggle('invalid', !date);
+    if (!date) bad.push(calGrid.querySelector('[tabindex="0"]') || calNext);
+    document.getElementById('time-err').hidden = !!time; document.querySelector('.time-field').classList.toggle('invalid', !time);
+    if (!time) bad.push(form.querySelector('input[name="time"]:not(:disabled)'));
+    if (showErr(form.consent, 'consent-err', !form.consent.checked)) bad.push(form.consent);
+    if (bad.length) { bad[0].focus(); return; }
+    if (form._honey.value) return; // spam bot
+
+    submitBtn.disabled = true; submitBtn.firstChild.nodeValue = 'Sending… ';
+    status.className = 'form-status'; status.textContent = '';
+    var payload = {
+      _subject: 'English website: appointment request from ' + name + ' (' + concern + ', ' + date + ', ' + time + ')',
+      _template: 'table',
+      _replyto: email,
+      _cc: FORM_CC,
+      _autoresponse: 'Dear ' + name + ',\n\nThank you for contacting Silver Lining Clinic in Songdo, Incheon. We have received your appointment request:\n\nPreferred date: ' + date + '\nPreferred time: ' + time + '\nMain concern: ' + concern + '\n\nThis is a request, not yet a confirmed booking. Our staff will contact you by email shortly to confirm the time.\n\nIf your request is urgent, you can also message us on WhatsApp (+82 10-8617-8111) or KakaoTalk.\n\nSilver Lining Clinic\n2F, The First City Songdo, 160-15 Haedoji-ro, Yeonsu-gu, Incheon\nhttps://en.silverlining.clinic/',
+      first_name: first, last_name: last, email: email, phone: phone || '-', concern: concern,
+      preferred_date: date, preferred_time: time, message: msg || '-',
+      consent: 'Agreed', page: location.href
+    };
+    fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {ok: r.ok, d: d}; }); })
+      .then(function(res){
+        if (res.ok && String(res.d.success) === 'true') {
+          fields.hidden = true;
+          status.className = 'form-status show';
+          status.innerHTML = '<div class="form-done"><div class="tick" aria-hidden="true"></div><h3>Thank you, ' + esc(first) + '.</h3><p>We\'ve received your request and sent a confirmation to <strong>' + esc(email) + '</strong>. Our staff will contact you by email shortly.</p><p class="small">No email? Check your spam folder, or message us on WhatsApp or KakaoTalk.</p></div>';
+          status.setAttribute('tabindex', '-1'); status.focus();
+        } else { throw new Error((res.d && res.d.message) || 'Request failed'); }
+      })
+      .catch(function(){
+        submitBtn.disabled = false; submitBtn.firstChild.nodeValue = 'Send appointment request ';
+        status.className = 'form-status show bad';
+        status.innerHTML = 'Sorry, your request couldn\'t be sent just now. Please try again, or contact us on <a href="' + document.querySelector('.js-wa').href + '" target="_blank" rel="noopener">WhatsApp</a>, KakaoTalk or by <a href="' + mailHref + '">email</a>.';
+      });
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
