@@ -193,7 +193,7 @@ p{margin:0 0 1em}
 .m-links a{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}
 .m-links a::after{content:"→";color:var(--silver)}
 .m-book{width:100%}
-.m-contact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.m-contact{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 .m-contact a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;font-weight:700;color:var(--navy);text-decoration:none}
 .m-lang{display:flex;flex-wrap:wrap;gap:6px 16px;margin:22px 0 0;font-size:.86rem;font-weight:600}
 .m-lang span[aria-current]{color:var(--navy)}
@@ -277,7 +277,7 @@ h2:hover .anchor,.anchor:focus{opacity:1}
 .philosophy{padding:110px 0 100px}
 .philo-top{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:56px;align-items:center}
 @media (min-width:901px){.philosophy blockquote{white-space:nowrap}}
-/* Promise: effective, minimal downtime, minimal pain */
+/* Promise: effective, minimal downtime, low pain */
 .promise{margin-top:64px;border-radius:14px;background:linear-gradient(135deg,#0a1a3f 0%,#0033c3 100%);color:#d9e2fa;padding:38px 40px;display:grid;grid-template-columns:1.1fr 2fr;gap:36px;align-items:center;box-shadow:0 40px 80px -50px rgba(10,26,63,.7)}
 .promise .p-head .eyebrow{color:#9fd8ee;margin-bottom:10px}
 .promise .p-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,2.6vw,2.2rem);color:#fff;letter-spacing:0;margin:0 0 8px;line-height:1.15}
@@ -336,7 +336,7 @@ h2:hover .anchor,.anchor:focus{opacity:1}
 .layers{border-top:1px solid var(--line)}
 .layer{position:relative;display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;padding:20px 0 20px 26px;border-bottom:1px solid var(--line)}
 .layer::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:5px;border-radius:3px;background:var(--c,#fff)}
-.layer:nth-child(1){--c:#f6d3c7}.layer:nth-child(2){--c:#eeb3a5}.layer:nth-child(3){--c:#f6d98f}.layer:nth-child(4){--c:#9fb3d9}.layer:nth-child(5){--c:#c96e63}.layer:nth-child(6){--c:linear-gradient(180deg,#3fb8d8,#0033c3)}
+.layer:nth-child(1){--c:#f6d3c7}.layer:nth-child(2){--c:#f1bfb2}.layer:nth-child(3){--c:#e39c8c}.layer:nth-child(4){--c:#f6d98f}.layer:nth-child(5){--c:#9fb3d9}.layer:nth-child(6){--c:#c96e63}.layer:nth-child(7){--c:linear-gradient(180deg,#3fb8d8,#0033c3)}
 .depth{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
 .depth .no{grid-row:span 2;font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--blue)}
 .depth strong{font-family:var(--serif);font-weight:600;font-size:1.4rem;color:var(--ink);line-height:1.1}
@@ -600,8 +600,34 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
 .not-confirmed strong{color:var(--navy)}
 .small-nc{max-width:none;margin:0 0 16px;font-size:.86rem;background:#eef4ff;box-shadow:none}
 @media (max-width:600px){.cchip{flex:1 1 calc(50% - 4px)}.cchip span{width:100%;font-size:.84rem;padding:8px 10px}#f-submit{width:100%}}
-.pick{display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px}
+.pick{display:grid;grid-template-columns:1.05fr 1fr;gap:0 18px}
 @media (max-width:720px){.pick{grid-template-columns:1fr}}
+/* Compact form */
+.form{padding:28px 30px 22px}
+.form-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.form-top h3{margin:0}
+.form-top .form-intro{margin:0;font-size:.82rem}
+.form .field{margin-bottom:12px}
+.form .field label,.form fieldset.field legend{font-size:.84rem;margin-bottom:5px}
+.form .field input,.form .field select{min-height:44px;padding:9px 13px;font-size:.95rem}
+.form .field select{padding-right:40px}
+.form .field select:disabled{background-color:var(--pearl);color:var(--muted);cursor:not-allowed}
+.form .err{font-size:.8rem;color:#c0392b;margin:5px 0 0}
+.form .cal{padding:10px 10px 6px}
+.form .cal-head{margin-bottom:4px}
+.form .cal-month{font-size:1.15rem}
+.form .cal-nav{width:30px;height:30px}
+.form .cal-dow span{padding:2px 0}
+.form .cal-grid{gap:2px}
+.form .cal-grid button{aspect-ratio:auto;width:100%;max-width:34px;height:31px;min-height:0;justify-self:center;font-size:.85rem}
+.form .cal-grid button.sp-open::after,.form .cal-grid button.sp-early::after{bottom:2px}
+.form .picked{font-size:.78rem;margin:6px 0 0;min-height:0;line-height:1.4}
+.form .consent{padding:10px 14px;margin:2px 0 12px;font-size:.82rem}
+.form .btn{min-height:52px}
+.form-foot{font-size:.76rem;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.5}
+.form-foot strong{color:var(--navy)}
+.form-foot a{color:var(--muted)}
+@media (max-width:600px){.form{padding:24px 18px 20px}}
 .cal{border:1px solid #cfd5df;border-radius:6px;padding:14px 14px 10px;background:#fff}
 .cal-field.invalid .cal{border-color:#c0392b}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -679,25 +705,80 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
 
 /* Floating quick menu */
 /* Schedule pop-up */
-.sched-pop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,26,63,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sched-pop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,26,63,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .sched-pop[hidden]{display:none}
-.sp-card{position:relative;width:100%;max-width:440px;max-height:calc(100svh - 40px);overflow:auto;background:#fff;border-radius:16px;padding:30px 28px 24px;box-shadow:0 40px 80px -30px rgba(10,26,63,.6);animation:mIn .25s ease-out}
-.sp-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--blue),var(--aqua))}
-.sp-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--pearl);color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sp-card{position:relative;width:100%;max-width:1100px;max-height:calc(100svh - 40px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:16px;padding:18px;box-shadow:0 40px 80px -30px rgba(10,26,63,.6);animation:mIn .25s ease-out}
+.sp-card.solo{max-width:480px}
+.sp-x{position:absolute;right:10px;top:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 4px 14px -6px rgba(10,26,63,.4);color:var(--navy);display:grid;place-items:center;cursor:pointer}
 .sp-x svg{width:18px;height:18px}
-.sp-k{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
-.sp-card h2{font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:0;color:var(--navy);margin:4px 0 14px}
-.sp-list{list-style:none;margin:0 0 14px;padding:0}
-.sp-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
-.sp-list li:first-child{border-top:0}
-.sp-list .d{font-weight:700;color:var(--ink)}
-.sp-list .s{font-weight:700;text-align:right}
-.sp-list .open .s{color:var(--blue)}
-.sp-list .closed .s{color:#b23a2e}
-.sp-list .early .s{color:#9a6400}
-.sp-base{font-size:.78rem;color:var(--muted);margin:0 0 18px;line-height:1.5}
-.sp-actions{display:flex;flex-wrap:wrap;gap:8px}
-.sp-actions .btn{flex:1 1 auto}
+.sp-panels{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.solo .sp-panels{grid-template-columns:1fr}
+.sp-tabs{display:none}
+.sp-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}
+/* Promotion panel (from the Korean flyer) */
+.sp-promo{--br:#8b6a4e;--br-d:#4a3324;--br-t:#5c4130;background:radial-gradient(120% 60% at 80% 0%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(170deg,#f7efe8 0%,#efe3d8 100%);border-radius:12px;padding:26px 22px 18px;color:var(--br-t)}
+.pr-head{text-align:center;margin-bottom:16px}
+.pr-brand{font-family:var(--serif);font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:.84rem;color:var(--br-t);margin:0 0 6px}
+.pr-title-wrap{display:flex;align-items:center;justify-content:center;gap:10px}
+.pr-laurel{width:34px;height:68px;color:#b08d6c;flex:0 0 auto}
+.pr-laurel.r{transform:scaleX(-1)}
+.pr-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.55rem,2.6vw,2.15rem);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;color:var(--br-d);margin:0}
+.pr-sub{font-size:.9rem;margin:10px 0 8px;color:var(--br-t)}
+.pr-sub strong{color:var(--br-d)}
+.pr-priv{display:flex;align-items:center;gap:12px;margin:0 auto 6px;max-width:440px;font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--br-t)}
+.pr-priv::before,.pr-priv::after{content:"";flex:1;height:1px;background:#bfa58d}
+.pr-tag{font-family:var(--serif);font-style:italic;font-size:1.12rem;margin:0 0 4px;color:var(--br-t)}
+.pr-period{font-size:.8rem;font-weight:700;margin:0;color:var(--br-d)}
+.pr-box{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px -18px rgba(74,51,36,.5);margin-bottom:10px}
+.pr-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;margin:0;padding:7px 14px;background:var(--br);color:#fff}
+.pr-bar span{font-family:var(--serif);font-weight:600;font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em}
+.pr-bar em{font-style:normal;font-size:.72rem;font-weight:700;white-space:nowrap}
+.pr-box ul{list-style:none;margin:0;padding:6px 14px 8px}
+.pr-box li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;line-height:1.3}
+.pr-box li + li{border-top:1px dashed #eadfd4}
+.pr-box strong{display:block;font-size:.86rem;color:var(--br-d)}
+.pr-box small{display:block;font-size:.68rem;color:#7d6656;margin-top:1px}
+.pr-box b{flex:0 0 auto;font-size:1rem;font-weight:800;color:var(--br-t);white-space:nowrap}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.pr-notes{margin:6px 0 0;padding:8px 10px 0;border-top:1px solid #dccbbb;font-size:.66rem;line-height:1.6;text-align:center;color:#6f5848}
+/* Clinic hours panel (from the Korean calendar) */
+.sp-hours{background:linear-gradient(180deg,#dcebfb 0%,#eef5fd 55%,#e3eefb 100%);border-radius:12px;padding:24px 18px 18px;text-align:center;display:flex;flex-direction:column}
+.sh-logo{width:54px;height:auto;margin:0 auto 2px}
+.sh-clinic{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#2d4f8f;margin:0}
+.sh-title{font-size:clamp(1.6rem,2.4vw,2rem);font-weight:800;letter-spacing:-.02em;color:#111;margin:4px 0 14px;line-height:1.1}
+.sh-title span{color:#1f5bb5}
+.sh-cal{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px -20px rgba(10,26,63,.5)}
+.sh-dow{display:grid;grid-template-columns:repeat(7,1fr);background:#2a62b8;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 0}
+.sh-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;padding:8px 4px 10px}
+.sh-day{display:flex;flex-direction:column;align-items:center;min-height:56px;padding-top:2px}
+.sh-day .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:.95rem;font-weight:600;color:#222}
+.sh-day.sun .n{color:#d33a3a}
+.sh-day .l{font-size:.6rem;font-weight:700;line-height:1.15;margin-top:2px;max-width:100%}
+.sh-day.closed .n{background:#d8352f;color:#fff}.sh-day.closed .l{color:#d8352f}
+.sh-day.open .n{background:#2e9a57;color:#fff}.sh-day.open .l{color:#2e9a57}
+.sh-day.early .n{background:#1f5bb5;color:#fff}.sh-day.early .l{color:#1f5bb5}
+.sh-day.next .n{font-size:.78rem}
+.sh-closed{margin:14px 0 2px;font-weight:800;color:#d8352f;font-size:.95rem}
+.sh-note{margin:0;font-size:.76rem;color:#3a4357;line-height:1.5}
+@media (max-width:1179px){
+  .sched-pop{padding:12px}
+  .sp-card{max-width:700px;max-height:calc(100svh - 24px);padding:12px}
+  .sp-tabs{display:flex;gap:4px;padding:4px;margin:0 50px 10px 0;background:var(--pearl);border-radius:999px}
+  .solo .sp-tabs{display:none}
+  .sp-tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:.84rem;font-weight:700;color:var(--muted);cursor:pointer}
+  .sp-tabs button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 4px 12px -6px rgba(10,26,63,.35)}
+  .sp-panels{grid-template-columns:1fr}
+  .sp-panels [role="tabpanel"][hidden]{display:none}
+  .sp-actions .btn{flex:1 1 auto}
+}
+@media (max-width:699px){.pr-grid{grid-template-columns:1fr}}
+@media (max-width:520px){
+  .sp-promo{padding:20px 12px 14px}
+  .pr-laurel{width:24px;height:48px}
+  .pr-box ul{padding:4px 10px 6px}
+  .pr-bar{padding:7px 10px}
+}
 .quick{position:fixed;right:20px;bottom:24px;z-index:70;display:flex;flex-direction:column;align-items:center;gap:10px}
 .quick-list{list-style:none;margin:0;padding:8px 0;width:78px;background:#fff;border-radius:40px;box-shadow:0 18px 40px -16px rgba(10,26,63,.45);border:1px solid var(--line)}
 .quick-list a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;text-decoration:none;color:var(--navy);font-size:.64rem;font-weight:700;letter-spacing:.01em;line-height:1.1;border-radius:20px}
@@ -769,12 +850,12 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     <nav class="m-inner" aria-label="Menu">
       <p class="m-lbl">Treatments</p>
       <ul class="m-treat">
-        <li><a href="#silline-flex"><strong>Silline FLEX</strong><span>Signature</span></a></li>
         <li><a href="#face-neck-lifting"><strong>Face &amp; Neck</strong><span>Lifting</span></a></li>
         <li><a href="#skin-quality"><strong>Skin</strong><span>Quality &amp; glow</span></a></li>
         <li><a href="#body-contouring"><strong>Body</strong><span>Contouring</span></a></li>
         <li><a href="#weight-wellness"><strong>Wellness</strong><span>Weight &amp; IV</span></a></li>
-        <li><a href="#why-combine"><strong>Combinations</strong><span>Most popular</span></a></li>
+        <li><a href="#why-combine"><strong>Your skin, layer by layer</strong><span>How treatments work</span></a></li>
+        <li><a href="#popular"><strong>Combinations</strong><span>Most popular</span></a></li>
       </ul>
       <p class="m-lbl">Clinic</p>
       <ul class="m-links">
@@ -786,9 +867,10 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       </ul>
       <a class="btn btn-primary m-book js-book" href="#book">Request an Appointment <span class="arr" aria-hidden="true">→</span></a>
       <div class="m-contact">
+        <a class="js-email" href="mailto:silverliningclinic.staff@gmail.com">Email</a>
+        <a href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener">Instagram</a>
         <a class="js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener">KakaoTalk</a>
-        <a class="js-email" href="mailto:silverliningclinic.staff@gmail.com">Email</a>
       </div>
       <p class="m-lang"><span aria-current="true">English</span><a href="https://silverlining.clinic/" hreflang="ko" lang="ko">한국어</a><span class="soon" lang="zh">中文 · soon</span><span class="soon" lang="ja">日本語 · soon</span></p>
     </nav>
@@ -804,8 +886,8 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <span class="hero-brand">Silver Lining Clinic</span>
       <span class="kicker">Songdo, Incheon</span>
       <h1 id="hero-title"><span class="h1-sub">U.S.-born Korean-American<br>English-Speaking Chief Physician</span><span class="h1-main">Dermatology &amp; Aesthetic Clinic <span class="hl">in Songdo, Incheon</span></span></h1>
-      <p class="lead">Lifting, radiant skin, body contouring and wellness, planned by Dr. Rick in English. We choose procedures that are effective, with minimal downtime and minimal pain.</p>
-      <ul class="pbadges" aria-label="What we look for in every procedure"><li>Effective</li><li>Minimal downtime</li><li>Minimal pain</li></ul>
+      <p class="lead">Lifting, radiant skin, body contouring and wellness, planned by Dr. Rick in English. We choose procedures that are effective, with minimal downtime and low pain.</p>
+      <ul class="pbadges" aria-label="What we look for in every procedure"><li>Effective</li><li>Minimal downtime</li><li>Low pain</li></ul>
       <div class="hero-ctas">
         <a class="btn btn-primary js-book" href="#book">Book a Consultation <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-outline" href="#treatments">Explore Treatments</a>
@@ -820,7 +902,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     <ul>
       <li><strong>English consultations</strong>With Dr. Rick</li>
       <li><strong>Doctor-led plans</strong>Assessment before treatment</li>
-      <li><strong>Gentle by design</strong>Minimal downtime, minimal pain</li>
+      <li><strong>Gentle by design</strong>Minimal downtime, low pain</li>
       <li><strong>Book from abroad</strong>Email, WhatsApp or KakaoTalk</li>
     </ul>
   </div>
@@ -840,13 +922,13 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     <div class="promise" id="our-standard">
       <div class="p-head">
         <span class="eyebrow">Our standard</span>
-        <h2>Effective. Minimal downtime. Minimal pain.</h2>
+        <h2>Effective. Minimal downtime. Low pain.</h2>
         <p>Every procedure we offer is chosen to meet all three, so you can see real results and get back to your day, or your flight.</p>
       </div>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z" stroke-linejoin="round"/></svg><strong>Effective</strong>Proven devices and genuine products, matched to the cause of your concern.</li>
-        <li data-review="Confirm: most patients return to normal activities the same day?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><strong>Minimal downtime</strong>Most patients return to work, sightseeing or travel the same day.</li>
-        <li data-review="Confirm: numbing cream used where helpful?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.8c0 5.6-7.5 10-7.5 10z" stroke-linejoin="round"/></svg><strong>Minimal pain</strong>Comfort-focused techniques and settings, with numbing where it helps.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><strong>Minimal downtime</strong>Most patients return to work, sightseeing or travel the same day.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.8c0 5.6-7.5 10-7.5 10z" stroke-linejoin="round"/></svg><strong>Low pain</strong>Comfort-focused techniques and settings, with numbing where it helps.</li>
       </ul>
     </div>
     <div class="pillars">
@@ -878,7 +960,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <div class="c-img"><img src="assets/tile-skin.jpg" width="385" height="609" loading="lazy" alt=""><span class="type">Type B</span></div>
         <div class="c-body">
           <h3>Skin Quality &amp; Glow</h3>
-          <ul><li>Skin boosters</li><li>Pico &amp; Genesis toning</li><li>Pigmentation &amp; melasma</li><li>Acne scars &amp; pores</li><li>Medical facials</li><li>Laser hair removal</li></ul>
+          <ul><li>Skin boosters <em>Signature</em></li><li>Pico, Genesis &amp; Alex toning</li><li>Pigmentation &amp; melasma</li><li>Acne scars &amp; pores</li><li>Medical facials</li><li>Laser hair removal</li></ul>
           <span class="go">Explore <span aria-hidden="true">→</span></span>
         </div>
       </a>
@@ -908,26 +990,30 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     <div class="section-head center">
       <span class="eyebrow">Your skin, layer by layer</span>
       <h2 id="combine-title">Every Plan, Explained in English <a class="anchor" href="#why-combine" aria-label="Link to this section">#</a></h2>
-      <p class="lead">Each treatment works at its own depth of the skin. In your consultation, Dr. Rick shows you which layer is behind your concern and which treatments reach it. Whether you choose one treatment or several, every decision is explained in English and made together with you, always favouring options that are effective with minimal downtime and minimal pain.</p>
+      <p class="lead">Each treatment works at its own depth of the skin. In your consultation, Dr. Rick shows you which layer is behind your concern and which treatments reach it. Whether you choose one treatment or several, every decision is explained in English and made together with you, always favouring options that are effective with minimal downtime and low pain.</p>
     </div>
 
     <div class="layers-wrap">
       <figure class="layer-fig">
         <svg viewBox="0 0 530 560" role="img" aria-labelledby="lf-title">
-          <title id="lf-title">Cross-section of the skin showing five layers, from the epidermis at the top to muscle at the bottom, and the depth each treatment type reaches</title>
+          <title id="lf-title">Cross-section of the skin showing six layers, from the epidermis at the top through the upper-mid and deep dermis, fat and SMAS to muscle at the bottom, and the depth each treatment type reaches</title>
           <defs>
             <linearGradient id="lg-epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4dc"/><stop offset="1" stop-color="#f6d3c7"/></linearGradient>
-            <linearGradient id="lg-der" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c3b6"/><stop offset="1" stop-color="#eeb3a5"/></linearGradient>
+            <linearGradient id="lg-der" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cdc1"/><stop offset="1" stop-color="#f1bfb2"/></linearGradient>
+            <linearGradient id="lg-der2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaab9c"/><stop offset="1" stop-color="#e39c8c"/></linearGradient>
             <linearGradient id="lg-fat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0cf"/><stop offset="1" stop-color="#f9e2a9"/></linearGradient>
             <linearGradient id="lg-mus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#df8c80"/><stop offset="1" stop-color="#c96e63"/></linearGradient>
             <marker id="arw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0033c3"/></marker>
-            <marker id="arw1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1597a8"/></marker><marker id="arw3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c47f12"/></marker><marker id="arw4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a4fc4"/></marker><marker id="arw5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0465a"/></marker>
+            <marker id="arw1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1597a8"/></marker><marker id="arw2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2457f"/></marker><marker id="arw3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c47f12"/></marker><marker id="arw4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a4fc4"/></marker><marker id="arw5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a8323a"/></marker>
           </defs>
           <rect x="0" y="0" width="530" height="560" fill="#ffffff" rx="10"/>
           <!-- layers (left block 30..330) -->
           <path d="M30 120 Q60 110 90 120 T150 120 T210 120 T270 120 T330 120 V150 H30 Z" fill="url(#lg-epi)"/>
-          <rect x="30" y="150" width="300" height="110" fill="url(#lg-der)"/>
-          <g stroke="#e29a8a" stroke-width="1.3" fill="none" opacity=".8"><path d="M40 180 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M40 205 q20 10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M40 232 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+          <rect x="30" y="150" width="300" height="55" fill="url(#lg-der)"/>
+          <rect x="30" y="205" width="300" height="55" fill="url(#lg-der2)"/>
+          <g stroke="#e8a898" stroke-width="1" fill="none" opacity=".8"><path d="M40 168 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M40 187 q20 7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+          <path d="M30 205 H330" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4 4" opacity=".9"/>
+          <g stroke="#c97a6a" stroke-width="1.8" fill="none" opacity=".7"><path d="M40 224 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M40 245 q20 10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>
           <rect x="30" y="260" width="300" height="130" fill="url(#lg-fat)"/>
           <g fill="#fff6dd" stroke="#efd28d" stroke-width="1.2"><circle cx="58" cy="290" r="18"/><circle cx="100" cy="300" r="20"/><circle cx="145" cy="288" r="17"/><circle cx="188" cy="302" r="21"/><circle cx="232" cy="290" r="18"/><circle cx="276" cy="300" r="20"/><circle cx="314" cy="290" r="13"/><circle cx="72" cy="346" r="21"/><circle cx="120" cy="352" r="18"/><circle cx="164" cy="344" r="21"/><circle cx="210" cy="354" r="19"/><circle cx="256" cy="345" r="21"/><circle cx="302" cy="354" r="18"/></g>
           <rect x="30" y="390" width="300" height="26" fill="#dfe7f5"/>
@@ -935,19 +1021,20 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
           <rect x="30" y="416" width="300" height="104" fill="url(#lg-mus)"/>
           <g stroke="#b85c52" stroke-width="1.1" opacity=".55"><path d="M30 430 H330"/><path d="M30 445 H330"/><path d="M30 460 H330"/><path d="M30 475 H330"/><path d="M30 490 H330"/><path d="M30 505 H330"/></g>
           <!-- treatment depth arrows -->
-          <g font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" fill="#0033c3" text-anchor="middle">
-            <line x1="62" y1="44" x2="62" y2="134" stroke="#1597a8" stroke-width="2" marker-end="url(#arw1)"/><text x="62" y="26" fill="#1597a8">Lasers &amp;</text><text x="62" y="39" font-weight="500" fill="#4a5672">skin care</text>
-            <line x1="122" y1="44" x2="122" y2="220" stroke="#0033c3" stroke-width="2" marker-end="url(#arw)"/><text x="122" y="26">RF &amp;</text><text x="122" y="39" font-weight="500" fill="#4a5672">boosters</text>
-            <line x1="182" y1="44" x2="182" y2="330" stroke="#c47f12" stroke-width="2" marker-end="url(#arw3)"/><text x="182" y="26" fill="#c47f12">Silline</text><text x="182" y="39" font-weight="500" fill="#4a5672">FLEX</text>
-            <line x1="242" y1="44" x2="242" y2="398" stroke="#7a4fc4" stroke-width="2" marker-end="url(#arw4)"/><text x="242" y="26" fill="#7a4fc4">HIFU</text><text x="242" y="39" font-weight="500" fill="#4a5672">lifting</text>
-            <line x1="302" y1="44" x2="302" y2="460" stroke="#c0465a" stroke-width="2" marker-end="url(#arw5)"/><text x="302" y="26" fill="#c0465a">Botox</text><text x="302" y="39" font-weight="500" fill="#4a5672">injection</text>
+          <g font-family="Manrope, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0033c3" text-anchor="middle">
+            <line x1="55" y1="44" x2="55" y2="134" stroke="#1597a8" stroke-width="2" marker-end="url(#arw1)"/><text x="55" y="26" fill="#1597a8">Lasers</text><text x="55" y="39" font-weight="500" fill="#4a5672">toning</text>
+            <line x1="105" y1="44" x2="105" y2="180" stroke="#c2457f" stroke-width="2" marker-end="url(#arw2)"/><text x="105" y="26" fill="#c2457f">Skin</text><text x="105" y="39" font-weight="500" fill="#4a5672">boosters</text>
+            <line x1="155" y1="44" x2="155" y2="236" stroke="#0033c3" stroke-width="2" marker-end="url(#arw)"/><text x="155" y="26">RF &amp;</text><text x="155" y="39" font-weight="500" fill="#4a5672">volume</text>
+            <line x1="205" y1="44" x2="205" y2="330" stroke="#c47f12" stroke-width="2" marker-end="url(#arw3)"/><text x="205" y="26" fill="#c47f12">Silline</text><text x="205" y="39" font-weight="500" fill="#4a5672">FLEX</text>
+            <line x1="255" y1="44" x2="255" y2="398" stroke="#7a4fc4" stroke-width="2" marker-end="url(#arw4)"/><text x="255" y="26" fill="#7a4fc4">HIFU</text><text x="255" y="39" font-weight="500" fill="#4a5672">lifting</text>
+            <line x1="305" y1="44" x2="305" y2="460" stroke="#a8323a" stroke-width="2" marker-end="url(#arw5)"/><text x="305" y="26" fill="#a8323a">Botox</text><text x="305" y="39" font-weight="500" fill="#4a5672">injection</text>
           </g>
           <!-- labels -->
           <g font-family="Manrope, Arial, sans-serif">
-            <g stroke="#9aa3b5" stroke-width="1"><path d="M330 136 H360"/><path d="M330 205 H360"/><path d="M330 325 H360"/><path d="M330 403 H360"/><path d="M330 468 H360"/></g>
-            <g font-size="11" font-weight="800" fill="#0033c3"><text x="368" y="131">01</text><text x="368" y="200">02</text><text x="368" y="320">03</text><text x="368" y="398">04</text><text x="368" y="463">05</text></g>
-            <g font-size="14" font-weight="700" fill="#121a2e"><text x="392" y="132">Epidermis</text><text x="392" y="201">Dermis</text><text x="392" y="321">Subcutaneous</text><text x="392" y="337" font-size="14">fat</text><text x="392" y="399">SMAS</text><text x="392" y="464">Muscle</text></g>
-            <g font-size="11" fill="#6a7386"><text x="392" y="147">Surface layer</text><text x="392" y="216">Collagen layer</text><text x="420" y="337">· Fat layer</text><text x="392" y="414">Deep support layer</text><text x="392" y="479">Expression muscles</text></g>
+            <g stroke="#9aa3b5" stroke-width="1"><path d="M330 136 H360"/><path d="M330 178 H360"/><path d="M330 233 H360"/><path d="M330 325 H360"/><path d="M330 403 H360"/><path d="M330 468 H360"/></g>
+            <g font-size="11" font-weight="800" fill="#0033c3"><text x="368" y="131">01</text><text x="368" y="173">02</text><text x="368" y="228">03</text><text x="368" y="320">04</text><text x="368" y="398">05</text><text x="368" y="463">06</text></g>
+            <g font-size="14" font-weight="700" fill="#121a2e"><text x="392" y="132">Epidermis</text><text x="392" y="174" font-size="13">Upper–mid dermis</text><text x="392" y="229">Deep dermis</text><text x="392" y="321">Subcutaneous</text><text x="392" y="337" font-size="14">fat</text><text x="392" y="399">SMAS</text><text x="392" y="464">Muscle</text></g>
+            <g font-size="11" fill="#6a7386"><text x="392" y="147">Surface layer</text><text x="392" y="189">Hydration &amp; glow</text><text x="392" y="244">Firmness &amp; volume</text><text x="420" y="337">· Fat layer</text><text x="392" y="414">Deep support layer</text><text x="392" y="479">Expression muscles</text></g>
           </g>
         </svg>
         <figcaption>Simplified illustration. Layer depth varies by area of the face and body.</figcaption>
@@ -957,25 +1044,30 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <div class="layer" role="row">
           <div class="depth" role="cell"><span class="no">01</span><strong>Epidermis</strong><em>Surface layer</em></div>
           <div class="ldesc" role="cell"><p>Tone, spots, glow, pores and fine texture</p>
-            <ul class="chips"><li>Pico Toning</li><li>Genesis Toning</li><li>Skin botox</li><li>Pigmentation &amp; melasma care</li><li>Aqua Peel</li><li>Vitamin care</li><li>LED care</li><li>Cryo care</li></ul></div>
+            <ul class="chips"><li>Pico Toning</li><li>Genesis Toning</li><li>Alex Toning</li><li>Pigmentation &amp; melasma care</li><li>Aqua Peel</li><li>Vitamin care</li><li>LED care</li><li>Cryo care</li><li>Exosomes</li></ul></div>
         </div>
         <div class="layer" role="row">
-          <div class="depth" role="cell"><span class="no">02</span><strong>Dermis</strong><em>Collagen layer</em></div>
-          <div class="ldesc" role="cell"><p>Hydration, elasticity, fine lines and acne scars</p>
-            <ul class="chips"><li>Rejuran</li><li>Juvelook</li><li>Re2O</li><li>Vitaran</li><li>Juveacell</li><li>HiloWave</li><li>XERF</li><li>Volnewmer</li><li>Oligio XM (RF)</li><li>Microneedling RF</li><li>Pico Fraxel</li><li>Stem cell / PRP skin care</li><li>Laser hair removal</li></ul></div>
+          <div class="depth" role="cell"><span class="no">02</span><strong>Upper–Mid Dermis</strong><em>Hydration &amp; glow</em></div>
+          <div class="ldesc" role="cell"><p>Hydration, glow, fine lines, pores and skin texture</p>
+            <ul class="chips"><li>Pico Toning</li><li>Rejuran</li><li>Juvelook</li><li>Re2O</li><li>Vitaran</li><li>Juveàcell</li><li>HiloWave</li><li>CellREDM</li><li>Reju-N</li><li>Skin botox</li><li>Pico Fraxel</li><li>Gold PTT</li><li>Stem cell / PRP skin care</li></ul></div>
         </div>
         <div class="layer" role="row">
-          <div class="depth" role="cell"><span class="no">03</span><strong>Subcutaneous Fat</strong><em>Fat layer</em></div>
-          <div class="ldesc" role="cell"><p>Localized fullness, or volume lost with age</p>
-            <ul class="chips"><li>Silline FLEX</li><li>Silline V</li><li>Body Shurink Universe</li><li>TripleBody</li><li>Ti-Wave</li><li>Juvelook Volume</li><li>Sculptra</li><li>Olidia</li><li>Ultracol</li></ul></div>
+          <div class="depth" role="cell"><span class="no">03</span><strong>Deep Dermis</strong><em>Firmness &amp; volume</em></div>
+          <div class="ldesc" role="cell"><p>Firmness, deeper lines, acne scars and volume lost with age</p>
+            <ul class="chips"><li>XERF</li><li>Volnewmer</li><li>Oligio XM (RF)</li><li>Microneedling RF</li><li>Juvelook Volume</li><li>Juvelook Glam</li><li>Sculptra</li><li>Olidia</li><li>Ultracol</li><li>Laser hair removal</li></ul></div>
         </div>
         <div class="layer" role="row">
-          <div class="depth" role="cell"><span class="no">04</span><strong>SMAS</strong><em>Deep support layer</em></div>
+          <div class="depth" role="cell"><span class="no">04</span><strong>Subcutaneous Fat</strong><em>Fat layer</em></div>
+          <div class="ldesc" role="cell"><p>Localized fullness, such as a double chin, under-eye fat or stubborn body fat</p>
+            <ul class="chips"><li>Silline FLEX</li><li>Silline V</li><li>LISW</li><li>Body Shurink Universe</li><li>TripleBody</li><li>Ti-Wave</li></ul></div>
+        </div>
+        <div class="layer" role="row">
+          <div class="depth" role="cell"><span class="no">05</span><strong>SMAS</strong><em>Deep support layer</em></div>
           <div class="ldesc" role="cell"><p>The structure that holds the face up, beneath the fat layer</p>
             <ul class="chips"><li>Shurink Universe (HIFU)</li><li>Oligio XM (HIFU)</li></ul></div>
         </div>
         <div class="layer" role="row">
-          <div class="depth" role="cell"><span class="no">05</span><strong>Muscle</strong><em>Expression muscles</em></div>
+          <div class="depth" role="cell"><span class="no">06</span><strong>Muscle</strong><em>Expression muscles</em></div>
           <div class="ldesc" role="cell"><p>Lines from movement, and bulk from muscle rather than fat</p>
             <ul class="chips"><li>Wrinkle botox</li><li>Jaw contouring</li><li>Body Botox</li></ul></div>
         </div>
@@ -987,7 +1079,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       </div>
     </div>
 
-    <div class="popular">
+    <div class="popular" id="popular">
       <div class="popular-head">
         <span class="eyebrow">Most requested</span>
         <h3>Our Most Popular Combinations</h3>
@@ -995,7 +1087,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       </div>
       <div class="recipes">
         <article class="recipe">
-          <div class="r-img"><img src="assets/combo-lift.jpg" width="900" height="600" loading="lazy" alt="Woman with a firm, defined facial contour"><span class="pop">Most popular · Lifting</span></div>
+          <div class="r-img"><img src="assets/tile-face.jpg" width="385" height="609" loading="lazy" alt="Woman touching her defined jawline, with a lifting line traced along her cheek"><span class="pop">Most popular · Lifting</span></div>
           <div class="r-body">
             <span class="lbl">Sagging + crepey skin</span>
             <p class="formula"><span>XERF</span><i aria-hidden="true">+</i><span>Oligio XM</span></p>
@@ -1026,7 +1118,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
           <div class="r-body">
             <span class="lbl">Recovery from within</span>
             <p class="formula"><span>Stem cell IV</span><i aria-hidden="true">+</i><span>NAD+ IV</span></p>
-            <p data-review="Confirm this description of the Stem cell IV + NAD+ IV pairing.">A stem cell IV supports recovery from within, and an NAD+ IV supports cellular energy, so you feel restored as well as refreshed.</p>
+            <p>A stem cell IV supports recovery from within, and an NAD+ IV supports cellular energy, so you feel restored as well as refreshed.</p>
             <a class="r-link js-book" href="#book" data-concern="Weight management & wellness">Ask about this combination <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -1072,7 +1164,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
           <li><strong>One-on-one with Dr. Rick</strong>Your goals and options, explained in fluent English</li>
           <li><strong>Ultrasound assessment</strong>Seeing fat, skin and tissue before choosing</li>
           <li><strong>Careful planning and preparation</strong>Sterile, gloved handling of every product</li>
-          <li><strong>Gentle by design</strong>Effective options with minimal downtime and minimal pain</li>
+          <li><strong>Gentle by design</strong>Effective options with minimal downtime and low pain</li>
         </ul>
       </div>
     </div>
@@ -1086,7 +1178,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <div class="section-head">
         <span class="type-tag"><span class="t">A</span><span class="n">Face &amp; Neck</span></span>
         <h2 id="face-title">Face &amp; Neck Lifting and Skin Tightening <a class="anchor" href="#face-neck-lifting" aria-label="Link to this section">#</a></h2>
-        <p class="lead">A heavier lower face can come from loose skin, weakened deeper support tissue, muscle pull, localized fat or lost volume, often several at once. We look at which of these applies to you, then choose lifting that is effective with minimal downtime and minimal pain.</p>
+        <p class="lead">A heavier lower face can come from loose skin, weakened deeper support tissue, muscle pull, localized fat or lost volume, often several at once. We look at which of these applies to you, then choose lifting that is effective with minimal downtime and low pain.</p>
       </div>
       <div class="treat-photo"><img src="assets/sec-face.jpg" width="1100" height="789" loading="lazy" alt="Woman with a defined jawline and firm skin, arms crossed against a blue sky"></div>
     </div>
@@ -1106,7 +1198,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <span class="cat">Radiofrequency</span>
         <h3>XERF lifting</h3>
         <p>Dual-frequency RF gently heats the dermis to encourage new collagen and a firmer, smoother surface. It is often chosen for mild laxity, crepey texture and a softer jawline, on the face or body.</p>
-        <ul class="chips"><li>Face XERF</li><li>Body XERF</li></ul>
+        <ul class="chips"><li>Face XERF</li><li>Body XERF</li><li>Eye tip</li></ul>
       </article>
       <article class="card" id="oligio-xm">
         <div class="card-media"><img src="assets/dev-oligio.jpg" width="800" height="650" loading="lazy" alt="Oligio XM lifting device"></div>
@@ -1119,8 +1211,8 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <div class="card-media"><img src="assets/dev-shurink.jpg" width="800" height="650" loading="lazy" alt="Shurink Universe focused ultrasound device"></div>
         <span class="cat">Laser lifting</span>
         <h3>Volnewmer &amp; Shurink Universe</h3>
-        <p>Volnewmer is a monopolar RF device for firmness and skin texture. Shurink Universe is focused ultrasound (HIFU) that reaches the deeper support layer. They are often paired for sagging along the jawline, cheeks and under the chin.</p>
-        <ul class="chips"><li>Volnewmer</li><li>Shurink Universe</li></ul>
+        <p>Volnewmer is a monopolar RF device for firmness and skin texture. Shurink Universe is focused ultrasound (HIFU) that reaches the deeper support layer. They are often paired for sagging along the jawline, cheeks and under the chin. Both have eye tips for the delicate skin around the eyes.</p>
+        <ul class="chips"><li>Volnewmer</li><li>Shurink Universe</li><li>Eye tips</li></ul>
       </article>
       <article class="card" id="botox">
         <span class="cat">Injectable</span>
@@ -1131,8 +1223,8 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <article class="card" id="double-chin-jawline">
         <span class="cat">Contouring</span>
         <h3>Double chin &amp; jawline</h3>
-        <p>When fullness under the chin comes from localized fat, injections that break down fat may help. When it comes from loose skin, lifting is usually the better fit. We check which before recommending either.</p>
-        <ul class="chips"><li>Silline V</li><li data-review="Brochure reads 'Laser Into Shockwaves (LISW)'. Confirm the exact name and which area it treats.">LISW</li></ul>
+        <p>When fullness under the chin comes from localized fat, injections that break down fat may help. When it comes from loose skin, HIFU lifting is usually the better fit. LISW (Laser Into Shock Waves), used mainly under the eyes, can also help a double chin. We check which applies before recommending any of them.</p>
+        <ul class="chips"><li>Silline V</li><li>HIFU (Shurink Universe · Oligio XM)</li><li>LISW</li></ul>
       </article>
       <article class="card" id="volume-boosters">
         <span class="cat">Collagen stimulator</span>
@@ -1179,16 +1271,17 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     </div>
     <div class="cards">
       <article class="card" id="skin-boosters">
+        <span class="sig">Signature</span>
         <span class="cat">Injectable</span>
         <h3>Collagen skin boosters</h3>
         <p>Injectable treatments that improve hydration, fine lines, elasticity and overall skin quality. They don't change your features. Different boosters suit different goals, such as glow, firmness or repair.</p>
-        <ul class="chips"><li>Juvelook</li><li>Vitaran</li><li>Rejuran</li><li>Re2O</li><li data-review="Confirm spelling: CellREDM">CellREDM</li><li>Juveacell</li><li>HiloWave</li><li data-review="Confirm spelling: Reju-N">Reju-N</li></ul>
+        <ul class="chips"><li>Juvelook</li><li>Vitaran</li><li>Rejuran</li><li>Re2O</li><li>CellREDM</li><li>Juveàcell</li><li>HiloWave</li><li>Reju-N</li></ul>
       </article>
       <article class="card" id="laser-toning">
         <span class="cat">Laser</span>
         <h3>Laser toning &amp; resurfacing</h3>
         <p>Low-energy laser toning brightens uneven tone with little visible downtime. Fractional pico treatments work on texture, pores and scarring.</p>
-        <ul class="chips"><li>Pico Toning</li><li>Genesis Toning</li><li>Pico Fraxel</li></ul>
+        <ul class="chips"><li>Pico Toning</li><li>Genesis Toning</li><li>Alex Toning</li><li>Pico Fraxel</li></ul>
       </article>
       <article class="card" id="pigmentation">
         <span class="cat">Pigment</span>
@@ -1200,18 +1293,18 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <span class="cat">Texture &amp; scars</span>
         <h3>Acne, acne scars &amp; pores</h3>
         <p>Microneedling RF delivers energy through fine needles to remodel scars and refine pores. It can also help skin absorb other treatments. Active acne is calmed first, before scars are treated.</p>
-        <ul class="chips"><li>Microneedling RF</li><li data-review="Gold PTT appears only in the promotion flyer. Offer it year-round?">Gold PTT</li><li>Pico Fraxel</li></ul>
+        <ul class="chips"><li>Microneedling RF</li><li>Gold PTT</li><li>Pico Fraxel</li></ul>
       </article>
       <article class="card" id="medical-facials">
         <span class="cat">Low downtime</span>
         <h3>Medical facials</h3>
         <p>Low-downtime treatments that cleanse, hydrate and soothe the skin. They're a good choice before an event or a flight, or alongside lasers and boosters.</p>
-        <ul class="chips"><li>Aqua Peel</li><li>Vitamin care</li><li>LDM</li><li>LED care</li><li>Cryo care</li><li data-review="Exosome products are regulated in Korea. Confirm how they're used (topical after procedures?) and whether to list them.">Exosomes</li></ul>
+        <ul class="chips"><li>Aqua Peel</li><li>Vitamin care</li><li>LDM</li><li>LED care</li><li>Cryo care</li><li>Exosomes</li></ul>
       </article>
       <article class="card" id="regenerative-skin">
         <span class="cat">Regenerative</span>
         <h3>Stem cell / PRP skin care</h3>
-        <p data-review="Confirm wording for stem cell / PRP skin treatment (what's used, approved claims).">Regenerative treatments prepared from your own blood, used on the face and neck to support skin quality and repair.</p>
+        <p>Regenerative treatments prepared from your own blood, used on the face and neck to support skin quality and repair.</p>
         <ul class="chips"><li>Face</li><li>Neck</li></ul>
       </article>
       <article class="card" id="hair-removal">
@@ -1222,11 +1315,11 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       </article>
     </div>
     <div class="lineup">
-      <div class="lineup-head"><span class="lbl">Skin boosters</span><h3>Products we use</h3><p data-review="Korean site says genuine products are opened in front of the patient. Keep this line? Also check the one-word goal under each product.">Genuine products, opened in front of you. Each suits a different goal: repair, glow or firmness.</p></div>
+      <div class="lineup-head"><span class="lbl">Skin boosters</span><h3>Products we use</h3><p>Genuine products, always used in the full prescribed amount. Each suits a different goal: repair, collagen, rebuilding or glow.</p></div>
       <figure><div class="ph"><img src="assets/prod-vitaran.jpg" width="500" height="500" loading="lazy" alt="Vitaran skin booster box and syringe"></div><figcaption><span>Repair</span><strong>Vitaran</strong></figcaption></figure>
       <figure><div class="ph"><img src="assets/prod-juvelook.jpg" width="500" height="500" loading="lazy" alt="Juvelook Skin vial"></div><figcaption><span>Collagen</span><strong>Juvelook</strong></figcaption></figure>
-      <figure data-review="Placeholder drawing: send a Juveacell product photo. Is 'Firmness' the right goal?"><div class="ph shot"><svg viewBox="0 0 200 200" role="img" aria-label="Illustration of a skin booster vial"><rect width="200" height="200" fill="#eef2f8"/><circle cx="44" cy="50" r="10" fill="#fff" opacity=".8"/><circle cx="158" cy="148" r="14" fill="#fff" opacity=".7"/><g transform="translate(78 46)"><rect x="8" y="0" width="28" height="12" rx="2" fill="#8a97ad"/><rect x="2" y="12" width="40" height="92" rx="9" fill="#fff" stroke="#b7c2d4" stroke-width="2"/><rect x="6" y="52" width="32" height="48" rx="6" fill="#f4f6fa"/><rect x="9" y="22" width="6" height="56" rx="3" fill="#fff" opacity=".8"/><rect x="2" y="30" width="40" height="16" fill="#0a1a3f" opacity=".85"/></g></svg></div><figcaption><span>Firmness</span><strong>Juveacell</strong></figcaption></figure>
-      <figure data-review="Placeholder drawing: send a HiloWave product photo, and confirm the spelling."><div class="ph shot"><svg viewBox="0 0 200 200" role="img" aria-label="Illustration of a skin booster syringe"><rect width="200" height="200" fill="#e8f4fb"/><circle cx="40" cy="150" r="12" fill="#fff" opacity=".8"/><circle cx="156" cy="46" r="9" fill="#fff" opacity=".9"/><g transform="translate(88 30) rotate(18)"><rect x="0" y="0" width="22" height="104" rx="4" fill="#fff" stroke="#9fc6df" stroke-width="2"/><rect x="3" y="36" width="16" height="64" rx="3" fill="#bfe6f6"/><rect x="-8" y="-8" width="38" height="8" rx="3" fill="#2d9ccf"/><rect x="8" y="-26" width="6" height="18" fill="#2d9ccf"/><rect x="10" y="104" width="2" height="26" fill="#8090a8"/></g></svg></div><figcaption><span>Glow</span><strong>HiloWave</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-juveacell.jpg" width="600" height="600" loading="lazy" alt="Juveàcell skin booster boxes and syringes with a pink ribbon"></div><figcaption><span>Rebuild</span><strong>Juveàcell</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/prod-hilowave.jpg" width="600" height="600" loading="lazy" alt="HiloWave skin booster box in blue"></div><figcaption><span>Glow</span><strong>HiloWave</strong></figcaption></figure>
     </div>
     <div class="callouts">
       <div class="callout">
@@ -1269,7 +1362,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <span class="sig">Signature</span>
         <span class="cat">Fat-dissolving injection</span>
         <h3>Silline FLEX</h3>
-        <p data-review="Confirm: fine needles, minimal pain, little to no downtime for Silline FLEX?">Our signature program of personalized fat-dissolving injections for stubborn areas that don't respond to diet and exercise. The formula and the points injected are planned for each area, with fine needles for minimal pain and little to no downtime.</p>
+        <p>Our signature program of personalized fat-dissolving injections for stubborn areas that don't respond to diet and exercise. Your plan is built from your ultrasound assessment, body shape and goals, so the formula, dose and injection points are set for each area.</p>
         <p class="for"><strong>Common areas:</strong> abdomen, flanks, upper arms, thighs, bra line and back</p>
         <ul class="chips"><li>Silline FLEX</li></ul>
       </article>
@@ -1300,8 +1393,8 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <article class="card" id="body-boosters">
         <span class="cat">Collagen stimulator</span>
         <h3>Body volume &amp; skin boosters</h3>
-        <p data-review="Which body areas is Juvelook Glam used for?">Collagen-stimulating injections for body areas where the skin looks thin or crepey.</p>
-        <ul class="chips"><li>Juvelook Glam</li></ul>
+        <p>Juvelook Glam adds volume where more is needed, especially around the hips and pelvis. For thin or crepey skin on the body, we use Juvelook Volume and Juveàcell.</p>
+        <ul class="chips"><li>Juvelook Glam</li><li>Juvelook Volume</li><li>Juveàcell</li></ul>
       </article>
       <article class="card" id="body-tone">
         <span class="cat">Laser</span>
@@ -1314,7 +1407,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <div class="lineup-head"><span class="lbl">Body devices</span><h3>For fat, laxity &amp; cellulite</h3><p>Body treatments use their own set of devices, chosen after the ultrasound assessment.</p></div>
       <figure><div class="ph"><img src="assets/dev-triplebody.jpg" width="800" height="650" loading="lazy" alt="TripleBody 3-in-1 body contouring device"></div><figcaption><span>Cellulite</span><strong>TripleBody</strong></figcaption></figure>
       <figure><div class="ph"><img src="assets/dev-tiwave.jpg" width="800" height="650" loading="lazy" alt="Ti-Wave shockwave device with two handpieces"></div><figcaption><span>Shockwave</span><strong>Ti-Wave</strong></figcaption></figure>
-      <figure><div class="ph"><img src="assets/cert-plate.jpg" width="800" height="600" loading="lazy" alt="Certification plates for body Shurink Universe and body Volnewmer treatment at Silver Lining Clinic"></div><figcaption><span>Certified clinic</span><strong data-review="Plates read official No.1 body treatment clinic for Shurink Universe and Volnewmer. OK to show (not a ranking claim)?">Body Shurink &amp; Volnewmer</strong></figcaption></figure>
+      <figure><div class="ph"><img src="assets/cert-plate.jpg" width="800" height="600" loading="lazy" alt="Certification plates for body Shurink Universe and body Volnewmer treatment at Silver Lining Clinic"></div><figcaption><span>Certified clinic</span><strong>Body Shurink &amp; Volnewmer</strong></figcaption></figure>
     </div>
     <div class="callouts">
       <div class="callout">
@@ -1357,12 +1450,8 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <span class="sig">Signature</span>
         <span class="cat">Regenerative IV</span>
         <h3>Stem cell / PRP IV therapy</h3>
-        <div data-review="Confirm the wording and claims for stem cell / PRP IV therapy (regulatory): what is infused, session length, and how often it's repeated.">
-          <p>Our signature regenerative drip, for people who want to support recovery, energy and skin from within. It is planned for you after a medical consultation.</p>
-          <p class="for"><strong>Often chosen:</strong> after a demanding work schedule or long-haul travel, alongside lifting or skin treatments, or as part of a regular wellness routine.</p>
-          <p class="for"><strong>How it works:</strong> Dr. Rick reviews your health history and explains what the drip contains, what it can and can't do, and how often it's usually repeated. You rest in a private room during the drip and can go back to your day afterwards.</p>
-          <p class="for"><strong>Pairs well with:</strong> an NAD+ IV, one of our most requested combinations.</p>
-        </div>
+        <p>Our signature regenerative drip to support recovery, energy and skin from within. After reviewing your health history, Dr. Rick explains what it contains and how often it's repeated. You rest in a private room and can return to your day afterwards.</p>
+        <p class="for"><strong>Pairs well with:</strong> an NAD+ IV.</p>
         <ul class="chips"><li>Stem cell IV</li><li>PRP IV</li><li>Recovery</li><li>Energy</li></ul>
       </article>
       <article class="card" id="weight-management">
@@ -1380,13 +1469,13 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <article class="card" id="scalp-hair">
         <span class="cat">Regenerative</span>
         <h3>Scalp &amp; hair</h3>
-        <p data-review="Confirm wording for stem cell / PRP scalp treatment.">Stem cell / PRP treatments for the scalp, for people concerned about thinning hair.</p>
+        <p>Stem cell / PRP treatments for the scalp, for people concerned about thinning hair.</p>
         <ul class="chips"><li>Scalp</li><li>Hair</li></ul>
       </article>
       <article class="card" id="vaccinations">
         <span class="cat">Prevention</span>
         <h3>Vaccinations</h3>
-        <p data-review="Are vaccinations available to short-stay visitors without Korean health insurance?">Routine vaccinations for adults.</p>
+        <p>Routine vaccinations for adults, also available to international visitors without Korean health insurance.</p>
         <ul class="chips"><li>HPV</li><li>Shingles</li><li>Seasonal flu</li></ul>
       </article>
     </div>
@@ -1394,7 +1483,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <div class="lineup-head"><span class="lbl">IV therapy &amp; shots</span><h3>Popular drips &amp; shots</h3><p>Dr. Rick checks which formula suits your goals and health history.</p></div>
       <figure><div class="ph"><img src="assets/prod-glutathione.jpg" width="800" height="560" loading="lazy" alt="Illustration of a pearl among clear bubbles"></div><figcaption><span>Antioxidant</span><strong>Glutathione</strong></figcaption></figure>
       <figure><div class="ph"><img src="assets/prod-nad.jpg" width="800" height="560" loading="lazy" alt="Illustration of a DNA helix inside a bubble"></div><figcaption><span>Cellular energy</span><strong>NAD+</strong></figcaption></figure>
-      <figure><div class="ph shot"><svg viewBox="0 0 200 200" role="img" aria-label="Illustration of a small vial and syringe for an injection"><defs><radialGradient id="thy-bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcebfb"/></radialGradient><linearGradient id="thy-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f6"/><stop offset="1" stop-color="#7fcdf0"/></linearGradient></defs><rect width="200" height="200" fill="url(#thy-bg)"/><circle cx="40" cy="48" r="10" fill="#fff" opacity=".8"/><circle cx="160" cy="150" r="14" fill="#fff" opacity=".7"/><circle cx="150" cy="40" r="6" fill="#fff" opacity=".9"/><g transform="translate(58 58)"><rect x="6" y="0" width="28" height="10" rx="2" fill="#2d7cc0"/><rect x="2" y="10" width="36" height="66" rx="8" fill="#fff" stroke="#9fb6d9" stroke-width="2"/><rect x="5" y="36" width="30" height="37" rx="5" fill="url(#thy-liq)"/><rect x="8" y="18" width="6" height="40" rx="3" fill="#fff" opacity=".7"/></g><g transform="translate(118 46) rotate(30)"><rect x="0" y="0" width="16" height="70" rx="3" fill="#fff" stroke="#9fb6d9" stroke-width="2"/><rect x="2" y="30" width="12" height="38" rx="2" fill="url(#thy-liq)"/><rect x="-6" y="-6" width="28" height="6" rx="2" fill="#2d7cc0"/><rect x="6" y="-20" width="4" height="14" fill="#2d7cc0"/><rect x="7" y="70" width="2" height="22" fill="#8090a8"/></g></svg></div><figcaption><span>Immunity</span><strong data-review="Confirm product name.">Thymosin alpha-1</strong></figcaption></figure>
+      <figure><div class="ph shot"><svg viewBox="0 0 200 200" role="img" aria-label="Illustration of a small vial and syringe for an injection"><defs><radialGradient id="thy-bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcebfb"/></radialGradient><linearGradient id="thy-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f6"/><stop offset="1" stop-color="#7fcdf0"/></linearGradient></defs><rect width="200" height="200" fill="url(#thy-bg)"/><circle cx="40" cy="48" r="10" fill="#fff" opacity=".8"/><circle cx="160" cy="150" r="14" fill="#fff" opacity=".7"/><circle cx="150" cy="40" r="6" fill="#fff" opacity=".9"/><g transform="translate(58 58)"><rect x="6" y="0" width="28" height="10" rx="2" fill="#2d7cc0"/><rect x="2" y="10" width="36" height="66" rx="8" fill="#fff" stroke="#9fb6d9" stroke-width="2"/><rect x="5" y="36" width="30" height="37" rx="5" fill="url(#thy-liq)"/><rect x="8" y="18" width="6" height="40" rx="3" fill="#fff" opacity=".7"/></g><g transform="translate(118 46) rotate(30)"><rect x="0" y="0" width="16" height="70" rx="3" fill="#fff" stroke="#9fb6d9" stroke-width="2"/><rect x="2" y="30" width="12" height="38" rx="2" fill="url(#thy-liq)"/><rect x="-6" y="-6" width="28" height="6" rx="2" fill="#2d7cc0"/><rect x="6" y="-20" width="4" height="14" fill="#2d7cc0"/><rect x="7" y="70" width="2" height="22" fill="#8090a8"/></g></svg></div><figcaption><span>Immunity</span><strong>Thymosin alpha-1</strong></figcaption></figure>
     </div>
     <div class="callouts">
       <div class="callout">
@@ -1422,10 +1511,10 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     </div>
     <ol class="steps">
       <li><h3>Message us</h3><p>Tell us your concern, the dates you're available and how long you're in Korea. We'll suggest appointment times.</p></li>
-      <li><h3>Arrive &amp; register</h3><p data-review="What ID should visitors bring (passport, alien registration card)?">Please arrive a little early and bring photo ID. Registration closes 90 minutes before closing time.</p></li>
+      <li><h3>Arrive &amp; register</h3><p>Please arrive a little early and bring photo ID: a passport, alien registration card or driver's license. Registration closes 90 minutes before closing time.</p></li>
       <li><h3>Consult in English</h3><p>Dr. Rick listens to your goals, reviews your medical history and examines the area. Body concerns may include an ultrasound assessment.</p></li>
-      <li><h3>A clear plan</h3><p data-review="Confirm: is a written quote given before treatment?">You'll hear which treatments suit your concern, what results to expect, the likely downtime and the cost before you decide anything.</p></li>
-      <li><h3>Treatment, often the same day</h3><p>Most of the time, treatment can be done on the same day as your consultation, with minimal downtime and minimal pain.</p></li>
+      <li><h3>A clear plan</h3><p>You'll hear which treatments suit your concern, what results to expect, the likely downtime and the cost before you decide anything.</p></li>
+      <li><h3>Treatment, often the same day</h3><p>Most of the time, treatment can be done on the same day as your consultation, with minimal downtime and low pain.</p></li>
       <li><h3>Aftercare &amp; follow-up</h3><p>You'll get aftercare instructions, and you can message us with questions after your visit.</p></li>
     </ol>
   </div>
@@ -1454,7 +1543,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <h3>Treatments planned as a series</h3>
         <p>Some treatments work best as a course of visits. If you're only here once, we'll tell you honestly what one visit can and can't do. If you visit Songdo regularly, for example on a work rotation, a series can be planned across your trips.</p>
         <h3>Follow-up after you leave</h3>
-        <p data-review="Confirm follow-up policy for visitors after they leave Korea.">You can message us by email, WhatsApp or KakaoTalk with aftercare questions. For any urgent concern after you return home, see a local doctor.</p>
+        <p>You can message us by email, WhatsApp or KakaoTalk with aftercare questions.</p>
         <p><a class="btn btn-primary js-book" href="#book">Plan around my travel dates <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
@@ -1497,7 +1586,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     </div>
     <div class="how" id="directions">
       <div><h3>Subway &amp; bus</h3><p>Incheon Line 1: Central Park Stn. Exit 3 (bus 16) or Incheon Nat'l Univ. Stn. Exit 4 (bus 8). Get off at Songdo Hillstate 5-danji and walk 5 minutes.</p></div>
-      <div><h3>From the airport</h3><p data-review="Confirm airport bus 6777 stops at Songdo Hillstate 5-danji.">Airport bus 6777 to Songdo Hillstate 5-danji, then walk 5 minutes. With luggage, a taxi is easiest.</p></div>
+      <div><h3>From the airport</h3><p>Airport bus 6777 to Songdo Hillstate 5-danji, then walk 5 minutes. With luggage, a taxi is easiest.</p></div>
       <div><h3>By car</h3><p>Park on basement level 1 and take the elevator for the shops and offices to the 2nd floor. Free for up to 2 hours.</p></div>
     </div>
     <div class="maps">
@@ -1555,11 +1644,11 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <details id="faq-english"><summary>Can I have my consultation in English?</summary><div><p>Yes. Dr. Rick is U.S.-born Korean-American and speaks fluent, natural English, so your whole consultation is in English, with no interpreter needed. You can also message us in English by email, WhatsApp, KakaoTalk or Instagram before your visit.</p></div></details>
       <details id="faq-book-ahead"><summary>Can I book before I arrive in Korea?</summary><div><p>Yes. Send us your travel dates, your concern and your preferred times, and we'll reply by email with available appointments. <a href="#book">Request an appointment</a>.</p></div></details>
       <details id="faq-same-day"><summary>Can I have treatment on the same day as my consultation?</summary><div><p>Yes, most of the time. If your stay is short, tell us when you book so we can plan around it.</p></div></details>
-      <details id="faq-pain"><summary>Will it hurt, and how much downtime is there?</summary><div><p>We choose procedures that are effective with minimal downtime and minimal pain. Dr. Rick will tell you what to expect for your plan before you decide anything.</p></div></details>
+      <details id="faq-pain"><summary>Will it hurt, and how much downtime is there?</summary><div><p>We choose procedures that are effective with minimal downtime and low pain. Dr. Rick will tell you what to expect for your plan before you decide anything.</p></div></details>
       <details id="faq-sessions"><summary>How many sessions will I need?</summary><div><p>It depends on your concern, the procedure and how you respond. Some treatments are done once, and others work best as a series. Dr. Rick will explain this before you start.</p></div></details>
       <details id="faq-cost"><summary>How much do treatments cost?</summary><div><p data-review="Confirm the pricing policy shown to international patients (quote after consultation? price list on request?).">Costs depend on the treatments and the amount needed for your plan. You'll get the cost before any treatment, and you're welcome to ask for estimates when you message us.</p></div></details>
       <details id="faq-flying"><summary>Can I fly after treatment?</summary><div><p>Yes. For almost all treatments at our clinic, you can fly after your treatment. Tell us your flight times when you book, and Dr. Rick will give you aftercare advice for the journey.</p></div></details>
-      <details id="faq-bring"><summary>What should I bring?</summary><div><p data-review="Confirm ID requirements and accepted payment methods (foreign cards? cash?).">Photo ID, a list of any medications or supplements you take, and details of recent cosmetic treatments.</p></div></details>
+      <details id="faq-bring"><summary>What should I bring?</summary><div><p data-review="Which payment methods are accepted (foreign cards? cash?)">Photo ID (passport, alien registration card or driver's license), a list of any medications or supplements you take, and details of recent cosmetic treatments.</p></div></details>
       <details id="faq-parking"><summary>Is there parking?</summary><div><p>Yes. Park on basement level 1 of The First City Songdo and take the elevator for the shops and offices to the 2nd floor. Parking is free for up to 2 hours.</p></div></details>
     </div>
   </div>
@@ -1576,8 +1665,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     <div class="book-grid">
       <form class="form" id="booking-form" novalidate>
         <div id="form-fields">
-          <h3>Appointment request</h3>
-          <p class="form-intro"><span class="req">*</span> Required</p>
+          <div class="form-top"><h3>Appointment request</h3><p class="form-intro"><span class="req">*</span> Required</p></div>
           <div class="field-row">
             <div class="field">
               <label for="f-first">First name <span class="req">*</span></label>
@@ -1590,32 +1678,8 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
               <p id="last-err" class="err" hidden>Please enter your last name.</p>
             </div>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-email">Email address <span class="req">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-hint email-err">
-              <p id="email-hint" class="hint">We reply <strong>only by email</strong>. Please check the address carefully.</p>
-              <p id="email-err" class="err" hidden>Please enter a valid email address so we can reply.</p>
-            </div>
-            <div class="field">
-              <label for="f-phone">Korean mobile number <span class="opt">(if you have one)</span></label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" aria-describedby="phone-err">
-              <p id="phone-err" class="err" hidden>Please enter a Korean mobile number, for example 010-1234-5678.</p>
-            </div>
-          </div>
-          <fieldset class="field concern-field" aria-describedby="concern-err">
-            <legend>Main concern(s) <span class="req">*</span> <span class="opt">Choose all that apply</span></legend>
-            <div class="cchips" id="cchips">
-              <label class="cchip"><input type="checkbox" name="concern" value="Face & neck lifting"><span>Face &amp; neck lifting</span></label>
-              <label class="cchip"><input type="checkbox" name="concern" value="Skin quality, pigmentation or acne"><span>Skin, pigmentation or acne</span></label>
-              <label class="cchip"><input type="checkbox" name="concern" value="Body contouring"><span>Body contouring</span></label>
-              <label class="cchip"><input type="checkbox" name="concern" value="Weight management & wellness"><span>Weight &amp; wellness / IV</span></label>
-              <label class="cchip"><input type="checkbox" name="concern" value="Not sure yet"><span>Not sure yet</span></label>
-            </div>
-            <p id="concern-err" class="err" hidden>Please choose at least one concern.</p>
-          </fieldset>
           <div class="pick">
-            <fieldset class="field cal-field" aria-describedby="date-err date-note">
+            <fieldset class="field cal-field" aria-describedby="date-err picked-date">
               <legend>Preferred date <span class="req">*</span></legend>
               <div class="cal" id="cal">
                 <div class="cal-head">
@@ -1627,33 +1691,56 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
                 <div class="cal-grid" id="cal-grid"></div>
               </div>
               <input type="hidden" name="date" id="f-date">
-              <p class="cal-note" id="date-note">Closed Wed, Sun and public holidays.</p>
+              <p class="picked" id="picked-date">Closed Wed, Sun and public holidays.</p>
               <p id="date-err" class="err" hidden>Please choose a date.</p>
             </fieldset>
-            <fieldset class="field time-field" aria-describedby="time-err">
-              <legend>Preferred time <span class="req">*</span></legend>
-              <p class="picked" id="picked-date">Choose a date first, or pick a time now.</p>
-              <div class="slots">
-                <label class="slot"><input type="radio" name="time" value="Morning (9:30 AM – 12 PM)"><span><strong>Morning</strong>9:30 AM – 12 PM</span></label>
-                <label class="slot"><input type="radio" name="time" value="Early afternoon (12 – 3 PM)"><span><strong>Early afternoon</strong>12 – 3 PM</span></label>
-                <label class="slot" id="slot-late"><input type="radio" name="time" value="Late afternoon (3 – 6:30 PM)"><span><strong>Late afternoon</strong>3 – 6:30 PM<em class="sat-note">Not on Saturdays</em></span></label>
+            <div class="pick-side">
+              <div class="field">
+                <label for="f-email">Email <span class="req">*</span> <span class="opt">· we reply by email only</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-err">
+                <p id="email-err" class="err" hidden>Please enter a valid email address so we can reply.</p>
               </div>
-              <p id="time-err" class="err" hidden>Please choose a time of day.</p>
-            </fieldset>
+              <div class="field">
+                <label for="f-phone">Korean mobile <span class="opt">(if you have one)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" aria-describedby="phone-err">
+                <p id="phone-err" class="err" hidden>Please enter a Korean mobile number, for example 010-1234-5678.</p>
+              </div>
+              <div class="field concern-field">
+                <label for="f-concern">Main concern <span class="req">*</span></label>
+                <select id="f-concern" name="concern" required aria-describedby="concern-err">
+                  <option value="">Choose one</option>
+                  <option value="Face & neck lifting">Face &amp; neck lifting</option>
+                  <option value="Skin quality, pigmentation or acne">Skin, pigmentation or acne</option>
+                  <option value="Body contouring">Body contouring</option>
+                  <option value="Weight management & wellness">Weight &amp; wellness / IV</option>
+                  <option value="Not sure yet">Not sure yet / several</option>
+                </select>
+                <p id="concern-err" class="err" hidden>Please choose a concern.</p>
+              </div>
+              <div class="field time-field">
+                <label for="f-time">Preferred time <span class="req">*</span></label>
+                <select id="f-time" name="time" required disabled aria-describedby="time-err">
+                  <option value="">Choose a date first</option>
+                  <option value="Morning (9:30 AM – 12 PM)">Morning · 9:30 AM – 12 PM</option>
+                  <option value="Early afternoon (12 – 3 PM)">Early afternoon · 12 – 3 PM</option>
+                  <option value="Late afternoon (3 – 6:30 PM)" id="opt-late">Late afternoon · 3 – 6:30 PM</option>
+                </select>
+                <p id="time-err" class="err" hidden>Please choose a time of day.</p>
+              </div>
+            </div>
           </div>
           <div class="field">
             <label for="f-msg">Details <span class="opt">(optional)</span></label>
-            <textarea id="f-msg" name="message" placeholder="e.g. travel dates, other days that work"></textarea>
+            <input id="f-msg" name="message" type="text" placeholder="e.g. travel dates, other days that work, specific treatments">
           </div>
           <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="consent">
             <input id="f-consent" name="consent" type="checkbox" required aria-describedby="consent-err">
             <label for="f-consent">I agree that Silver Lining Clinic may use these details to reply to me. <span class="req">*</span></label>
           </div>
-          <p id="consent-err" class="err" hidden style="font-size:.83rem;color:#c0392b;margin:6px 0 0">Please tick the box so we can process your request.</p>
-          <p class="consent-more" data-review="Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it.">Sent to the clinic via FormSubmit. <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">Privacy policy (Korean)</a></p>
-          <p class="not-confirmed small-nc"><strong>This is a request, not a confirmed reservation.</strong> We'll email you to confirm.</p>
+          <p id="consent-err" class="err" hidden>Please tick the box so we can process your request.</p>
           <button class="btn btn-primary" type="submit" id="f-submit">Send appointment request <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-foot" data-review="Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it."><strong>This is a request, not a confirmed reservation.</strong> We'll email you to confirm. Sent via FormSubmit · <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">Privacy policy (Korean)</a></p>
         </div>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
       </form>
@@ -1665,7 +1752,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <a class="channel js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener"><span class="ico wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.4z"/></svg></span><span><strong>WhatsApp</strong><span class="sub">+82 10-8617-8111</span></span></a>
         <a class="channel" href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener"><span class="ico ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span><span><strong>Instagram DM</strong><span class="sub">@silver_lining_songdo</span></span></a>
         <a class="channel" href="mailto:silverlining.songdo@gmail.com?subject=Admin%20or%20partnership%20inquiry%20(English%20website)"><span class="ico mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12.5l2.5 2.5a1.8 1.8 0 0 0 2.5 0l4-4M3 12l4-4 3 1 2-1.5 3 .5 6 4-3.5 3.5M3 12l5 5"/></svg></span><span><strong>Admin or partnership inquiries</strong><span class="sub">silverlining.songdo@gmail.com</span></span></a>
-        <a class="channel" href="tel:+82328588111"><span class="ico tel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span><span><strong>Call the clinic</strong><span class="sub" data-review="Can phone staff help in English? Wording depends on this.">+82 32-858-8111 (front desk mainly speaks Korean)</span></span></a>
+        <a class="channel" href="tel:+82328588111"><span class="ico tel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span><span><strong>Call the clinic</strong><span class="sub">+82 32-858-8111 (front desk speaks limited English; for English, please message us)</span></span></a>
         <a class="channel" href="https://m.booking.naver.com/booking/13/bizes/1301603?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener"><span class="ico naver" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4l4 6.3V5h4v14h-4l-4-6.3V19H6z"/></svg></span><span><strong>Naver Booking</strong><span class="sub">For residents with a Naver account (Korean interface)</span></span></a>
       </div>
     </div>
@@ -1714,14 +1801,83 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
 </footer>
 
 
-<!-- Monthly schedule pop-up (edit SCHEDULE in the script each month) -->
+<!-- Monthly pop-up: anniversary promotion + clinic hours calendar.
+     Edit SCHEDULE (special dates) and PROMO_START / PROMO_END in the script. The promotion panel hides itself after PROMO_END. -->
 <div class="sched-pop" id="sched-pop" hidden>
-  <div class="sp-card" role="dialog" aria-modal="true" aria-labelledby="sp-title">
-    <button class="sp-x" type="button" id="sp-close" aria-label="Close schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <span class="sp-k">Clinic schedule</span>
-    <h2 id="sp-title"></h2>
-    <ul class="sp-list" id="sp-list"></ul>
-    <p class="sp-base">Regular hours: Mon, Tue, Thu, Fri 9:30 AM – 8:00 PM · Sat 9:30 AM – 3:30 PM · Closed Wed, Sun and public holidays.</p>
+  <div class="sp-card" role="dialog" aria-modal="true" aria-labelledby="sp-dialog-title">
+    <h2 class="vh" id="sp-dialog-title">Clinic news</h2>
+    <button class="sp-x" type="button" id="sp-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="laurel" viewBox="0 0 60 120"><path d="M48 116C22 98 12 64 26 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="36" cy="104" rx="4" ry="10" transform="rotate(-62 36 104)"/><ellipse cx="44" cy="96" rx="3.6" ry="9" transform="rotate(28 44 96)"/><ellipse cx="25" cy="90" rx="4" ry="10" transform="rotate(-48 25 90)"/><ellipse cx="34" cy="80" rx="3.6" ry="9" transform="rotate(30 34 80)"/><ellipse cx="17" cy="73" rx="4" ry="10" transform="rotate(-34 17 73)"/><ellipse cx="27" cy="63" rx="3.6" ry="9" transform="rotate(26 27 63)"/><ellipse cx="13" cy="55" rx="4" ry="10" transform="rotate(-20 13 55)"/><ellipse cx="25" cy="45" rx="3.6" ry="9" transform="rotate(22 25 45)"/><ellipse cx="14" cy="36" rx="4" ry="10" transform="rotate(-8 14 36)"/><ellipse cx="27" cy="27" rx="3.4" ry="8.5" transform="rotate(20 27 27)"/><ellipse cx="19" cy="16" rx="3.6" ry="9" transform="rotate(4 19 16)"/></g></symbol></svg>
+    <div class="sp-tabs" role="tablist" aria-label="Clinic news" id="sp-tabs">
+      <button type="button" role="tab" id="sp-tab-promo" aria-controls="sp-promo" aria-selected="true">Anniversary offer</button>
+      <button type="button" role="tab" id="sp-tab-cal" aria-controls="sp-hours" aria-selected="false" tabindex="-1">Clinic hours</button>
+    </div>
+    <div class="sp-panels">
+      <section class="sp-promo" id="sp-promo" role="tabpanel" aria-labelledby="sp-tab-promo">
+        <div class="pr-head">
+          <p class="pr-brand">Silver Lining Clinic</p>
+          <div class="pr-title-wrap">
+            <svg class="pr-laurel" aria-hidden="true"><use href="#laurel"/></svg>
+            <h3 class="pr-title">The 2nd Anniversary<br>Special Promotion</h3>
+            <svg class="pr-laurel r" aria-hidden="true"><use href="#laurel"/></svg>
+          </div>
+          <p class="pr-sub">Silver Lining Clinic <strong>2nd Anniversary Thank-You Event</strong></p>
+          <p class="pr-priv"><span>2nd Anniversary Privilege</span></p>
+          <p class="pr-tag">A special beauty promotion to celebrate our second anniversary</p>
+          <p class="pr-period">Event period: December 1 – December 31</p>
+        </div>
+        <div class="pr-box">
+          <p class="pr-bar"><span>01. Lifting</span><em>Firmness · Contour</em></p>
+          <ul>
+            <li><div><strong>Volnewmer · Shurink Dual Lifting</strong><small>Volnewmer 600 shots + Shurink Universe 600 shots + dedicated aura ampoule + ampoule-soaked mask sheet</small></div><b>₩890,000</b></li>
+            <li><div><strong>Oligio XM Dual Lifting</strong><small>Oligio XM RF 600 shots + Oligio XM HIFU 600 shots + ampoule-soaked mask sheet</small></div><b>₩1,290,000</b></li>
+            <li><div><strong>XERF · XM Premium Lifting</strong><small>XERF 600 shots + Oligio XM HIFU 600 shots + ampoule-soaked mask sheet</small></div><b>₩2,190,000</b></li>
+          </ul>
+        </div>
+        <div class="pr-grid">
+          <div class="pr-box">
+            <p class="pr-bar"><span>02. Hydration</span><em>Inner dryness · Moisture</em></p>
+            <ul>
+              <li><div><strong>Hydration Reset Care</strong><small>Aqua Peel + moisturizing iontophoresis + ampoule-soaked mask sheet</small></div><b>₩79,000</b></li>
+              <li><div><strong>Premium Hydration Boosting</strong><small>HiloWave 4cc + Juvelook Skin 2cc + Cryo soothing care + ampoule-soaked mask sheet</small></div><b>₩1,150,000</b></li>
+            </ul>
+          </div>
+          <div class="pr-box">
+            <p class="pr-bar"><span>03. Collagen Boost</span><em>Elasticity · Renewal</em></p>
+            <ul>
+              <li><div><strong>Eye Collagen Boosting</strong><small>Juveàcell 3% + HP Vitaran i 1cc + LED soothing care</small></div><b>₩590,000</b></li>
+              <li><div><strong>Face Collagen Boosting</strong><small>Juveàcell 8% + ASCE+ SRLV exosomes + LED soothing care</small></div><b>₩790,000</b></li>
+            </ul>
+          </div>
+          <div class="pr-box">
+            <p class="pr-bar"><span>04. Skin Reset</span><em>Acne · Pores</em></p>
+            <ul>
+              <li><div><strong>Acne Clear</strong><small>Gold PTT + Genesis Toning + LED soothing care</small></div><b>₩270,000</b></li>
+              <li><div><strong>Pore Renewal</strong><small>Pico Fraxel + pore injection + Cryo soothing care</small></div><b>₩190,000</b></li>
+            </ul>
+          </div>
+          <div class="pr-box">
+            <p class="pr-bar"><span>05. Premium Wellness</span><em>Whole-body renewal</em></p>
+            <ul>
+              <li><div><strong>Signature Wellness</strong><small>Miracell stem cell IV 120cc + NAD IV + PPP regeneration mask + LED care</small></div><b>₩2,490,000</b></li>
+              <li><div><strong>Premium Wellness Plus</strong><small>Miracell stem cell IV 240cc + NAD IV + PPP regeneration mask + LED care</small></div><b>₩3,590,000</b></li>
+            </ul>
+          </div>
+        </div>
+        <p class="pr-notes">※ VAT not included. ※ By appointment only. ※ Pay in December and you can book your treatment for a later date.<br>※ Treatment components can be adjusted after your consultation. ※ This offer is exclusive to our 2nd anniversary promotion and cannot be combined with other events.</p>
+      </section>
+      <section class="sp-hours" id="sp-hours" role="tabpanel" aria-labelledby="sp-tab-cal">
+        <img class="sh-logo" src="assets/logo-mark.png" width="240" height="154" alt="">
+        <p class="sh-clinic">Silver Lining Clinic</p>
+        <h3 class="sh-title" id="sh-title"></h3>
+        <div class="sh-cal">
+          <div class="sh-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="sh-grid" id="sh-grid"></div>
+        </div>
+        <p class="sh-closed">* Closed every Wednesday &amp; Sunday *</p>
+        <p class="sh-note">Please keep this in mind when visiting or booking.<br>Regular hours: Mon, Tue, Thu, Fri 9:30 AM – 8:00 PM · Sat 9:30 AM – 3:30 PM</p>
+      </section>
+    </div>
     <div class="sp-actions">
       <a class="btn btn-primary btn-sm js-book" href="#book" id="sp-book">Request an appointment</a>
       <button class="btn btn-outline btn-sm" type="button" id="sp-ok">Close</button>
@@ -1731,10 +1887,10 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
 <!-- Floating quick menu -->
 <div class="quick" id="quick">
   <ul class="quick-list" id="quick-list" aria-label="Contact us">
-    <li><a href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener"><span class="qi" style="background:#fee500;color:#3a1d1d" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8h1c5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg></span>KakaoTalk</a></li>
-    <li><a class="js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener"><span class="qi" style="background:#25d366;color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.4z"/></svg></span>WhatsApp</a></li>
-    <li><a href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener"><span class="qi" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span>Instagram</a></li>
     <li><a class="js-email" href="mailto:silverliningclinic.staff@gmail.com"><span class="qi" style="background:var(--pearl);color:var(--navy)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>Email</a></li>
+    <li><a href="https://www.instagram.com/silver_lining_songdo/" target="_blank" rel="noopener"><span class="qi" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span>Instagram</a></li>
+    <li><a class="js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener"><span class="qi" style="background:#25d366;color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.6-.4z"/></svg></span>WhatsApp</a></li>
+    <li><a href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener"><span class="qi" style="background:#fee500;color:#3a1d1d" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8h1c5 0 9-3.1 9-7s-4-7.2-9-7.2z"/></svg></span>KakaoTalk</a></li>
     <li><a href="tel:+82328588111"><span class="qi" style="background:var(--pearl);color:var(--navy)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span>Call</a></li>
     <li><a class="js-book" href="#book"><span class="qi" style="background:var(--blue);color:#fff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Book</a></li>
   </ul>
@@ -1750,13 +1906,17 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_EMAIL;
   var WA_NUMBER = '821086178111';
   // Special dates for the booking calendar and the monthly schedule pop-up.
-  // type: 'open' (extra opening day), 'closed', or 'early' (closes at 3 PM; late-afternoon slot hidden).
+  // type: 'open' (extra opening day), 'closed', or 'early' (short hours; late-afternoon slot hidden).
+  // text: shown in the booking calendar. cal: short label under the date in the pop-up calendar.
   var SCHEDULE = {
-    '2026-12-23': {type: 'open',   text: 'Open (Wednesday) · regular weekday hours'},
-    '2026-12-24': {type: 'early',  text: 'Christmas Eve · closes early at 3 PM'},
-    '2026-12-25': {type: 'closed', text: 'Christmas Day · closed'},
-    '2026-12-30': {type: 'open',   text: 'Open (Wednesday) · regular weekday hours'}
+    '2026-12-23': {type: 'open',   text: 'Open (Wednesday) · regular weekday hours', cal: 'Regular hours'},
+    '2026-12-24': {type: 'early',  text: 'Christmas Eve · short hours, 9:30 AM – 3:30 PM', cal: 'Short hours<br>9:30–3:30'},
+    '2026-12-25': {type: 'closed', text: 'Christmas Day · closed', cal: 'Christmas<br>closed'},
+    '2026-12-30': {type: 'open',   text: 'Open (Wednesday) · regular weekday hours', cal: 'Regular hours'},
+    '2027-01-01': {type: 'closed', text: 'New Year\'s Day · closed', cal: 'New Year<br>closed'}
   };
+  // 2nd anniversary promotion panel in the pop-up (hidden outside these dates).
+  var PROMO_START = '2026-12-01', PROMO_END = '2026-12-31';
   var root = document.documentElement;
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1864,23 +2024,50 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !mMenu.hidden) { setMenu(false); menuBtn.focus(); } });
   matchMedia('(min-width:1024px)').addEventListener('change', function(m){ if (m.matches) setMenu(false); });
 
-  // Monthly schedule pop-up: shown once per visit when this month has special dates.
-  var sPop = document.getElementById('sched-pop'), sList = document.getElementById('sp-list'), sLast = null;
+  // Pop-up: anniversary promotion (while it runs) + this month's clinic-hours calendar.
+  // Shown once per visit when the promotion is running or this month has special dates.
+  var sPop = document.getElementById('sched-pop'), sCard = sPop.querySelector('.sp-card'), sLast = null;
   var now = new Date(), ym = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+  var ymd = ym + '-' + ('0' + now.getDate()).slice(-2);
   var MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  var entries = Object.keys(SCHEDULE).filter(function(k){ return k.slice(0, 7) === ym; }).sort();
-  document.getElementById('sp-title').textContent = MN[now.getMonth()] + ' ' + now.getFullYear();
-  if (entries.length) {
-    entries.forEach(function(k){
-      var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), s = SCHEDULE[k], parts = s.text.split(' · ');
-      var li = document.createElement('li'); li.className = s.type;
-      li.innerHTML = '<span class="d">' + WD[d.getDay()] + ', ' + MN[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + '</span><span class="s">' + parts.join('<br>') + '</span>';
-      sList.appendChild(li);
-    });
-  } else {
-    sList.innerHTML = '<li><span class="d">No changes this month</span><span class="s">Regular hours</span></li>';
+  var entries = Object.keys(SCHEDULE).filter(function(k){ return k.slice(0, 7) === ym; });
+  var promoOn = ymd >= PROMO_START && ymd <= PROMO_END;
+  function ymdOf(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  document.getElementById('sh-title').innerHTML = '<span>' + MN[now.getMonth()] + '</span> Clinic Hours';
+  (function buildHours(){
+    var grid = document.getElementById('sh-grid'), y = now.getFullYear(), m = now.getMonth(), html = '';
+    var lead = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0);
+    for (var i = 0; i < lead; i++) html += '<div class="sh-day" aria-hidden="true"></div>';
+    function cell(d, isNext){
+      var s = SCHEDULE[ymdOf(d)], w = d.getDay(), cls = 'sh-day' + (w === 0 ? ' sun' : '') + (isNext ? ' next' : ''), lbl = '';
+      if (s) { cls += ' ' + s.type; lbl = s.cal || s.text; }
+      else if (w === 3 && !isNext) { cls += ' closed'; lbl = 'Closed'; }
+      var num = isNext ? (d.getMonth() + 1) + '/' + d.getDate() : d.getDate();
+      var aria = MN[d.getMonth()] + ' ' + d.getDate() + (lbl ? ': ' + lbl.replace(/<br>/g, ' ') : (w === 0 ? ': closed' : ''));
+      return '<div class="' + cls + '" role="listitem" aria-label="' + aria + '"><span class="n" aria-hidden="true">' + num + '</span>' + (lbl ? '<span class="l" aria-hidden="true">' + lbl + '</span>' : '') + '</div>';
+    }
+    for (var d = new Date(y, m, 1); d <= last; d.setDate(d.getDate() + 1)) html += cell(new Date(d), false);
+    // Rest of the final week: show next month's dates only when they have a notice (e.g. 1/1).
+    for (var k = 1, tail = 6 - last.getDay(); k <= tail; k++) { var nd = new Date(y, m + 1, k); html += SCHEDULE[ymdOf(nd)] ? cell(nd, true) : '<div class="sh-day" aria-hidden="true"></div>'; }
+    grid.setAttribute('role', 'list'); grid.innerHTML = html;
+  })();
+  // Tabs on small screens; side by side on wide screens. Promotion hidden once it ends.
+  var promoP = document.getElementById('sp-promo'), hoursP = document.getElementById('sp-hours');
+  var tabP = document.getElementById('sp-tab-promo'), tabC = document.getElementById('sp-tab-cal'), spTab = 'promo';
+  var mqTabs = matchMedia('(max-width:1179px)');
+  function applyTabs(){
+    if (!promoOn) { sCard.classList.add('solo'); promoP.hidden = true; hoursP.hidden = false; return; }
+    var tabs = mqTabs.matches;
+    promoP.hidden = tabs && spTab !== 'promo'; hoursP.hidden = tabs && spTab !== 'cal';
+    tabP.setAttribute('aria-selected', spTab === 'promo'); tabC.setAttribute('aria-selected', spTab === 'cal');
+    tabP.tabIndex = spTab === 'promo' ? 0 : -1; tabC.tabIndex = spTab === 'cal' ? 0 : -1;
+    if (!tabs) { promoP.removeAttribute('role'); hoursP.removeAttribute('role'); } else { promoP.setAttribute('role', 'tabpanel'); hoursP.setAttribute('role', 'tabpanel'); }
   }
+  [tabP, tabC].forEach(function(b){
+    b.addEventListener('click', function(){ spTab = b === tabP ? 'promo' : 'cal'; applyTabs(); sCard.scrollTop = 0; });
+    b.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { spTab = spTab === 'promo' ? 'cal' : 'promo'; applyTabs(); (spTab === 'promo' ? tabP : tabC).focus(); } });
+  });
+  mqTabs.addEventListener('change', applyTabs); applyTabs();
   function setPop(open){
     if (open) { sLast = document.activeElement; sPop.hidden = false; document.getElementById('sp-close').focus(); }
     else { sPop.hidden = true; if (sLast && sLast.focus) sLast.focus({preventScroll: true}); }
@@ -1890,12 +2077,12 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sPop.hidden) setPop(false); });
   document.querySelectorAll('.js-sched').forEach(function(b){ b.addEventListener('click', function(){ setPop(true); }); });
   var seen = false; try { seen = sessionStorage.getItem('sched-' + ym) === '1'; sessionStorage.setItem('sched-' + ym, '1'); } catch (err) {}
-  if (entries.length && !seen && !/[?&]popup=0/.test(location.search)) setTimeout(function(){ setPop(true); }, 900);
+  if ((entries.length || promoOn) && !seen && !/[?&]popup=0/.test(location.search)) setTimeout(function(){ setPop(true); }, 900);
 
   // Contextual booking links preselect the concern.
-  var concernBoxes = [].slice.call(document.querySelectorAll('input[name="concern"]'));
+  var concernSel = document.getElementById('f-concern');
   document.querySelectorAll('.js-book').forEach(function(a){
-    a.addEventListener('click', function(){ var c = a.getAttribute('data-concern'); if (c) concernBoxes.forEach(function(b){ if (b.value === c) b.checked = true; }); });
+    a.addEventListener('click', function(){ var c = a.getAttribute('data-concern'); if (c) { concernSel.value = c; concernSel.removeAttribute('aria-invalid'); document.getElementById('concern-err').hidden = true; } });
   });
 
   // Shorts carousel: random order on each visit, gentle auto-advance (paused on hover, focus or touch).
@@ -1932,7 +2119,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
   var calGrid = document.getElementById('cal-grid'), calMonth = document.getElementById('cal-month');
   var calPrev = document.getElementById('cal-prev'), calNext = document.getElementById('cal-next');
   var dateInput = document.getElementById('f-date'), pickedDate = document.getElementById('picked-date');
-  var lateSlot = document.getElementById('slot-late'), lateInput = lateSlot.querySelector('input');
+  var timeSel = document.getElementById('f-time'), lateOpt = document.getElementById('opt-late');
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var today = new Date(); today.setHours(0,0,0,0);
@@ -1974,9 +2161,10 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     var spx = special(day);
     pickedDate.innerHTML = 'Selected: <strong>' + label(day) + '</strong>' + (spx ? '<br><em class="sp-pick">' + spx.text + '</em>' : '');
     var sp = special(day), sat = day.getDay() === 6 || (sp && sp.type === 'early');
-    lateSlot.querySelector('.sat-note').textContent = (sp && sp.type === 'early') ? 'Closes early at 3 PM this day' : 'Not on Saturdays';
-    lateInput.disabled = sat; lateSlot.classList.toggle('off', sat);
-    if (sat && lateInput.checked) lateInput.checked = false;
+    if (timeSel.disabled) { timeSel.disabled = false; timeSel.options[0].textContent = 'Choose a time'; }
+    lateOpt.disabled = sat;
+    lateOpt.textContent = 'Late afternoon · 3 – 6:30 PM' + (sat ? ((sp && sp.type === 'early') ? ' (closes early this day)' : ' (not on Saturdays)') : '');
+    if (sat && timeSel.value === lateOpt.value) timeSel.value = '';
     document.querySelector('.cal-field').classList.remove('invalid'); document.getElementById('date-err').hidden = true;
     renderCal(true);
   }
@@ -1993,7 +2181,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
   calPrev.addEventListener('click', function(){ view.setMonth(view.getMonth() - 1); focusDay = null; renderCal(); });
   calNext.addEventListener('click', function(){ view.setMonth(view.getMonth() + 1); focusDay = null; renderCal(); });
   renderCal();
-  document.querySelectorAll('input[name="time"]').forEach(function(r){ r.addEventListener('change', function(){ document.querySelector('.time-field').classList.remove('invalid'); document.getElementById('time-err').hidden = true; }); });
+  [[timeSel, 'time-err'], [concernSel, 'concern-err']].forEach(function(x){ x[0].addEventListener('change', function(){ if (x[0].value) { x[0].removeAttribute('aria-invalid'); document.getElementById(x[1]).hidden = true; } }); });
 
   // Appointment form: sends to the clinic and an automatic confirmation to the patient (FormSubmit).
   var form = document.getElementById('booking-form');
@@ -2010,20 +2198,18 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
     e.preventDefault();
     var first = form.first_name.value.trim(), last = form.last_name.value.trim();
     var name = first + ' ' + last, email = form.email.value.trim(), phone = form.phone.value.trim();
-    var concern = concernBoxes.filter(function(b){ return b.checked; }).map(function(b){ return b.value; }).join(', '), msg = form.message.value.trim();
-    var date = dateInput.value, timeEl = form.querySelector('input[name="time"]:checked'), time = timeEl ? timeEl.value : '';
+    var concern = concernSel.value, msg = form.message.value.trim();
+    var date = dateInput.value, time = timeSel.value;
     var phoneOk = !phone || /^(\+?82[-\s]?|0)1[016789][-\s]?\d{3,4}[-\s]?\d{4}$/.test(phone);
     var bad = [];
     if (showErr(form.first_name, 'first-err', !first)) bad.push(form.first_name);
     if (showErr(form.last_name, 'last-err', !last)) bad.push(form.last_name);
     if (showErr(form.email, 'email-err', !email || !form.email.checkValidity())) bad.push(form.email);
     if (showErr(form.phone, 'phone-err', !phoneOk)) bad.push(form.phone);
-    document.getElementById('concern-err').hidden = !!concern; document.querySelector('.concern-field').classList.toggle('invalid', !concern);
-    if (!concern) bad.push(concernBoxes[0]);
     document.getElementById('date-err').hidden = !!date; document.querySelector('.cal-field').classList.toggle('invalid', !date);
     if (!date) bad.push(calGrid.querySelector('[tabindex="0"]') || calNext);
-    document.getElementById('time-err').hidden = !!time; document.querySelector('.time-field').classList.toggle('invalid', !time);
-    if (!time) bad.push(form.querySelector('input[name="time"]:not(:disabled)'));
+    if (showErr(timeSel, 'time-err', date && !time)) bad.push(timeSel);
+    if (showErr(concernSel, 'concern-err', !concern)) bad.push(concernSel);
     if (showErr(form.consent, 'consent-err', !form.consent.checked)) bad.push(form.consent);
     if (bad.length) { bad[0].focus(); return; }
     if (form._honey.value) return; // spam bot
