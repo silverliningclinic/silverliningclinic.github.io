@@ -6,6 +6,18 @@
       "runtimeExecutable": "powershell",
       "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude/serve.ps1", "-Port", "8080", "-Lan"],
       "port": 8080
+    },
+    {
+      "name": "jpn-site",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude/serve.ps1", "-Port", "8081", "-Root", "C:\\Users\\pc\\silverliningclinic-jpn"],
+      "port": 8081
+    },
+    {
+      "name": "chn-site",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude/serve.ps1", "-Port", "8082", "-Root", "C:\\Users\\pc\\silverliningclinic-chn"],
+      "port": 8082
     }
   ]
 }

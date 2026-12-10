@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://en.silverlining.clinic/sitemap.xml
+Sitemap: https://eng.silverlining.clinic/sitemap.xml

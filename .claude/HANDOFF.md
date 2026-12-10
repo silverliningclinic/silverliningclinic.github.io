@@ -3,7 +3,8 @@
 Branch: `english-site-rebuild`. Kept in `.claude/` so GitHub Pages never publishes it.
 
 ## Ground rules (from the owner)
-- Keep `CNAME` intact (`en.silverlining.clinic`).
+- Keep `CNAME` intact (`eng.silverlining.clinic`; changed from `en` on 2026-12-10 at the owner's request). Japanese and Chinese sites live in separate repos at `jpn.silverlining.clinic` and `chn.silverlining.clinic`.
+- Japanese and Chinese page sources now live in the `jpn-site` and `chn-site` repos (local folders `C:\Users\pc\silverliningclinic-jpn` and `-chn`). `ja/` and `zh/` here are only redirects.
 - Get approval before pushing, merging, deploying, or changing any domain/DNS settings.
 - No prices or promotions in public copy (price/promotion popups come later, after content approval).
 - Use only confirmed channel and video URLs. No ranking promises, no guaranteed results or blanket session counts.
@@ -12,7 +13,7 @@ Branch: `english-site-rebuild`. Kept in `.claude/` so GitHub Pages never publish
 - Photos from the Korean site (silverlining.clinic) may be used.
 
 ## Decided
-- Final URL: `https://en.silverlining.clinic/`. `silverlining.clinic/eng` will redirect there.
+- Final URL: `https://eng.silverlining.clinic/`.
 - WhatsApp: +82-10-8617-8111 (`821086178111` in the JS).
 - Emails: appointments and medical questions go to silverliningclinic.staff@gmail.com; partnerships and collaboration go to silverlining.songdo@gmail.com. Phone: +82-32-858-8111. KakaoTalk: pf.kakao.com/_WVcxdn.
 - Dr. Kyeongeun Shin is left off the page for now (owner, 4 Dec 2026). The legal footer line still names her as business representative.
