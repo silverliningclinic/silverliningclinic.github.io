@@ -1752,7 +1752,7 @@ h1,h2,h3{letter-spacing:0}
           </div>
           <p id="consent-err" class="err" hidden>请勾选此项，以便我们处理您的申请。</p>
           <button class="btn btn-primary" type="submit" id="f-submit">发送预约申请 <span class="arr" aria-hidden="true">→</span></button>
-          <p class="form-foot" data-review="表单通过 FormSubmit（formsubmit.co）发送。请确认您接受此服务，且隐私政策涵盖这一点。/ Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it."><strong>这是预约申请，并非已确认的预约。</strong>我们会通过电子邮件与您确认。经由 FormSubmit 发送 · <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">隐私政策（韩文）</a></p>
+          <p class="form-foot" data-review="表单通过 FormSubmit（formsubmit.co）发送。请确认您接受此服务，且隐私政策涵盖这一点。/ Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it."><strong>这是预约申请，并非已确认的预约。</strong>我们会通过电子邮件与您确认。经由 FormSubmit 发送（发送前可能会显示简单的安全验证）。 <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">隐私政策（韩文）</a></p>
         </div>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
       </form>
@@ -1914,9 +1914,9 @@ h1,h2,h3{letter-spacing:0}
 <script>
 (function(){
   var CLINIC_EMAIL = 'silverliningclinic.staff@gmail.com';   // shown publicly / mailto links
-  var FORM_EMAIL = 'silverlining.songdo@gmail.com';          // receives appointment requests
-  var FORM_CC = 'silverliningclinic.staff@gmail.com';        // copy to the appointments inbox
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_EMAIL;
+  var FORM_EMAIL = 'silverliningclinic.staff@gmail.com';      // receives appointment requests (no copy elsewhere)
+  // Standard (non-AJAX) post, so FormSubmit can email the patient a confirmation (_autoresponse).
+  var FORM_ENDPOINT = 'https://formsubmit.co/' + FORM_EMAIL;
   var WA_NUMBER = '821086178111';
   // Special dates for the booking calendar and the monthly schedule pop-up.
   // type: 'open' (extra opening day), 'closed', or 'early' (short hours; late-afternoon slot hidden).
@@ -2242,28 +2242,38 @@ h1,h2,h3{letter-spacing:0}
       _subject: '[Chinese page] Appointment request from ' + name + ' (' + concern + ', ' + date + ', ' + time + ')',
       _template: 'table',
       _replyto: email,
-      _cc: FORM_CC,
       _autoresponse: dispName + '，您好：\n\n感谢您联系位于仁川松岛的 Silver Lining Clinic。我们已收到您的预约申请：\n\n希望日期：' + dateZh + '\n希望时间：' + timeZh + '\n主要困扰：' + concernZh + '\n\n请注意：这只是预约申请，并非已确认的预约。我们的工作人员会通过电子邮件与您确认日期和时间（回复可能使用英语或韩语）。\n\n如有急事，也可以通过 WhatsApp（+82 10-8617-8111）或 KakaoTalk 联系我们。\n\nSilver Lining Clinic\n韩国仁川延寿区 Haedoji-ro 160-15，The First City Songdo 2层\nhttps://en.silverlining.clinic/zh/',
       first_name: first, last_name: last, email: email, phone: phone || '-', concern: concern,
       preferred_date: date, preferred_time: time, message: msg || '-',
-      consent: 'Agreed', page_language: 'Chinese', page: location.href
+      consent: 'Agreed', page_language: 'Chinese', page: location.href.split('?')[0].split('#')[0],
+      _next: location.origin + location.pathname + '?sent=1#book',
+      _honey: ''
     };
-    fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(payload)})
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {ok: r.ok, d: d}; }); })
-      .then(function(res){
-        if (res.ok && String(res.d.success) === 'true') {
-          fields.hidden = true;
-          status.className = 'form-status show';
-          status.innerHTML = '<div class="form-done"><div class="tick" aria-hidden="true"></div><h3>谢谢您，' + esc(dispName) + '！</h3><p>我们已收到您的申请，并已向 <strong>' + esc(email) + '</strong> 发送确认邮件。我们的工作人员会尽快通过电子邮件与您联系。</p><p class="small">没有收到邮件？请检查垃圾邮件文件夹，或通过 WhatsApp 或 KakaoTalk 联系我们。</p></div>';
-          status.setAttribute('tabindex', '-1'); status.focus();
-        } else { throw new Error((res.d && res.d.message) || 'Request failed'); }
-      })
-      .catch(function(){
-        submitBtn.disabled = false; submitBtn.firstChild.nodeValue = '发送预约申请 ';
-        status.className = 'form-status show bad';
-        status.innerHTML = '抱歉，您的申请暂时无法发送。请稍后重试，或通过 <a href="' + document.querySelector('.js-wa').href + '" target="_blank" rel="noopener">WhatsApp</a>、KakaoTalk 或<a href="' + mailHref + '">电子邮件</a>联系我们。';
-      });
+    // Post a clean, hidden copy of the form to FormSubmit. The page moves to FormSubmit
+    // (security check), then FormSubmit sends the visitor back here with ?sent=1.
+    try { sessionStorage.setItem('booking-sent', JSON.stringify({name: dispName, email: email})); } catch (err) {}
+    var out = document.createElement('form');
+    out.method = 'POST'; out.action = FORM_ENDPOINT; out.hidden = true; out.acceptCharset = 'UTF-8';
+    Object.keys(payload).forEach(function(k){
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = payload[k]; out.appendChild(i);
+    });
+    document.body.appendChild(out);
+    out.submit();
+    // If the browser comes back to this page without leaving (e.g. back button), re-enable the button.
+    window.addEventListener('pageshow', function(){ submitBtn.disabled = false; submitBtn.firstChild.nodeValue = '发送预约申请 '; });
   });
+
+  // Back from FormSubmit: show the thank-you message in place of the form.
+  if (/[?&]sent=1/.test(location.search)) {
+    var sent = {};
+    try { sent = JSON.parse(sessionStorage.getItem('booking-sent') || '{}'); sessionStorage.removeItem('booking-sent'); } catch (err) {}
+    fields.hidden = true;
+    status.className = 'form-status show';
+    status.innerHTML = '<div class="form-done"><div class="tick" aria-hidden="true"></div><h3>谢谢您' + (sent.name ? '，' + esc(sent.name) : '') + '！</h3><p>我们已收到您的申请，并已' + (sent.email ? '向 <strong>' + esc(sent.email) + '</strong> ' : '') + '发送确认邮件。预约尚未确认，我们的工作人员会通过电子邮件与您确认日期和时间。</p><p class="small">几分钟后仍未收到邮件？请检查垃圾邮件文件夹，或通过 WhatsApp 或 KakaoTalk 联系我们。</p></div>';
+    history.replaceState(null, '', location.pathname + '#book');
+    var bookSec = document.getElementById('book');
+    if (bookSec) setTimeout(function(){ bookSec.scrollIntoView(); status.setAttribute('tabindex', '-1'); status.focus({preventScroll: true}); }, 60);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

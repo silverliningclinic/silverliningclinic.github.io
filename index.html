@@ -1740,7 +1740,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
           </div>
           <p id="consent-err" class="err" hidden>Please tick the box so we can process your request.</p>
           <button class="btn btn-primary" type="submit" id="f-submit">Send appointment request <span class="arr" aria-hidden="true">→</span></button>
-          <p class="form-foot" data-review="Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it."><strong>This is a request, not a confirmed reservation.</strong> We'll email you to confirm. Sent via FormSubmit · <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">Privacy policy (Korean)</a></p>
+          <p class="form-foot" data-review="Form is sent through FormSubmit (formsubmit.co). Confirm you're comfortable with this service, and that the privacy policy covers it."><strong>This is a request, not a confirmed reservation.</strong> We'll email you to confirm. Sent via FormSubmit, which may show a quick security check first. <a href="https://www.silverlining.clinic/privacy.php" target="_blank" rel="noopener" hreflang="ko">Privacy policy (Korean)</a></p>
         </div>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
       </form>
@@ -1901,9 +1901,9 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
 <script>
 (function(){
   var CLINIC_EMAIL = 'silverliningclinic.staff@gmail.com';   // shown publicly / mailto links
-  var FORM_EMAIL = 'silverlining.songdo@gmail.com';          // receives appointment requests
-  var FORM_CC = 'silverliningclinic.staff@gmail.com';        // copy to the appointments inbox
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_EMAIL;
+  var FORM_EMAIL = 'silverliningclinic.staff@gmail.com';      // receives appointment requests (no copy elsewhere)
+  // Standard (non-AJAX) post, so FormSubmit can email the patient a confirmation (_autoresponse).
+  var FORM_ENDPOINT = 'https://formsubmit.co/' + FORM_EMAIL;
   var WA_NUMBER = '821086178111';
   // Special dates for the booking calendar and the monthly schedule pop-up.
   // type: 'open' (extra opening day), 'closed', or 'early' (short hours; late-afternoon slot hidden).
@@ -2220,28 +2220,38 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       _subject: 'English website: appointment request from ' + name + ' (' + concern + ', ' + date + ', ' + time + ')',
       _template: 'table',
       _replyto: email,
-      _cc: FORM_CC,
       _autoresponse: 'Dear ' + name + ',\n\nThank you for contacting Silver Lining Clinic in Songdo, Incheon. We have received your appointment request:\n\nPreferred date: ' + date + '\nPreferred time: ' + time + '\nMain concern(s): ' + concern + '\n\nPlease note: this is a request, NOT a confirmed reservation. Our staff will email you to confirm the date and time.\n\nIf your request is urgent, you can also message us on WhatsApp (+82 10-8617-8111) or KakaoTalk.\n\nSilver Lining Clinic\n2F, The First City Songdo, 160-15 Haedoji-ro, Yeonsu-gu, Incheon\nhttps://en.silverlining.clinic/',
       first_name: first, last_name: last, email: email, phone: phone || '-', concern: concern,
       preferred_date: date, preferred_time: time, message: msg || '-',
-      consent: 'Agreed', page: location.href
+      consent: 'Agreed', page: location.href.split('?')[0].split('#')[0],
+      _next: location.origin + location.pathname + '?sent=1#book',
+      _honey: ''
     };
-    fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(payload)})
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {ok: r.ok, d: d}; }); })
-      .then(function(res){
-        if (res.ok && String(res.d.success) === 'true') {
-          fields.hidden = true;
-          status.className = 'form-status show';
-          status.innerHTML = '<div class="form-done"><div class="tick" aria-hidden="true"></div><h3>Thank you, ' + esc(first) + '.</h3><p>We\'ve received your request and sent a confirmation to <strong>' + esc(email) + '</strong>. Our staff will contact you by email shortly.</p><p class="small">No email? Check your spam folder, or message us on WhatsApp or KakaoTalk.</p></div>';
-          status.setAttribute('tabindex', '-1'); status.focus();
-        } else { throw new Error((res.d && res.d.message) || 'Request failed'); }
-      })
-      .catch(function(){
-        submitBtn.disabled = false; submitBtn.firstChild.nodeValue = 'Send appointment request ';
-        status.className = 'form-status show bad';
-        status.innerHTML = 'Sorry, your request couldn\'t be sent just now. Please try again, or contact us on <a href="' + document.querySelector('.js-wa').href + '" target="_blank" rel="noopener">WhatsApp</a>, KakaoTalk or by <a href="' + mailHref + '">email</a>.';
-      });
+    // Post a clean, hidden copy of the form to FormSubmit. The page moves to FormSubmit
+    // (security check), then FormSubmit sends the visitor back here with ?sent=1.
+    try { sessionStorage.setItem('booking-sent', JSON.stringify({first: first, email: email})); } catch (err) {}
+    var out = document.createElement('form');
+    out.method = 'POST'; out.action = FORM_ENDPOINT; out.hidden = true; out.acceptCharset = 'UTF-8';
+    Object.keys(payload).forEach(function(k){
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = payload[k]; out.appendChild(i);
+    });
+    document.body.appendChild(out);
+    out.submit();
+    // If the browser comes back to this page without leaving (e.g. back button), re-enable the button.
+    window.addEventListener('pageshow', function(){ submitBtn.disabled = false; submitBtn.firstChild.nodeValue = 'Send appointment request '; });
   });
+
+  // Back from FormSubmit: show the thank-you message in place of the form.
+  if (/[?&]sent=1/.test(location.search)) {
+    var sent = {};
+    try { sent = JSON.parse(sessionStorage.getItem('booking-sent') || '{}'); sessionStorage.removeItem('booking-sent'); } catch (err) {}
+    fields.hidden = true;
+    status.className = 'form-status show';
+    status.innerHTML = '<div class="form-done"><div class="tick" aria-hidden="true"></div><h3>Thank you' + (sent.first ? ', ' + esc(sent.first) : '') + '.</h3><p>We\'ve received your request and emailed a confirmation' + (sent.email ? ' to <strong>' + esc(sent.email) + '</strong>' : '') + '. This is not a confirmed reservation yet. Our staff will email you to confirm the date and time.</p><p class="small">No email within a few minutes? Check your spam folder, or message us on WhatsApp or KakaoTalk.</p></div>';
+    history.replaceState(null, '', location.pathname + '#book');
+    var bookSec = document.getElementById('book');
+    if (bookSec) setTimeout(function(){ bookSec.scrollIntoView(); status.setAttribute('tabindex', '-1'); status.focus({preventScroll: true}); }, 60);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
