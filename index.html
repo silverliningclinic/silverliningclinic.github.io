@@ -163,10 +163,16 @@ p{margin:0 0 1em}
 .brand-mark{height:44px;width:auto}
 .brand-word{height:30px;width:auto}
 .top-util{margin-left:auto;display:flex;align-items:center;gap:6px}
-.top-util .lang{display:flex;align-items:center;gap:2px;font-size:.78rem;font-weight:700;letter-spacing:.08em;margin-right:10px}
-.top-util .lang span{color:var(--navy);padding:6px 8px}
-.top-util .lang a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:999px}
-.top-util .lang a:hover{color:var(--navy);background:var(--pearl)}
+.top-util .lang{display:flex;align-items:center;gap:2px;margin-right:10px}
+.lg{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.08em;line-height:1;color:var(--muted);text-decoration:none;white-space:nowrap}
+.lg img{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(10,26,63,.14);flex:0 0 auto}
+.lg b{font-weight:700}
+a.lg:hover{color:var(--navy);background:var(--pearl)}
+.lg[aria-current]{color:var(--navy);background:var(--pearl)}
+.m-lang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:22px 0 0}
+.m-lang .lg{justify-content:center;font-size:.78rem;padding:6px 8px 6px 5px;border:1px solid var(--line);color:var(--navy)}
+.m-lang .lg img{width:24px;height:24px}
+.m-lang .lg[aria-current]{border-color:var(--navy)}
 .cat-bar a.header-book{flex:0 0 auto;min-height:38px;padding:0 20px;font-size:.86rem;white-space:nowrap}
 .cat-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
 .cat-bar .wrap{display:flex;align-items:center;gap:12px}
@@ -203,9 +209,6 @@ p{margin:0 0 1em}
 .m-book{width:100%}
 .m-contact{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 .m-contact a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;font-weight:700;color:var(--navy);text-decoration:none}
-.m-lang{display:flex;flex-wrap:wrap;gap:6px 16px;margin:22px 0 0;font-size:.86rem;font-weight:600}
-.m-lang span[aria-current]{color:var(--navy)}
-.m-lang a{color:var(--blue)}
 body.menu-open{overflow:hidden}
 @media (max-width:1180px){.top-util .lang{margin-right:4px}.cat-bar a{padding:0 11px;font-size:.88rem}.cat-bar a::after{left:11px;right:11px}.cat-bar .sep{margin:14px 4px}.header-book .long{display:none}}
 @media (max-width:1023px){
@@ -842,7 +845,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
       <img class="brand-word" src="assets/logo-wordmark.png" width="560" height="120" alt="Silver Lining Clinic">
     </a>
     <div class="top-util">
-      <span class="lang"><span aria-current="true">EN</span><a href="https://silverlining.clinic/" hreflang="ko" lang="ko">KR</a><a href="https://chn.silverlining.clinic/" hreflang="zh-Hans" lang="zh-Hans" title="中文">CN</a><a href="https://jpn.silverlining.clinic/" hreflang="ja" lang="ja" title="日本語">JP</a></span>
+      <span class="lang"><span class="lg" aria-current="true" title="English"><img src="assets/flags/us.svg" width="20" height="20" alt=""><b>ENG</b></span><a class="lg" href="https://silverlining.clinic/" hreflang="ko" lang="ko" title="한국어" aria-label="한국어"><img src="assets/flags/kr.svg" width="20" height="20" alt=""><b>KOR</b></a><a class="lg" href="https://chn.silverlining.clinic/" hreflang="zh-Hans" lang="zh-Hans" title="中文" aria-label="中文"><img src="assets/flags/cn.svg" width="20" height="20" alt=""><b>CHN</b></a><a class="lg" href="https://jpn.silverlining.clinic/" hreflang="ja" lang="ja" title="日本語" aria-label="日本語"><img src="assets/flags/jp.svg" width="20" height="20" alt=""><b>JPN</b></a></span>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -889,7 +892,7 @@ fieldset.field legend{padding:0;font-weight:700;color:var(--ink);font-size:.88re
         <a class="js-wa" href="https://wa.me/821086178111" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://pf.kakao.com/_WVcxdn" target="_blank" rel="noopener">KakaoTalk</a>
       </div>
-      <p class="m-lang"><span aria-current="true">English</span><a href="https://silverlining.clinic/" hreflang="ko" lang="ko">한국어</a><a href="https://chn.silverlining.clinic/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="https://jpn.silverlining.clinic/" hreflang="ja" lang="ja">日本語</a></p>
+      <p class="m-lang"><span class="lg" aria-current="true" title="English"><img src="assets/flags/us.svg" width="20" height="20" alt=""><b>ENG</b></span><a class="lg" href="https://silverlining.clinic/" hreflang="ko" lang="ko" title="한국어" aria-label="한국어"><img src="assets/flags/kr.svg" width="20" height="20" alt=""><b>KOR</b></a><a class="lg" href="https://chn.silverlining.clinic/" hreflang="zh-Hans" lang="zh-Hans" title="中文" aria-label="中文"><img src="assets/flags/cn.svg" width="20" height="20" alt=""><b>CHN</b></a><a class="lg" href="https://jpn.silverlining.clinic/" hreflang="ja" lang="ja" title="日本語" aria-label="日本語"><img src="assets/flags/jp.svg" width="20" height="20" alt=""><b>JPN</b></a></p>
     </nav>
   </div>
 
